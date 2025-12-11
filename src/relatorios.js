@@ -52,19 +52,33 @@ async function loadReportMetrics() {
 /**
  * Initialize Evolution Line Chart
  */
+/**
+ * Initialize Evolution Line Chart with Real Data
+ */
 async function initEvolutionChart() {
     const canvas = document.getElementById('evolutionChart');
     if (!canvas) return;
 
+    const students = await getStudents();
+    const weeklyData = processWeeklyData(students);
+
+    // Update Table with same data
+    renderPerformanceTable(weeklyData);
+
     const ctx = canvas.getContext('2d');
 
-    // Sample data for evolution (would come from Supabase in production)
+    // Extract data for chart (reverse chronological for chart left-to-right)
+    const chartLabels = weeklyData.map(w => w.label).reverse();
+    const integradosData = weeklyData.map(w => w.integrados).reverse();
+    const engajadosData = weeklyData.map(w => w.engajados).reverse();
+    const riscoData = weeklyData.map(w => w.risco).reverse();
+
     const data = {
-        labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+        labels: chartLabels,
         datasets: [
             {
                 label: 'Integrados',
-                data: [2, 4, 6, 8],
+                data: integradosData,
                 borderColor: '#C9B298',
                 backgroundColor: 'rgba(201, 178, 152, 0.1)',
                 fill: true,
@@ -75,7 +89,7 @@ async function initEvolutionChart() {
             },
             {
                 label: 'Engajados',
-                data: [4, 6, 8, 10],
+                data: engajadosData,
                 borderColor: '#34C759',
                 backgroundColor: 'transparent',
                 tension: 0.4,
@@ -84,14 +98,14 @@ async function initEvolutionChart() {
                 pointBackgroundColor: '#34C759'
             },
             {
-                label: 'Travados',
-                data: [1, 2, 1, 1],
-                borderColor: '#FF9500',
+                label: 'Em Risco',
+                data: riscoData,
+                borderColor: '#FF3B30',
                 backgroundColor: 'transparent',
                 tension: 0.4,
                 borderWidth: 2,
                 pointRadius: 4,
-                pointBackgroundColor: '#FF9500'
+                pointBackgroundColor: '#FF3B30'
             }
         ]
     };
@@ -134,16 +148,9 @@ async function initEvolutionChart() {
                     }
                 },
                 y: {
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.05)'
-                    },
-                    ticks: {
-                        color: '#888888',
-                        font: {
-                            family: 'Inter',
-                            size: 12
-                        }
-                    }
+                    grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                    ticks: { color: '#888888', font: { family: 'Inter', size: 12 } },
+                    beginAtZero: true
                 }
             },
             interaction: {
@@ -152,6 +159,118 @@ async function initEvolutionChart() {
             }
         }
     });
+}
+
+/**
+ * Process students data into weekly buckets
+ */
+function processWeeklyData(students) {
+    const weeks = [];
+    const now = new Date();
+
+    // Create last 4 weeks buckets
+    for (let i = 0; i < 4; i++) {
+        const end = new Date(now);
+        end.setDate(now.getDate() - (i * 7));
+        const start = new Date(end);
+        start.setDate(end.getDate() - 6);
+
+        weeks.push({
+            start,
+            end,
+            label: `${formatDate(start)} - ${formatDate(end)}`,
+            students: [],
+            integrados: 0,
+            engajados: 0,
+            risco: 0,
+            novos: 0,
+            tempoMedio: 0
+        });
+    }
+
+    // Distribute students
+    students.forEach(student => {
+        const studentDate = student.created_at ? new Date(student.created_at) : new Date(); // Fallback to now if no date
+
+        // Find matching week
+        const week = weeks.find(w => studentDate >= w.start && studentDate <= new Date(w.end.getTime() + 86400000));
+
+        if (week) {
+            week.students.push(student);
+            week.novos++;
+
+            // Count status
+            const status = (student.status || '').toLowerCase();
+            if (status === 'concluido') week.integrados++;
+            if (['engajado', 'empenhado'].includes(status)) week.engajados++;
+            if (status === 'risco') week.risco++;
+
+            // Accumulate days for average
+            week.tempoMedio += (student.onboarding_days || 0);
+        }
+    });
+
+    // Calculate averages and finalize
+    weeks.forEach(week => {
+        if (week.novos > 0) {
+            week.tempoMedio = (week.tempoMedio / week.students.length).toFixed(1);
+            week.conversao = Math.round((week.integrados / week.novos) * 100);
+        } else {
+            week.tempoMedio = 0;
+            week.conversao = 0;
+        }
+    });
+
+    return weeks; // Recent first
+}
+
+/**
+ * Helper to format date DD/MM
+ */
+function formatDate(date) {
+    return `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}`;
+}
+
+/**
+ * Render Performance Table
+ */
+function renderPerformanceTable(weeklyData) {
+    const tbody = document.getElementById('performanceTableBody');
+    if (!tbody) return;
+
+    tbody.innerHTML = weeklyData.map((week, index) => {
+        // Calculate trend (compare with next week in array which is actually previous week chronologically)
+        const previousWeek = weeklyData[index + 1];
+        let trendIcon = '';
+
+        if (previousWeek) {
+            if (week.integrados > previousWeek.integrados) {
+                trendIcon = `<svg class="trend-icon positive" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#30D158" stroke-width="2"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18" /><polyline points="17 6 23 6 23 12" /></svg>`;
+            } else if (week.integrados < previousWeek.integrados) {
+                trendIcon = `<svg class="trend-icon negative" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF453A" stroke-width="2"><polyline points="23,18 13.5,8.5 8.5,13.5 1,6" /><polyline points="17 18 23 18 23 12" /></svg>`;
+            } else {
+                trendIcon = `<svg class="trend-icon neutral" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF9500" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>`;
+            }
+        } else {
+            trendIcon = `<svg class="trend-icon neutral" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12" /></svg>`;
+        }
+
+        // Determine badge color
+        let badgeClass = 'neutral';
+        if (week.conversao >= 50) badgeClass = 'success';
+        else if (week.conversao <= 30) badgeClass = 'warning';
+
+        return `
+            <tr>
+                <td>${week.label}</td>
+                <td>${week.novos}</td>
+                <td>${week.integrados}</td>
+                <td><span class="badge ${badgeClass}">${week.conversao}%</span></td>
+                <td>${week.tempoMedio || '-'} dias</td>
+                <td>${trendIcon}</td>
+            </tr>
+        `;
+    }).join('');
 }
 
 /**
