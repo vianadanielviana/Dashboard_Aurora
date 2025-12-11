@@ -267,37 +267,41 @@ export async function exportTableCSV() {
             return;
         }
 
-        // CSV header
+        // CSV header with BOM for Excel compatibility
+        const BOM = '\uFEFF';
         const headers = ['Nome', 'Email', 'Status', 'Dias Onboarding', 'Follow-ups', 'Score'];
 
         // CSV rows
         const rows = students.map(student => [
-            student.name || '',
-            student.email || '',
-            student.status || '',
+            (student.name || '').replace(/"/g, '""'),
+            (student.email || '').replace(/"/g, '""'),
+            (student.status || '').replace(/"/g, '""'),
             student.onboarding_days || 0,
             student.follow_ups || 0,
             student.score || 0
         ]);
 
         // Combine header and rows
-        const csvContent = [
-            headers.join(','),
-            ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
-        ].join('\n');
+        const csvContent = BOM + [
+            headers.join(';'),
+            ...rows.map(row => row.map(cell => `"${cell}"`).join(';'))
+        ].join('\r\n');
 
-        // Create blob and download
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        // Create download using data URI
+        const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
         const link = document.createElement('a');
-        const url = URL.createObjectURL(blob);
+        const filename = `relatorio_alunos_${new Date().toISOString().split('T')[0]}.csv`;
 
-        link.setAttribute('href', url);
-        link.setAttribute('download', `relatorio_alunos_${new Date().toISOString().split('T')[0]}.csv`);
-        link.style.visibility = 'hidden';
+        link.href = encodedUri;
+        link.download = filename;
 
+        // Trigger download
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+
+        // Cleanup
+        URL.revokeObjectURL(encodedUri);
 
         showToast('CSV exportado com sucesso!', 'success');
 
