@@ -129,10 +129,10 @@ function showPageContent(route) {
             if (dashboardContent) dashboardContent.style.display = 'flex';
             break;
         case 'relatorios':
-            if (relatoriosContent) relatoriosContent.style.display = 'block';
+            if (relatoriosContent) relatoriosContent.style.display = 'flex';
             break;
         case 'configuracoes':
-            if (configuracoesContent) configuracoesContent.style.display = 'block';
+            if (configuracoesContent) configuracoesContent.style.display = 'flex';
             break;
         default:
             if (dashboardContent) dashboardContent.style.display = 'flex';
