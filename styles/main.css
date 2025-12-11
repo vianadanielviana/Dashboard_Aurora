@@ -545,8 +545,21 @@ small,
 }
 
 [data-theme="light"] .neural-title {
-    color: var(--color-text-primary);
-    text-shadow: 0 0 20px rgba(201, 178, 152, 0.4);
+    color: #1D1D1F;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.8) 100%);
+    text-shadow: none;
+    border: 1px solid rgba(201, 178, 152, 0.5);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Neural Network Canvas in Light Mode */
+[data-theme="light"] .chart-card-wide {
+    background: linear-gradient(180deg, #E8E8ED 0%, #D8D8DD 100%);
+}
+
+[data-theme="light"] #neuralNetworkCanvas {
+    filter: invert(1) hue-rotate(180deg);
+    opacity: 0.7;
 }
 
 /* ====================================
