@@ -542,32 +542,148 @@ small,
    Light Mode Theme Variables
    ==================================== */
 [data-theme="light"] {
-    /* Colors - Neutral (Light Mode) */
-    --color-background: #F5F5F7;
-    --color-surface: #FFFFFF;
-    --color-surface-hover: #F0F0F2;
-    --color-border: #E0E0E5;
-    --color-border-light: #D0D0D5;
-    --color-muted: #C0C0C5;
+    /* Backgrounds */
+    --color-background: #FFFFFF;
+    --color-surface: #F5F5F7;
+    --color-surface-hover: #E5E5E7;
+    --color-surface-elevated: #FFFFFF;
 
-    /* Colors - Text */
+    /* Borders */
+    --color-border: #E5E5E7;
+    --color-border-light: #D1D1D6;
+    --color-border-hover: #D1D1D6;
+    --color-muted: #86868B;
+
+    /* Text - CRÍTICO: Garantir contraste */
     --color-text-primary: #1D1D1F;
-    --color-text-secondary: #424245;
-    --color-text-tertiary: #6E6E73;
+    /* Texto principal - PRETO */
+    --color-text-secondary: #6E6E73;
+    /* Texto secundário - CINZA ESCURO */
+    --color-text-tertiary: #86868B;
+    /* Texto terciário */
     --color-text-inverse: #FFFFFF;
 
-    /* Colors - Sidebar */
-    --color-sidebar-bg: #FFFFFF;
-    --color-sidebar-text: #6E6E73;
-    --color-sidebar-hover: #F5F5F7;
-    --color-sidebar-active-bg: rgba(201, 178, 152, 0.15);
-    --color-sidebar-active-text: #8D7D6B;
+    /* Primary (Gold) - Ajustado para light mode */
+    --color-primary: #8B7355;
+    /* Gold mais escuro */
+    --color-primary-rgb: 139, 115, 85;
+    --color-primary-dark: #6B5840;
 
-    /* Shadows - Light Mode */
+    /* Status Colors - Versões mais escuras */
+    --color-success: #248A3D;
+    /* Verde escuro */
+    --color-warning: #CC6600;
+    /* Laranja escuro */
+    --color-danger: #CC2936;
+    /* Vermelho escuro */
+    --color-info: #0066CC;
+    /* Azul escuro */
+
+    /* Sidebar */
+    --color-sidebar-bg: #F5F5F7;
+    --color-sidebar-text: #6E6E73;
+    --color-sidebar-hover: #E5E5E7;
+    --color-sidebar-active-bg: rgba(139, 115, 85, 0.15);
+    --color-sidebar-active-text: #8B7355;
+
+    /* Shadows */
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Light Mode Overrides for Specific Components */
+
+/* 1. Títulos de Seção e Cards */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] .card-title,
+[data-theme="light"] .chart-title,
+[data-theme="light"] .section-title {
+    color: #1D1D1F !important;
+}
+
+[data-theme="light"] p,
+[data-theme="light"] .text-body,
+[data-theme="light"] .card-description {
+    color: #6E6E73;
+}
+
+/* 2. Legenda do Gráfico Donut */
+[data-theme="light"] .legend-label-text {
+    color: #1D1D1F;
+}
+
+[data-theme="light"] .legend-value {
+    color: #6E6E73;
+    font-weight: 600;
+}
+
+[data-theme="light"] .legend-bar {
+    background: #E5E5E7;
+}
+
+/* 3. Cards de KPI */
+[data-theme="light"] .metric-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E5E7;
+    box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .metric-value {
+    color: #1D1D1F;
+}
+
+[data-theme="light"] .metric-label {
+    color: #6E6E73;
+}
+
+/* 4. Tabela */
+[data-theme="light"] .table-header th {
+    color: #6E6E73;
+    background: #F5F5F7;
+    border-bottom: 1px solid #E5E5E7;
+}
+
+[data-theme="light"] .table-row td {
+    color: #1D1D1F;
+    border-bottom: 1px solid #F5F5F7;
+}
+
+[data-theme="light"] .table-row:hover {
+    background: #F5F5F7;
+}
+
+[data-theme="light"] .student-name {
+    color: #1D1D1F;
+}
+
+[data-theme="light"] .student-email {
+    color: #86868B;
+}
+
+/* 5. Inputs e Dropdowns */
+[data-theme="light"] .search-input,
+[data-theme="light"] .filter-select {
+    background: #F5F5F7;
+    border: 1px solid #E5E5E7;
+    color: #1D1D1F;
+}
+
+[data-theme="light"] .search-input::placeholder {
+    color: #86868B;
+}
+
+[data-theme="light"] .search-input:focus,
+[data-theme="light"] .filter-select:focus {
+    border-color: #8B7355;
+    background: #FFFFFF;
+}
+
+/* 6. Sidebar adjustments override */
+[data-theme="light"] .sidebar {
+    border-right: 1px solid #E5E5E7;
 }
 
 /* Light mode specific overrides */

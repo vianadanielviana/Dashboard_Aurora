@@ -34,11 +34,11 @@ Chart.defaults.plugins.legend.display = false;
 function getThemeColors() {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     return {
-        ticks: isLight ? '#000000' : '#8E8E93',
-        labels: isLight ? '#1D1D1F' : '#EBEBF5',
-        grid: isLight ? '#E5E5EA' : 'rgba(255, 255, 255, 0.1)',
-        centerTextMain: isLight ? '#000000' : '#FFFFFF',
-        centerTextSub: isLight ? '#86868B' : '#888888',
+        ticks: isLight ? '#86868B' : '#8E8E93',       // Eixo Y
+        labels: isLight ? '#6E6E73' : '#EBEBF5',      // Eixo X
+        grid: isLight ? '#E5E5E7' : 'rgba(255, 255, 255, 0.1)',
+        centerTextMain: isLight ? '#1D1D1F' : '#FFFFFF',
+        centerTextSub: isLight ? '#6E6E73' : '#888888',
         borderColor: isLight ? '#FFFFFF' : '#000000'
     };
 }
