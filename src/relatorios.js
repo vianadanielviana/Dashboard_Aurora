@@ -281,27 +281,30 @@ export async function exportTableCSV() {
             student.score || 0
         ]);
 
-        // Combine header and rows
+        // Combine header and rows - using semicolon for Excel compatibility
         const csvContent = BOM + [
             headers.join(';'),
             ...rows.map(row => row.map(cell => `"${cell}"`).join(';'))
         ].join('\r\n');
 
-        // Create download using data URI
-        const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
+        // Create blob
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+
+        // Create download link
         const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
         const filename = `relatorio_alunos_${new Date().toISOString().split('T')[0]}.csv`;
 
-        link.href = encodedUri;
-        link.download = filename;
+        link.setAttribute('href', url);
+        link.setAttribute('download', filename);
+        link.style.visibility = 'hidden';
 
-        // Trigger download
         document.body.appendChild(link);
         link.click();
-        document.body.removeChild(link);
 
         // Cleanup
-        URL.revokeObjectURL(encodedUri);
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
 
         showToast('CSV exportado com sucesso!', 'success');
 
