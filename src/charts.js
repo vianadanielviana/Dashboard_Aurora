@@ -49,6 +49,10 @@ function getThemeColors() {
 export function updateChartsTheme() {
     const colors = getThemeColors();
 
+    // Update global defaults for any new charts
+    Chart.defaults.color = colors.ticks;
+    Chart.defaults.borderColor = colors.grid;
+
     if (activityChart) {
         activityChart.options.scales.y.ticks.color = colors.ticks;
         activityChart.options.scales.y.grid.color = colors.grid;
