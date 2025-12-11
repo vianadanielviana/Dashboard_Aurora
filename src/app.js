@@ -514,9 +514,331 @@ function updateMetricCards(students) {
 }
 
 /**
+ * Internationalization (i18n) System
+ */
+const translations = {
+    'pt-BR': {
+        // Sidebar
+        settings: 'Configurações',
+        dashboard: 'Dashboard',
+        students: 'Alunos',
+        reports: 'Relatórios',
+        analysis: 'Análise',
+        system: 'Sistema',
+        main: 'Principal',
+
+        // Header
+        dashboardOnboarding: 'Dashboard Onboarding',
+        lastUpdate: 'Última atualização',
+        today: 'Hoje',
+
+        // KPI Cards
+        totalStudents: 'Total de Alunos',
+        engagementRate: 'Taxa de Engajamento',
+        blockedStudents: 'Alunos Travados',
+        avgFollowUps: 'Média de Follow-ups',
+        vsLastMonth: 'vs. mês passado',
+
+        // Charts
+        onboardingDays: 'Dias de Onboarding (por aluno)',
+        studentInfo: 'Informações dos Alunos',
+        connectionMap: 'Mapa de Conexões',
+
+        // Table
+        studentDetails: 'Detalhamento de Alunos',
+        viewAll: 'Ver Todos',
+        student: 'Aluno',
+        status: 'Status',
+        daysOnboarding: 'Dias Onboarding',
+        followUps: 'Follow-ups',
+        score: 'Score',
+        actions: 'Ações',
+
+        // Status
+        engaged: 'Engajado',
+        committed: 'Empenhado',
+        blocked: 'Travado',
+        risk: 'Risco',
+        completed: 'Concluído',
+
+        // Modal
+        studentList: 'Lista de Alunos',
+        studentDetailsTitle: 'Detalhes do Aluno',
+        loadingStudents: 'Carregando alunos...',
+        noStudentsFound: 'Nenhum aluno encontrado',
+        days: 'Dias',
+        motivations: 'Motivações',
+        doubts: 'Dúvidas',
+        context: 'Contexto',
+        sentiment: 'Sentimento'
+    },
+    'en-US': {
+        // Sidebar
+        settings: 'Settings',
+        dashboard: 'Dashboard',
+        students: 'Students',
+        reports: 'Reports',
+        analysis: 'Analysis',
+        system: 'System',
+        main: 'Main',
+
+        // Header
+        dashboardOnboarding: 'Onboarding Dashboard',
+        lastUpdate: 'Last update',
+        today: 'Today',
+
+        // KPI Cards
+        totalStudents: 'Total Students',
+        engagementRate: 'Engagement Rate',
+        blockedStudents: 'Blocked Students',
+        avgFollowUps: 'Avg. Follow-ups',
+        vsLastMonth: 'vs. last month',
+
+        // Charts
+        onboardingDays: 'Onboarding Days (per student)',
+        studentInfo: 'Student Information',
+        connectionMap: 'Connection Map',
+
+        // Table
+        studentDetails: 'Student Details',
+        viewAll: 'View All',
+        student: 'Student',
+        status: 'Status',
+        daysOnboarding: 'Onboarding Days',
+        followUps: 'Follow-ups',
+        score: 'Score',
+        actions: 'Actions',
+
+        // Status
+        engaged: 'Engaged',
+        committed: 'Committed',
+        blocked: 'Blocked',
+        risk: 'At Risk',
+        completed: 'Completed',
+
+        // Modal
+        studentList: 'Student List',
+        studentDetailsTitle: 'Student Details',
+        loadingStudents: 'Loading students...',
+        noStudentsFound: 'No students found',
+        days: 'Days',
+        motivations: 'Motivations',
+        doubts: 'Doubts',
+        context: 'Context',
+        sentiment: 'Sentiment'
+    }
+};
+
+let currentLanguage = localStorage.getItem('language') || 'pt-BR';
+
+/**
+ * Apply translations to the page
+ */
+function applyTranslations() {
+    const t = translations[currentLanguage];
+
+    // Update all elements with data-i18n attribute
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) {
+            el.textContent = t[key];
+        }
+    });
+
+    // Update page title
+    document.querySelector('.page-title')?.textContent &&
+        (document.querySelector('.page-title').textContent = t.dashboardOnboarding);
+
+    // Update KPI labels
+    const metricLabels = document.querySelectorAll('.metric-label');
+    if (metricLabels.length >= 4) {
+        metricLabels[0].textContent = t.totalStudents;
+        metricLabels[1].textContent = t.engagementRate;
+        metricLabels[2].textContent = t.blockedStudents;
+        metricLabels[3].textContent = t.avgFollowUps;
+    }
+
+    // Update chart titles
+    const chartTitles = document.querySelectorAll('.chart-title');
+    chartTitles.forEach(title => {
+        if (title.textContent.includes('Dias') || title.textContent.includes('Days')) {
+            title.textContent = t.onboardingDays;
+        } else if (title.textContent.includes('Informações') || title.textContent.includes('Information')) {
+            title.textContent = t.studentInfo;
+        }
+    });
+
+    // Update table header
+    const tableTitle = document.querySelector('.table-title');
+    if (tableTitle) tableTitle.textContent = t.studentDetails;
+
+    const tableLink = document.querySelector('.table-link');
+    if (tableLink) tableLink.textContent = t.viewAll;
+
+    // Update table column headers
+    const tableHeaders = document.querySelectorAll('.data-table th');
+    if (tableHeaders.length >= 6) {
+        tableHeaders[0].textContent = t.student;
+        tableHeaders[1].textContent = t.status;
+        tableHeaders[2].textContent = t.daysOnboarding;
+        tableHeaders[3].textContent = t.followUps;
+        tableHeaders[4].textContent = t.score;
+        tableHeaders[5].textContent = t.actions;
+    }
+
+    // Update nav labels
+    const navLabels = document.querySelectorAll('.nav-group-label');
+    navLabels.forEach(label => {
+        if (label.textContent.includes('Principal') || label.textContent.includes('Main')) {
+            label.textContent = t.main;
+        } else if (label.textContent.includes('Análise') || label.textContent.includes('Analysis')) {
+            label.textContent = t.analysis;
+        } else if (label.textContent.includes('Sistema') || label.textContent.includes('System')) {
+            label.textContent = t.system;
+        }
+    });
+
+    console.log(`🌍 Language changed to: ${currentLanguage}`);
+}
+
+/**
+ * Initialize Theme Toggle
+ */
+function initThemeToggle() {
+    const themeToggle = document.getElementById('themeToggle');
+    if (!themeToggle) return;
+
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+
+        console.log(`🎨 Theme changed to: ${newTheme}`);
+    });
+}
+
+/**
+ * Initialize Language Selector
+ */
+function initLanguageSelector() {
+    const languageSelector = document.getElementById('languageSelector');
+    const languageCurrent = document.getElementById('languageCurrent');
+    const languageDropdown = document.getElementById('languageDropdown');
+
+    if (!languageSelector || !languageCurrent) return;
+
+    // Set initial state from localStorage
+    updateLanguageDisplay();
+    applyTranslations();
+
+    // Toggle dropdown
+    languageCurrent.addEventListener('click', (e) => {
+        e.stopPropagation();
+        languageSelector.classList.toggle('open');
+    });
+
+    // Handle language selection
+    const languageOptions = document.querySelectorAll('.language-option');
+    languageOptions.forEach(option => {
+        option.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const newLang = option.getAttribute('data-lang');
+
+            // Update active state
+            languageOptions.forEach(opt => opt.classList.remove('active'));
+            option.classList.add('active');
+
+            // Update current language
+            currentLanguage = newLang;
+            localStorage.setItem('language', newLang);
+
+            // Update display and translations
+            updateLanguageDisplay();
+            applyTranslations();
+
+            // Close dropdown
+            languageSelector.classList.remove('open');
+        });
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', () => {
+        languageSelector.classList.remove('open');
+    });
+}
+
+/**
+ * Update language display in selector
+ */
+function updateLanguageDisplay() {
+    const languageLabel = document.querySelector('.language-label');
+    const currentFlag = document.querySelector('.language-current .flag-icon');
+
+    if (currentLanguage === 'en-US') {
+        if (languageLabel) languageLabel.textContent = 'EN-US';
+        // Swap to US flag
+        if (currentFlag) {
+            currentFlag.outerHTML = `
+                <svg class="flag-icon flag-us" viewBox="0 0 36 24">
+                    <rect width="36" height="24" fill="#B22234"/>
+                    <rect y="1.85" width="36" height="1.85" fill="#fff"/>
+                    <rect y="5.54" width="36" height="1.85" fill="#fff"/>
+                    <rect y="9.23" width="36" height="1.85" fill="#fff"/>
+                    <rect y="12.92" width="36" height="1.85" fill="#fff"/>
+                    <rect y="16.62" width="36" height="1.85" fill="#fff"/>
+                    <rect y="20.31" width="36" height="1.85" fill="#fff"/>
+                    <rect width="14.4" height="12.92" fill="#3C3B6E"/>
+                    <g fill="#fff">
+                        <circle cx="2.4" cy="1.5" r="0.6"/>
+                        <circle cx="4.8" cy="1.5" r="0.6"/>
+                        <circle cx="7.2" cy="1.5" r="0.6"/>
+                        <circle cx="9.6" cy="1.5" r="0.6"/>
+                        <circle cx="12" cy="1.5" r="0.6"/>
+                        <circle cx="1.2" cy="3" r="0.6"/>
+                        <circle cx="3.6" cy="3" r="0.6"/>
+                        <circle cx="6" cy="3" r="0.6"/>
+                        <circle cx="8.4" cy="3" r="0.6"/>
+                        <circle cx="10.8" cy="3" r="0.6"/>
+                        <circle cx="13.2" cy="3" r="0.6"/>
+                    </g>
+                </svg>
+            `;
+        }
+    } else {
+        if (languageLabel) languageLabel.textContent = 'PT-BR';
+        // Swap to BR flag
+        if (currentFlag) {
+            currentFlag.outerHTML = `
+                <svg class="flag-icon flag-br" viewBox="0 0 36 24">
+                    <rect width="36" height="24" fill="#009739"/>
+                    <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00"/>
+                    <circle cx="18" cy="12" r="6" fill="#002776"/>
+                    <path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1"/>
+                </svg>
+            `;
+        }
+    }
+
+    // Update active state in dropdown
+    document.querySelectorAll('.language-option').forEach(opt => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang') === currentLanguage);
+    });
+}
+
+/**
  * Initialize App
  */
 export async function initApp() {
+    // Initialize theme and language first (before content loads)
+    initThemeToggle();
+    initLanguageSelector();
+
     // Initialize table
     cachedStudents = await getStudents();
     await renderStudentsTable();
@@ -544,3 +866,4 @@ export async function initApp() {
 }
 
 export { renderStudentsTable, updateTimestamp };
+

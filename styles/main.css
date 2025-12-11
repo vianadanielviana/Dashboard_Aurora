@@ -338,6 +338,218 @@ small,
 }
 
 /* ====================================
+   Nav Item with Toggle (Configurações + Theme)
+   ==================================== */
+.nav-item-with-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.nav-item-with-toggle .nav-item {
+    flex: 1;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    color: var(--color-text-tertiary);
+    border: 1px solid var(--color-border);
+}
+
+.theme-toggle:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.theme-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Show/hide icons based on theme */
+.theme-icon-light {
+    display: none;
+}
+
+.theme-icon-dark {
+    display: block;
+}
+
+[data-theme="light"] .theme-icon-light {
+    display: block;
+}
+
+[data-theme="light"] .theme-icon-dark {
+    display: none;
+}
+
+/* ====================================
+   Language Selector
+   ==================================== */
+.language-selector {
+    position: relative;
+    cursor: pointer;
+    margin-top: var(--spacing-2);
+}
+
+.language-current {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+}
+
+.language-current:hover {
+    border-color: var(--color-primary);
+    background: var(--color-surface-hover);
+}
+
+.flag-icon {
+    width: 24px;
+    height: 16px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.language-label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+}
+
+.chevron-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--color-text-tertiary);
+    margin-left: auto;
+    transition: transform var(--transition-fast);
+}
+
+.language-selector.open .chevron-icon {
+    transform: rotate(180deg);
+}
+
+/* Dropdown */
+.language-dropdown {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-1);
+    margin-bottom: var(--spacing-1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all var(--transition-fast);
+    z-index: 200;
+    box-shadow: var(--shadow-lg);
+}
+
+.language-selector.open .language-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    padding: var(--spacing-2) var(--spacing-3);
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.language-option:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
+}
+
+.language-option.active {
+    background: var(--color-primary-bg);
+    color: var(--color-primary);
+}
+
+/* ====================================
+   Light Mode Theme Variables
+   ==================================== */
+[data-theme="light"] {
+    /* Colors - Neutral (Light Mode) */
+    --color-background: #F5F5F7;
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #F0F0F2;
+    --color-border: #E0E0E5;
+    --color-border-light: #D0D0D5;
+    --color-muted: #C0C0C5;
+
+    /* Colors - Text */
+    --color-text-primary: #1D1D1F;
+    --color-text-secondary: #424245;
+    --color-text-tertiary: #6E6E73;
+    --color-text-inverse: #FFFFFF;
+
+    /* Colors - Sidebar */
+    --color-sidebar-bg: #FFFFFF;
+    --color-sidebar-text: #6E6E73;
+    --color-sidebar-hover: #F5F5F7;
+    --color-sidebar-active-bg: rgba(201, 178, 152, 0.15);
+    --color-sidebar-active-text: #8D7D6B;
+
+    /* Shadows - Light Mode */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Light mode specific overrides */
+[data-theme="light"] .sidebar::after {
+    background: var(--color-surface);
+}
+
+[data-theme="light"] .logo-text {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .nav-item:hover {
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .nav-item.active {
+    color: var(--color-primary-dark);
+}
+
+[data-theme="light"] .neural-title {
+    color: var(--color-text-primary);
+    text-shadow: 0 0 20px rgba(201, 178, 152, 0.4);
+}
+
+/* ====================================
    4. Main Content
    ==================================== */
 .main-content {
