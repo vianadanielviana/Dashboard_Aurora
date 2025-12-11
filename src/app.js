@@ -4,6 +4,7 @@
  */
 
 import { getStudents, subscribeToUpdates } from './supabase.js';
+import { updateChartsTheme } from './charts.js';
 
 /**
  * Get score bar color based on value
@@ -807,6 +808,8 @@ function applyTranslations() {
     console.log(`🌍 Language changed to: ${currentLanguage}`);
 }
 
+
+
 /**
  * Initialize Theme Toggle
  */
@@ -817,6 +820,8 @@ function initThemeToggle() {
     // Load saved theme or default to dark
     const savedTheme = localStorage.getItem('theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
+    // Ensure charts match initial theme
+    setTimeout(updateChartsTheme, 100);
 
     themeToggle.addEventListener('click', () => {
         const currentTheme = document.documentElement.getAttribute('data-theme');
@@ -826,6 +831,9 @@ function initThemeToggle() {
         localStorage.setItem('theme', newTheme);
 
         console.log(`🎨 Theme changed to: ${newTheme}`);
+
+        // Update charts colors
+        updateChartsTheme();
     });
 }
 

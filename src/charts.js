@@ -30,6 +30,38 @@ Chart.defaults.color = COLORS.textSecondary;
 Chart.defaults.borderColor = COLORS.gridColor;
 Chart.defaults.plugins.legend.display = false;
 
+// Helper to get theme-aware colors
+function getThemeColors() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    return {
+        ticks: isLight ? '#000000' : '#8E8E93',
+        labels: isLight ? '#1D1D1F' : '#EBEBF5',
+        grid: isLight ? '#E5E5EA' : 'rgba(255, 255, 255, 0.1)',
+        centerTextMain: isLight ? '#000000' : '#FFFFFF',
+        centerTextSub: isLight ? '#86868B' : '#888888',
+        borderColor: isLight ? '#FFFFFF' : '#000000'
+    };
+}
+
+/**
+ * Update all charts when theme changes
+ */
+export function updateChartsTheme() {
+    const colors = getThemeColors();
+
+    if (activityChart) {
+        activityChart.options.scales.y.ticks.color = colors.ticks;
+        activityChart.options.scales.y.grid.color = colors.grid;
+        activityChart.options.scales.x.ticks.color = colors.labels;
+        activityChart.update();
+    }
+
+    if (statusChart) {
+        statusChart.data.datasets[0].borderColor = colors.borderColor;
+        statusChart.update(); // Plugin handles text color via getThemeColors
+    }
+}
+
 /**
  * Initialize Activity Chart (Stacked Bar Chart)
  */
@@ -47,6 +79,8 @@ export async function initActivityChart() {
     const values = Array.isArray(activityData) && activityData.length === 7
         ? activityData
         : [0, 0, 0, 0, 0, 0, 0];
+
+    const themeColors = getThemeColors();
 
     const data = {
         labels: labels,
@@ -98,11 +132,11 @@ export async function initActivityChart() {
                     display: true,
                     beginAtZero: true,
                     grid: {
-                        color: 'rgba(255, 255, 255, 0.1)',
+                        color: themeColors.grid,
                         drawBorder: false
                     },
                     ticks: {
-                        color: '#8E8E93',
+                        color: themeColors.ticks,
                         font: { family: 'Inter', size: 10 },
                         stepSize: 1
                     },
@@ -111,7 +145,7 @@ export async function initActivityChart() {
                 x: {
                     grid: { display: false },
                     ticks: {
-                        color: '#EBEBF5',
+                        color: themeColors.labels,
                         font: { family: 'Inter', size: 13, weight: 600 },
                         padding: 12
                     },
@@ -154,12 +188,14 @@ export async function initStatusChart() {
         { label: 'Risco', value: total > 0 ? Math.round((statusCounts.risco || 0) / total * 100) : 0, count: statusCounts.risco || 0, color: COLORS.danger }
     ];
 
+    const themeColors = getThemeColors();
+
     const data = {
         labels: statusData.map(item => item.label),
         datasets: [{
             data: statusData.map(item => item.count),
             backgroundColor: statusData.map(item => item.color),
-            borderColor: '#000000',
+            borderColor: themeColors.borderColor,
             borderWidth: 2,
             hoverOffset: 8
         }]
@@ -172,16 +208,18 @@ export async function initStatusChart() {
             const { ctx, chartArea: { width, height } } = chart;
             ctx.save();
 
+            const colors = getThemeColors(); // Get colors dynamically
+
             // Valor total
             ctx.font = "bold 28px 'Inter', sans-serif";
-            ctx.fillStyle = '#FFFFFF';
+            ctx.fillStyle = colors.centerTextMain;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(total, width / 2, height / 2 - 8);
 
             // Label "ALUNOS"
             ctx.font = "600 10px 'Inter', sans-serif";
-            ctx.fillStyle = '#888888';
+            ctx.fillStyle = colors.centerTextSub;
             ctx.letterSpacing = '0.1em';
             ctx.fillText('ALUNOS', width / 2, height / 2 + 16);
 

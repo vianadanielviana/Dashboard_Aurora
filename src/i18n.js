@@ -188,18 +188,16 @@ export function setLanguage(lang) {
         if (opt.dataset.lang === lang) {
             opt.classList.add('active');
 
-            // Sync flag to trigger if needed (optional complex SVG copy, or just hide/show if we had multiple imgs)
-            // For now, simple text update. Full SVG copy is complex efficiently without cloning.
-            // Let's just update text 'PT-BR' / 'EN-US'
-            if (currentLangLabel) currentLangLabel.textContent = lang === 'pt-BR' ? 'PT-BR' : 'EN-US';
+            // Sync flag to trigger
+            if (currentLangLabel) {
+                // Update label to full name as requested
+                currentLangLabel.textContent = lang === 'pt-BR' ? 'Português (BR)' : 'English (US)';
+            }
 
-            // Update flag based on lang
+            // Update flag
             if (currentFlag) {
-                // Simplest way: toggle visibility of predefined SVGs inside trigger? 
-                // Or just replace innerHTML. Let's replace innerHTML from the clicked option's SVG
                 const selectedFlag = opt.querySelector('svg');
                 if (selectedFlag) currentFlag.innerHTML = selectedFlag.innerHTML;
-                // Also update viewBox if different (US/BR flags might differ in ratio, but here looks same 36 24)
             }
         } else {
             opt.classList.remove('active');
