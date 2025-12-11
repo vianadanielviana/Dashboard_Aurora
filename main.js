@@ -11,6 +11,7 @@ import { initApp } from './src/app.js';
 import { initRouter } from './src/router.js';
 import { initRelatoriosPage, exportReportPDF } from './src/relatorios.js';
 import { initConfiguracoesPage } from './src/configuracoes.js';
+import { initI18n } from './src/i18n.js'; // Import i18n
 
 // Expose export functions globally for onclick handlers
 window.exportReportPDF = exportReportPDF;
@@ -20,6 +21,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.log('🚀 Dashboard Lendário carregando...');
 
     try {
+        // Initialize I18n first to set correct text
+        initI18n();
+        console.log('✅ I18n inicializado');
+
         // Initialize Supabase
         await initSupabase();
         console.log('✅ Supabase conectado');
@@ -49,22 +54,22 @@ document.addEventListener('DOMContentLoaded', async () => {
             initConfiguracoesPage();
         }
 
-        // Listen for route changes to initialize pages
-        window.addEventListener('hashchange', async () => {
-            const newHash = window.location.hash.slice(1);
-            if (newHash === 'relatorios') {
-                await initRelatoriosPage();
-            } else if (newHash === 'configuracoes') {
-                initConfiguracoesPage();
-            }
-        });
-
         // Show success toast
         showToast('Sistema "Lendário" carregado com sucesso!', 'success');
 
     } catch (error) {
-        console.error('❌ Erro ao carregar:', error);
-        showToast('Erro ao conectar com o banco de dados', 'error');
+        console.error('❌ Erro na inicialização:', error);
+        showToast('Erro ao inicializar aplicação', 'error');
+    }
+});
+
+// Listen for route changes to initialize pages
+window.addEventListener('hashchange', async () => {
+    const newHash = window.location.hash.slice(1);
+    if (newHash === 'relatorios') {
+        await initRelatoriosPage();
+    } else if (newHash === 'configuracoes') {
+        initConfiguracoesPage();
     }
 });
 

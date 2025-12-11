@@ -73,7 +73,7 @@
                         <path
                             d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
                     </svg>
-                    <span data-i18n="settings">Configurações</span>
+                    <span data-i18n="sidebar.settings">Settings</span>
                 </a>
                 <!-- Theme Toggle -->
                 <button class="theme-toggle" id="themeToggle" title="Alternar tema">
@@ -94,61 +94,47 @@
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
                     </svg>
                 </button>
-            </div>
 
-            <!-- Language Selector -->
-            <div class="nav-item language-selector" id="languageSelector">
-                <div class="language-current" id="languageCurrent">
-                    <!-- Bandeira do Brasil -->
-                    <svg class="flag-icon flag-br" viewBox="0 0 36 24">
-                        <rect width="36" height="24" fill="#009739" />
-                        <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" />
-                        <circle cx="18" cy="12" r="6" fill="#002776" />
-                        <path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1" />
-                    </svg>
-                    <span class="language-label">PT-BR</span>
-                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </div>
-                <!-- Dropdown -->
-                <div class="language-dropdown" id="languageDropdown">
-                    <button class="language-option active" data-lang="pt-BR">
-                        <svg class="flag-icon flag-br" viewBox="0 0 36 24">
-                            <rect width="36" height="24" fill="#009739" />
-                            <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" />
-                            <circle cx="18" cy="12" r="6" fill="#002776" />
-                            <path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1" />
-                        </svg>
-                        <span>Português (BR)</span>
-                    </button>
-                    <button class="language-option" data-lang="en-US">
-                        <!-- Bandeira dos EUA -->
-                        <svg class="flag-icon flag-us" viewBox="0 0 36 24">
-                            <rect width="36" height="24" fill="#B22234" />
-                            <rect y="1.85" width="36" height="1.85" fill="#fff" />
-                            <rect y="5.54" width="36" height="1.85" fill="#fff" />
-                            <rect y="9.23" width="36" height="1.85" fill="#fff" />
-                            <rect y="12.92" width="36" height="1.85" fill="#fff" />
-                            <rect y="16.62" width="36" height="1.85" fill="#fff" />
-                            <rect y="20.31" width="36" height="1.85" fill="#fff" />
-                            <rect width="14.4" height="12.92" fill="#3C3B6E" />
-                            <g fill="#fff">
-                                <circle cx="2.4" cy="1.5" r="0.6" />
-                                <circle cx="4.8" cy="1.5" r="0.6" />
-                                <circle cx="7.2" cy="1.5" r="0.6" />
-                                <circle cx="9.6" cy="1.5" r="0.6" />
-                                <circle cx="12" cy="1.5" r="0.6" />
-                                <circle cx="1.2" cy="3" r="0.6" />
-                                <circle cx="3.6" cy="3" r="0.6" />
-                                <circle cx="6" cy="3" r="0.6" />
-                                <circle cx="8.4" cy="3" r="0.6" />
-                                <circle cx="10.8" cy="3" r="0.6" />
-                                <circle cx="13.2" cy="3" r="0.6" />
-                            </g>
-                        </svg>
-                        <span>English (US)</span>
-                    </button>
+                <!-- Language Selector -->
+                <div class="language-selector-container">
+                    <div class="language-dropdown" id="languageDropdown">
+                        <button class="language-option active" data-lang="pt-BR">
+                            <svg class="flag-icon flag-br" viewBox="0 0 36 24">
+                                <rect width="36" height="24" fill="#009739" />
+                                <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" />
+                                <circle cx="18" cy="12" r="6" fill="#002776" />
+                                <path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1" />
+                            </svg>
+                            <span data-i18n="portuguese_br">Português (BR)</span>
+                        </button>
+                        <button class="language-option" data-lang="en-US">
+                            <!-- Bandeira dos EUA -->
+                            <svg class="flag-icon flag-us" viewBox="0 0 36 24">
+                                <rect width="36" height="24" fill="#B22234" />
+                                <rect y="1.85" width="36" height="1.85" fill="#fff" />
+                                <rect y="5.54" width="36" height="1.85" fill="#fff" />
+                                <rect y="9.23" width="36" height="1.85" fill="#fff" />
+                                <rect y="12.92" width="36" height="1.85" fill="#fff" />
+                                <rect y="16.62" width="36" height="1.85" fill="#fff" />
+                                <rect y="20.31" width="36" height="1.85" fill="#fff" />
+                                <rect width="14.4" height="12.92" fill="#3C3B6E" />
+                                <g fill="#fff">
+                                    <circle cx="2.4" cy="1.5" r="0.6" />
+                                    <circle cx="4.8" cy="1.5" r="0.6" />
+                                    <circle cx="7.2" cy="1.5" r="0.6" />
+                                    <circle cx="9.6" cy="1.5" r="0.6" />
+                                    <circle cx="12" cy="1.5" r="0.6" />
+                                    <circle cx="1.2" cy="3" r="0.6" />
+                                    <circle cx="3.6" cy="3" r="0.6" />
+                                    <circle cx="6" cy="3" r="0.6" />
+                                    <circle cx="8.4" cy="3" r="0.6" />
+                                    <circle cx="10.8" cy="3" r="0.6" />
+                                    <circle cx="13.2" cy="3" r="0.6" />
+                                </g>
+                            </svg>
+                            <span data-i18n="english_us">English (US)</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -166,7 +152,7 @@
                         <line x1="3" y1="18" x2="21" y2="18" />
                     </svg>
                 </button>
-                <h1 class="page-title">Dashboard Onboarding</h1>
+                <h1 class="page-title" data-i18n="header.dashboard_title">Dashboard Onboarding</h1>
             </div>
             <div class="header-right">
                 <span class="last-update status-online">Última atualização: Hoje, 10:30</span>
@@ -180,7 +166,7 @@
                 <!-- Card 1: Total de Alunos -->
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Total de Alunos</span>
+                        <span class="metric-label" data-i18n="dashboard.total_alunos">Total de Alunos</span>
                         <div class="metric-icon metric-icon-blue">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round">
@@ -207,7 +193,7 @@
                 <!-- Card 2: Taxa de Engajamento -->
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Taxa de Engajamento</span>
+                        <span class="metric-label" data-i18n="dashboard.taxa_engajamento">Taxa de Engajamento</span>
                         <div class="metric-icon metric-icon-green">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round">
@@ -230,7 +216,7 @@
                 <!-- Card 3: Alunos Travados -->
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Alunos Travados</span>
+                        <span class="metric-label" data-i18n="dashboard.alunos_travados">Alunos Travados</span>
                         <div class="metric-icon metric-icon-orange">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round">
@@ -292,7 +278,8 @@
                 <!-- Bar Chart: Atividade de Onboarding -->
                 <div class="chart-card">
                     <div class="chart-header">
-                        <h2 class="chart-title">Dias de Onboarding (por aluno)</h2>
+                        <h2 class="chart-title" data-i18n="dashboard.atividades_onboarding">Dias de Onboarding (por
+                            aluno)</h2>
                     </div>
                     <div class="chart-body">
                         <canvas id="activityChart"></canvas>
@@ -302,7 +289,7 @@
                 <!-- Doughnut Chart: Status -->
                 <div class="chart-card">
                     <div class="chart-header">
-                        <h2 class="chart-title">Informações dos Alunos</h2>
+                        <h2 class="chart-title" data-i18n="dashboard.distribuicao_status">Informações dos Alunos</h2>
                     </div>
                     <div class="chart-body chart-body-doughnut">
                         <canvas id="statusChart"></canvas>
@@ -314,8 +301,8 @@
             <!-- Table Section -->
             <div class="table-card">
                 <div class="table-header">
-                    <h2 class="table-title">Detalhamento de Alunos</h2>
-                    <a href="#" class="table-link">Ver Todos</a>
+                    <h2 class="table-title" data-i18n="dashboard.ultimos_alunos">Detalhamento de Alunos</h2>
+                    <a href="#" class="table-link" data-i18n="dashboard.ver_todos">Ver Todos</a>
                 </div>
                 <!-- Table Filters -->
                 <div class="table-filters">
@@ -328,7 +315,7 @@
                     </div>
                     <div class="filter-dropdowns">
                         <select class="filter-select" id="statusFilter">
-                            <option value="">Todos os Status</option>
+                            <option value="" data-i18n="dashboard.filtros.status">Todos os Status</option>
                             <option value="concluido">Integrado</option>
                             <option value="engajado">Engajado</option>
                             <option value="empenhado">Empenhado</option>
@@ -336,7 +323,7 @@
                             <option value="risco">Risco</option>
                         </select>
                         <select class="filter-select" id="sortFilter">
-                            <option value="nome">Ordenar por Nome</option>
+                            <option value="nome" data-i18n="dashboard.filtros.ordenar">Ordenar por Nome</option>
                             <option value="dias">Ordenar por Dias</option>
                             <option value="score">Ordenar por Score</option>
                             <option value="followups">Ordenar por Follow-ups</option>
@@ -544,8 +531,9 @@
         <!-- Page Header -->
         <header class="page-header">
             <div class="page-header-content">
-                <h1 class="page-title">Relatórios</h1>
-                <p class="page-subtitle">Análise detalhada do desempenho de onboarding</p>
+                <h1 class="page-title" data-i18n="header.relatorios_title">Relatórios</h1>
+                <p class="page-subtitle" data-i18n="header.relatorios_subtitle">Análise detalhada do desempenho de
+                    onboarding</p>
             </div>
             <div class="page-header-actions">
                 <button class="btn-secondary">
@@ -555,7 +543,7 @@
                         <line x1="8" y1="2" x2="8" y2="6" />
                         <line x1="3" y1="10" x2="21" y2="10" />
                     </svg>
-                    Últimos 30 dias
+                    <span data-i18n="relatorios.periodo.ultimos_30">Últimos 30 dias</span>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="6 9 12 15 18 9" />
                     </svg>
@@ -566,18 +554,18 @@
                         <polyline points="7 10 12 15 17 10" />
                         <line x1="12" y1="15" x2="12" y2="3" />
                     </svg>
-                    Exportar PDF
+                    <span data-i18n="relatorios.export_pdf">Exportar PDF</span>
                 </button>
             </div>
         </header>
 
         <!-- Period Filters -->
         <div class="report-filters">
-            <button class="filter-chip active">7 dias</button>
-            <button class="filter-chip">15 dias</button>
-            <button class="filter-chip">30 dias</button>
-            <button class="filter-chip">90 dias</button>
-            <button class="filter-chip">Personalizado</button>
+            <button class="filter-chip active" data-i18n="relatorios.periodo.dias_7">7 dias</button>
+            <button class="filter-chip" data-i18n="relatorios.periodo.dias_15">15 dias</button>
+            <button class="filter-chip" data-i18n="relatorios.periodo.dias_30">30 dias</button>
+            <button class="filter-chip" data-i18n="relatorios.periodo.dias_90">90 dias</button>
+            <button class="filter-chip" data-i18n="relatorios.periodo.personalizado">Personalizado</button>
         </div>
 
         <!-- Report Metrics Grid -->
@@ -592,7 +580,8 @@
                     </svg>
                 </div>
                 <div class="report-metric-content">
-                    <span class="report-metric-label">Total de Alunos Onboardeados</span>
+                    <span class="report-metric-label" data-i18n="relatorios.metrics.total_onboarded">Total de Alunos
+                        Onboardeados</span>
                     <span class="report-metric-value" id="reportMetricTotal">--</span>
                     <span class="report-metric-change positive">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -612,7 +601,8 @@
                     </svg>
                 </div>
                 <div class="report-metric-content">
-                    <span class="report-metric-label">Tempo Médio de Onboarding</span>
+                    <span class="report-metric-label" data-i18n="relatorios.metrics.tempo_medio">Tempo Médio de
+                        Onboarding</span>
                     <span class="report-metric-value"><span id="reportMetricDays">--</span> <small>dias</small></span>
                     <span class="report-metric-change positive">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -632,7 +622,8 @@
                     </svg>
                 </div>
                 <div class="report-metric-content">
-                    <span class="report-metric-label">Taxa de Conclusão</span>
+                    <span class="report-metric-label" data-i18n="relatorios.metrics.taxa_conclusao">Taxa de
+                        Conclusão</span>
                     <span class="report-metric-value" id="reportMetricRate">--%</span>
                     <span class="report-metric-change positive">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -654,7 +645,7 @@
                     </svg>
                 </div>
                 <div class="report-metric-content">
-                    <span class="report-metric-label">Alunos em Risco</span>
+                    <span class="report-metric-label" data-i18n="relatorios.metrics.risco">Alunos em Risco</span>
                     <span class="report-metric-value" id="reportMetricRisk">--</span>
                     <span class="report-metric-change negative">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -672,14 +663,14 @@
             <!-- Evolution Chart -->
             <div class="chart-card">
                 <div class="chart-header">
-                    <h2 class="chart-title">Evolução do Onboarding</h2>
+                    <h2 class="chart-title" data-i18n="relatorios.charts.evolucao">Evolução do Onboarding</h2>
                     <div class="chart-legend">
                         <span class="legend-item"><span class="legend-dot" style="background: #C9B298;"></span>
-                            Integrados</span>
+                            <span data-i18n="relatorios.charts.integrados">Integrados</span></span>
                         <span class="legend-item"><span class="legend-dot" style="background: #34C759;"></span>
-                            Engajados</span>
+                            <span data-i18n="relatorios.charts.engajados">Engajados</span></span>
                         <span class="legend-item"><span class="legend-dot" style="background: #FF9500;"></span>
-                            Travados</span>
+                            <span data-i18n="relatorios.charts.travados">Travados</span></span>
                     </div>
                 </div>
                 <div class="chart-body">
@@ -690,7 +681,7 @@
             <!-- Funnel Chart -->
             <div class="chart-card">
                 <div class="chart-header">
-                    <h2 class="chart-title">Funil de Onboarding</h2>
+                    <h2 class="chart-title" data-i18n="relatorios.charts.funil">Funil de Onboarding</h2>
                 </div>
                 <div class="chart-body funnel-container">
                     <div class="funnel-stages" id="funnelStages">
@@ -703,19 +694,19 @@
         <!-- Performance Table -->
         <div class="table-card">
             <div class="table-header">
-                <h2 class="table-title">Performance Semanal</h2>
+                <h2 class="table-title" data-i18n="relatorios.charts.performance">Performance Semanal</h2>
 
             </div>
             <div class="table-wrapper">
                 <table class="report-table">
                     <thead>
                         <tr>
-                            <th>Semana</th>
-                            <th>Novos Alunos</th>
-                            <th>Integrados</th>
-                            <th>Taxa Conversão</th>
-                            <th>Tempo Médio</th>
-                            <th>Tendência</th>
+                            <th data-i18n="relatorios.table.semana">Semana</th>
+                            <th data-i18n="relatorios.table.novos">Novos Alunos</th>
+                            <th data-i18n="relatorios.table.integrados">Integrados</th>
+                            <th data-i18n="relatorios.table.conversao">Taxa Conversão</th>
+                            <th data-i18n="relatorios.table.tempo">Tempo Médio</th>
+                            <th data-i18n="relatorios.table.tendencia">Tendência</th>
                         </tr>
                     </thead>
                     <tbody id="performanceTableBody">
