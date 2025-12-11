@@ -276,56 +276,79 @@ function renderPerformanceTable(weeklyData) {
 /**
  * Initialize Funnel Chart
  */
+/**
+ * Initialize Funnel Chart
+ */
 async function initFunnelChart() {
-    const students = await getStudents();
-    const total = students.length || 1;
+    try {
+        const students = await getStudents();
+        const total = students.length; // Use raw length, handle 0 in calc
 
-    const funnelData = [
-        {
-            stage: 'Cadastrados',
-            value: total,
-            percentage: '100%',
-            color: '#007AFF'
-        },
-        {
-            stage: 'Empenhados',
-            value: students.filter(s => ['empenhado', 'engajado', 'concluido'].includes(s.status?.toLowerCase())).length,
-            percentage: '',
-            color: '#007AFF'
-        },
-        {
-            stage: 'Engajados',
-            value: students.filter(s => ['engajado', 'concluido'].includes(s.status?.toLowerCase())).length,
-            percentage: '',
-            color: '#34C759'
-        },
-        {
-            stage: 'Integrados',
-            value: students.filter(s => s.status?.toLowerCase() === 'concluido').length,
-            percentage: '',
-            color: '#C9B298'
+        if (!students) {
+            console.error('No students data for funnel');
+            return;
         }
-    ];
 
-    // Calculate percentages
-    funnelData.forEach(item => {
-        item.percentage = `${Math.round((item.value / total) * 100)}%`;
-    });
+        // Helper for safe percentage
+        const calcPercent = (val) => total > 0 ? Math.round((val / total) * 100) : 0;
 
-    // Update funnel visualization
-    const funnelContainer = document.getElementById('funnelStages');
-    if (!funnelContainer) return;
+        // Calculate stages
+        const cadastrados = total;
+        const empenhados = students.filter(s => ['empenhado', 'engajado', 'concluido'].includes((s.status || '').toLowerCase())).length;
+        const engajados = students.filter(s => ['engajado', 'concluido'].includes((s.status || '').toLowerCase())).length;
+        const integrados = students.filter(s => (s.status || '').toLowerCase() === 'concluido').length;
 
-    funnelContainer.innerHTML = funnelData.map(item => `
-        <div class="funnel-stage">
-            <div class="funnel-bar" style="width: ${(item.value / total) * 100}%; background-color: ${item.color}"></div>
-            <div class="funnel-info">
-                <span class="funnel-label">${item.stage}</span>
-                <span class="funnel-value">${item.value}</span>
-                <span class="funnel-percentage">${item.percentage}</span>
+        const funnelData = [
+            {
+                stage: 'Cadastrados',
+                value: cadastrados,
+                percentage: '100%',
+                width: '100%',
+                color: '#007AFF'
+            },
+            {
+                stage: 'Empenhados',
+                value: empenhados,
+                percentage: `${calcPercent(empenhados)}%`,
+                width: `${calcPercent(empenhados)}%`,
+                color: '#5856D6' // Adjusted color similar to badges
+            },
+            {
+                stage: 'Engajados',
+                value: engajados,
+                percentage: `${calcPercent(engajados)}%`,
+                width: `${calcPercent(engajados)}%`,
+                color: '#34C759'
+            },
+            {
+                stage: 'Integrados',
+                value: integrados,
+                percentage: `${calcPercent(integrados)}%`,
+                width: `${calcPercent(integrados)}%`,
+                color: '#C9B298'
+            }
+        ];
+
+        // Update funnel visualization
+        const funnelContainer = document.getElementById('funnelStages');
+        if (!funnelContainer) return;
+
+        funnelContainer.innerHTML = funnelData.map(item => `
+            <div class="funnel-stage">
+                <div class="funnel-bar" style="width: ${item.width}; background-color: ${item.color}"></div>
+                <div class="funnel-info">
+                    <span class="funnel-label">${item.stage}</span>
+                    <span class="funnel-value">${item.value}</span>
+                    <span class="funnel-percentage">${item.percentage}</span>
+                </div>
             </div>
-        </div>
-    `).join('');
+        `).join('');
+
+        console.log('📊 Funnel updated:', funnelData);
+
+    } catch (error) {
+        console.error('Error updating funnel:', error);
+    }
 }
 
 /**
