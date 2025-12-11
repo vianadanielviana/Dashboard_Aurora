@@ -9,8 +9,12 @@ import { initActivityChart, initStatusChart } from './src/charts.js';
 import { initNeuralNetwork } from './src/digital-brain.js';
 import { initApp } from './src/app.js';
 import { initRouter } from './src/router.js';
-import { initRelatoriosPage } from './src/relatorios.js';
+import { initRelatoriosPage, exportReportPDF, exportTableCSV } from './src/relatorios.js';
 import { initConfiguracoesPage } from './src/configuracoes.js';
+
+// Expose export functions globally for onclick handlers
+window.exportReportPDF = exportReportPDF;
+window.exportTableCSV = exportTableCSV;
 
 // Initialize app when DOM is ready
 document.addEventListener('DOMContentLoaded', async () => {
@@ -80,13 +84,3 @@ function showToast(message, type = 'info') {
 
     setTimeout(() => toast.remove(), 5000);
 }
-
-// Export functions for global access (for onclick handlers in HTML)
-window.exportReportPDF = () => {
-    import('./src/relatorios.js').then(m => m.exportReportPDF());
-};
-
-window.exportTableCSV = () => {
-    import('./src/relatorios.js').then(m => m.exportTableCSV());
-};
-
