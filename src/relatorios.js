@@ -231,17 +231,97 @@ function initPeriodFilters() {
 }
 
 /**
- * Export report as PDF (placeholder)
+ * Export report as PDF
  */
-export function exportReportPDF() {
-    // Would use html2pdf or similar library
-    alert('Funcionalidade de exportação em desenvolvimento');
+export async function exportReportPDF() {
+    // Create a printable version
+    const relatoriosPage = document.getElementById('relatoriosPage');
+    if (!relatoriosPage) {
+        showToast('Erro ao gerar PDF', 'error');
+        return;
+    }
+
+    // Add print class for styling
+    document.body.classList.add('printing');
+
+    // Use browser print functionality
+    window.print();
+
+    // Remove print class
+    setTimeout(() => {
+        document.body.classList.remove('printing');
+    }, 100);
+
+    showToast('PDF exportado com sucesso!', 'success');
 }
 
 /**
  * Export table as CSV
  */
-export function exportTableCSV() {
-    // Would generate CSV from table data
-    alert('Funcionalidade de exportação em desenvolvimento');
+export async function exportTableCSV() {
+    try {
+        const students = await getStudents();
+
+        if (!students || students.length === 0) {
+            showToast('Nenhum dado para exportar', 'warning');
+            return;
+        }
+
+        // CSV header
+        const headers = ['Nome', 'Email', 'Status', 'Dias Onboarding', 'Follow-ups', 'Score'];
+
+        // CSV rows
+        const rows = students.map(student => [
+            student.name || '',
+            student.email || '',
+            student.status || '',
+            student.onboarding_days || 0,
+            student.follow_ups || 0,
+            student.score || 0
+        ]);
+
+        // Combine header and rows
+        const csvContent = [
+            headers.join(','),
+            ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+        ].join('\n');
+
+        // Create blob and download
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+
+        link.setAttribute('href', url);
+        link.setAttribute('download', `relatorio_alunos_${new Date().toISOString().split('T')[0]}.csv`);
+        link.style.visibility = 'hidden';
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showToast('CSV exportado com sucesso!', 'success');
+
+    } catch (error) {
+        console.error('Erro ao exportar CSV:', error);
+        showToast('Erro ao exportar CSV', 'error');
+    }
 }
+
+/**
+ * Show toast notification
+ */
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+        <div class="toast-content">${message}</div>
+        <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+    `;
+    container.appendChild(toast);
+
+    setTimeout(() => toast.remove(), 5000);
+}
+

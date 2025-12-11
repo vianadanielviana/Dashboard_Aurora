@@ -3621,3 +3621,54 @@ small,
         grid-template-columns: 1fr;
     }
 }
+
+/* ====================================
+   Print Styles
+   ==================================== */
+@media print {
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .sidebar,
+    .main-content,
+    .modal-overlay,
+    .dashboard-content,
+    .toast-container {
+        display: none !important;
+    }
+
+    .page-content#relatoriosPage {
+        display: block !important;
+        position: static !important;
+        margin-left: 0 !important;
+        padding: 20px !important;
+        background: #fff !important;
+    }
+
+    .page-header-actions {
+        display: none !important;
+    }
+
+    .report-filters {
+        display: none !important;
+    }
+
+    .report-metric-card,
+    .report-charts-grid,
+    .table-card {
+        background: #fff !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+
+    * {
+        color: #000 !important;
+        background: transparent !important;
+    }
+
+    .page-title {
+        color: #000 !important;
+    }
+}
