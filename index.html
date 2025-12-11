@@ -97,61 +97,27 @@
 
                 <!-- Language Selector -->
                 <div class="nav-item language-selector" id="languageSelector">
-                    <div class="language-current" id="languageCurrent">
-                        <!-- Flag will be updated by JS -->
-                        <svg class="flag-icon flag-br" viewBox="0 0 36 24" id="currentFlag">
-                            <rect width="36" height="24" fill="#009739" />
-                            <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" />
-                            <circle cx="18" cy="12" r="6" fill="#002776" />
-                            <path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1" />
-                        </svg>
-                        <span class="language-label" id="currentLangLabel">Português (BR)</span>
-                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                    </div>
-
-                    <div class="language-dropdown" id="languageDropdown">
-                        <button class="language-option active" data-lang="pt-BR">
-                            <svg class="flag-icon flag-br" viewBox="0 0 36 24">
+                    <!-- Language Toggle Button -->
+                    <button id="languageToggle" class="nav-item language-toggle"
+                        title="Alternar idioma / Switch language">
+                        <div class="language-content">
+                            <!-- Flag Icon (Will be updated by JS) -->
+                            <svg class="flag-icon" viewBox="0 0 36 24" id="currentFlag">
+                                <!-- Default BR Flag -->
                                 <rect width="36" height="24" fill="#009739" />
                                 <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" />
                                 <circle cx="18" cy="12" r="6" fill="#002776" />
                                 <path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1" />
                             </svg>
-                            <span data-i18n="portuguese_br">Português (BR)</span>
-                        </button>
-                        <button class="language-option" data-lang="en-US">
-                            <!-- Bandeira dos EUA -->
-                            <svg class="flag-icon flag-us" viewBox="0 0 36 24">
-                                <rect width="36" height="24" fill="#B22234" />
-                                <rect y="1.85" width="36" height="1.85" fill="#fff" />
-                                <rect y="5.54" width="36" height="1.85" fill="#fff" />
-                                <rect y="9.23" width="36" height="1.85" fill="#fff" />
-                                <rect y="12.92" width="36" height="1.85" fill="#fff" />
-                                <rect y="16.62" width="36" height="1.85" fill="#fff" />
-                                <rect y="20.31" width="36" height="1.85" fill="#fff" />
-                                <rect width="14.4" height="12.92" fill="#3C3B6E" />
-                                <g fill="#fff">
-                                    <circle cx="2.4" cy="1.5" r="0.6" />
-                                    <circle cx="4.8" cy="1.5" r="0.6" />
-                                    <circle cx="7.2" cy="1.5" r="0.6" />
-                                    <circle cx="9.6" cy="1.5" r="0.6" />
-                                    <circle cx="12" cy="1.5" r="0.6" />
-                                    <circle cx="1.2" cy="3" r="0.6" />
-                                    <circle cx="3.6" cy="3" r="0.6" />
-                                    <circle cx="6" cy="3" r="0.6" />
-                                    <circle cx="8.4" cy="3" r="0.6" />
-                                    <circle cx="10.8" cy="3" r="0.6" />
-                                    <circle cx="13.2" cy="3" r="0.6" />
-                                </g>
-                            </svg>
-                            <span data-i18n="english_us">English (US)</span>
-                        </button>
-                    </div>
+                            <span class="language-name" id="currentLangLabel">Português (BR)</span>
+                        </div>
+
+                        <!-- Switch Icon -->
+                        <svg class="switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8v12M17 20l4-4M17 20l-4-4" />
+                        </svg>
+                    </button>
                 </div>
-            </div>
         </nav>
     </aside>
 

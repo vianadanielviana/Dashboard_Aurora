@@ -137,41 +137,29 @@ export const translations = {
 
 let currentLang = localStorage.getItem('appRange') || 'pt-BR';
 
+// SVG Flags Constants
+const FLAGS = {
+    'pt-BR': `<rect width="36" height="24" fill="#009739" /><polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" /><circle cx="18" cy="12" r="6" fill="#002776" /><path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1" />`,
+    'en-US': `<rect width="36" height="24" fill="#B22234" /><rect y="1.85" width="36" height="1.85" fill="#fff" /><rect y="5.54" width="36" height="1.85" fill="#fff" /><rect y="9.23" width="36" height="1.85" fill="#fff" /><rect y="12.92" width="36" height="1.85" fill="#fff" /><rect y="16.62" width="36" height="1.85" fill="#fff" /><rect y="20.31" width="36" height="1.85" fill="#fff" /><rect width="14.4" height="12.92" fill="#3C3B6E" /><g fill="#fff"><circle cx="2.4" cy="1.5" r="0.6" /><circle cx="4.8" cy="1.5" r="0.6" /><circle cx="7.2" cy="1.5" r="0.6" /><circle cx="9.6" cy="1.5" r="0.6" /><circle cx="12" cy="1.5" r="0.6" /><circle cx="1.2" cy="3" r="0.6" /><circle cx="3.6" cy="3" r="0.6" /><circle cx="6" cy="3" r="0.6" /><circle cx="8.4" cy="3" r="0.6" /><circle cx="10.8" cy="3" r="0.6" /><circle cx="13.2" cy="3" r="0.6" /></g>`
+};
+
 export function initI18n() {
     setupLanguageSelector();
     setLanguage(currentLang); // Ensure UI reflects saved language immediately
 }
 
 function setupLanguageSelector() {
-    // Toggle Dropdown
-    const selector = document.getElementById('languageSelector');
-    const currentBtn = document.getElementById('languageCurrent');
+    // Simple Toggle Button Logic
+    const toggleBtn = document.getElementById('languageToggle');
 
-    if (currentBtn && selector) {
-        currentBtn.addEventListener('click', (e) => {
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            selector.classList.toggle('open');
-        });
-
-        // Close when clicking outside
-        document.addEventListener('click', () => {
-            selector.classList.remove('open');
+            // Toggle between available languages
+            const nextLang = currentLang === 'pt-BR' ? 'en-US' : 'pt-BR';
+            setLanguage(nextLang);
         });
     }
-
-    // Language Options
-    const options = document.querySelectorAll('.language-option');
-    options.forEach(opt => {
-        opt.addEventListener('click', (e) => {
-            e.stopPropagation(); // Avoid double toggle
-            const lang = e.currentTarget.dataset.lang;
-
-            setLanguage(lang);
-
-            // Close dropdown
-            if (selector) selector.classList.remove('open');
-        });
-    });
 }
 
 export function setLanguage(lang) {
@@ -181,28 +169,14 @@ export function setLanguage(lang) {
     // Update Trigger UI (Flag and Text)
     const currentLangLabel = document.getElementById('currentLangLabel');
     const currentFlag = document.getElementById('currentFlag');
-    const dropdownOptions = document.querySelectorAll('.language-option');
 
-    // Update active state in dropdown
-    dropdownOptions.forEach(opt => {
-        if (opt.dataset.lang === lang) {
-            opt.classList.add('active');
+    if (currentLangLabel) {
+        currentLangLabel.textContent = lang === 'pt-BR' ? 'Português (BR)' : 'English (US)';
+    }
 
-            // Sync flag to trigger
-            if (currentLangLabel) {
-                // Update label to full name as requested
-                currentLangLabel.textContent = lang === 'pt-BR' ? 'Português (BR)' : 'English (US)';
-            }
-
-            // Update flag
-            if (currentFlag) {
-                const selectedFlag = opt.querySelector('svg');
-                if (selectedFlag) currentFlag.innerHTML = selectedFlag.innerHTML;
-            }
-        } else {
-            opt.classList.remove('active');
-        }
-    });
+    if (currentFlag && FLAGS[lang]) {
+        currentFlag.innerHTML = FLAGS[lang];
+    }
 
     const t = translations[lang];
     if (!t) return;
