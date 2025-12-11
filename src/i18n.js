@@ -138,24 +138,38 @@ export const translations = {
 let currentLang = localStorage.getItem('appRange') || 'pt-BR';
 
 export function initI18n() {
-    setLanguage(currentLang);
     setupLanguageSelector();
+    setLanguage(currentLang); // Ensure UI reflects saved language immediately
 }
 
 function setupLanguageSelector() {
+    // Toggle Dropdown
+    const selector = document.getElementById('languageSelector');
+    const currentBtn = document.getElementById('languageCurrent');
+
+    if (currentBtn && selector) {
+        currentBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selector.classList.toggle('open');
+        });
+
+        // Close when clicking outside
+        document.addEventListener('click', () => {
+            selector.classList.remove('open');
+        });
+    }
+
+    // Language Options
     const options = document.querySelectorAll('.language-option');
     options.forEach(opt => {
         opt.addEventListener('click', (e) => {
+            e.stopPropagation(); // Avoid double toggle
             const lang = e.currentTarget.dataset.lang;
+
             setLanguage(lang);
 
-            // Update UI active state
-            options.forEach(o => o.classList.remove('active'));
-            e.currentTarget.classList.add('active');
-
-            // Close dropdown if needed (simple implementation)
-            const dropdown = document.querySelector('.language-dropdown');
-            if (dropdown) dropdown.classList.remove('show');
+            // Close dropdown
+            if (selector) selector.classList.remove('open');
         });
     });
 }
@@ -163,6 +177,34 @@ function setupLanguageSelector() {
 export function setLanguage(lang) {
     currentLang = lang;
     localStorage.setItem('appLang', lang); // Persist
+
+    // Update Trigger UI (Flag and Text)
+    const currentLangLabel = document.getElementById('currentLangLabel');
+    const currentFlag = document.getElementById('currentFlag');
+    const dropdownOptions = document.querySelectorAll('.language-option');
+
+    // Update active state in dropdown
+    dropdownOptions.forEach(opt => {
+        if (opt.dataset.lang === lang) {
+            opt.classList.add('active');
+
+            // Sync flag to trigger if needed (optional complex SVG copy, or just hide/show if we had multiple imgs)
+            // For now, simple text update. Full SVG copy is complex efficiently without cloning.
+            // Let's just update text 'PT-BR' / 'EN-US'
+            if (currentLangLabel) currentLangLabel.textContent = lang === 'pt-BR' ? 'PT-BR' : 'EN-US';
+
+            // Update flag based on lang
+            if (currentFlag) {
+                // Simplest way: toggle visibility of predefined SVGs inside trigger? 
+                // Or just replace innerHTML. Let's replace innerHTML from the clicked option's SVG
+                const selectedFlag = opt.querySelector('svg');
+                if (selectedFlag) currentFlag.innerHTML = selectedFlag.innerHTML;
+                // Also update viewBox if different (US/BR flags might differ in ratio, but here looks same 36 24)
+            }
+        } else {
+            opt.classList.remove('active');
+        }
+    });
 
     const t = translations[lang];
     if (!t) return;
