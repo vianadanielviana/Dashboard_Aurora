@@ -541,26 +541,36 @@ small,
 }
 
 [data-theme="light"] .nav-item.active {
-    color: var(--color-primary-dark);
+    color: #996B38;
+    /* Darker gold for better contrast */
+    background: rgba(201, 178, 152, 0.2);
+}
+
+/* Force headings to be black in light mode if not overriding correctly */
+[data-theme="light"] .chart-title,
+[data-theme="light"] .table-title,
+[data-theme="light"] .metric-label,
+[data-theme="light"] .report-metric-label {
+    color: #000000 !important;
 }
 
 [data-theme="light"] .neural-title {
-    color: #996B38;
-    background: rgba(255, 255, 255, 0.95);
-    text-shadow: none;
-    border: 2px solid #C9B298;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    font-weight: 800;
+    color: #FFFFFF;
+    background: transparent;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-primary);
+    box-shadow: none;
+    font-weight: 600;
 }
 
-/* Neural Network Canvas in Light Mode */
+/* Neural Network Canvas - Maintain Dark Look in Light Mode */
 [data-theme="light"] .chart-card-wide {
-    background: linear-gradient(180deg, #F5F5F7 0%, #E5E5EA 100%);
+    background: #000000;
 }
 
 [data-theme="light"] #neuralNetworkCanvas {
-    filter: invert(0.85) hue-rotate(180deg) saturate(1.5);
-    opacity: 0.6;
+    filter: none;
+    opacity: 1;
 }
 
 /* ====================================
