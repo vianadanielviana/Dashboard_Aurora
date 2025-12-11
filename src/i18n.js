@@ -149,17 +149,43 @@ export function initI18n() {
 }
 
 function setupLanguageSelector() {
-    // Simple Toggle Button Logic
-    const toggleBtn = document.getElementById('languageToggle');
+    const trigger = document.getElementById('languageButton');
+    const dropdown = document.getElementById('languageDropdown');
 
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', (e) => {
+    if (trigger && dropdown) {
+        // Toggle Dropdown
+        trigger.addEventListener('click', (e) => {
             e.stopPropagation();
-            // Toggle between available languages
-            const nextLang = currentLang === 'pt-BR' ? 'en-US' : 'pt-BR';
-            setLanguage(nextLang);
+            const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+            trigger.setAttribute('aria-expanded', !isExpanded);
+            dropdown.classList.toggle('show');
+        });
+
+        // Close when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!trigger.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
         });
     }
+
+    // Language Options Selection
+    const options = document.querySelectorAll('.language-option');
+    options.forEach(opt => {
+        opt.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const lang = opt.dataset.lang;
+            if (lang) {
+                setLanguage(lang);
+                // Close dropdown
+                if (dropdown) {
+                    dropdown.classList.remove('show');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+    });
 }
 
 export function setLanguage(lang) {
