@@ -16,14 +16,14 @@ let currentRoute = 'dashboard';
  * Initialize Router
  */
 export function initRouter() {
+    // Setup navigation links first
+    setupNavLinks();
+
     // Handle initial route
     handleRouteChange();
 
     // Listen for hash changes
     window.addEventListener('hashchange', handleRouteChange);
-
-    // Setup navigation links
-    setupNavLinks();
 }
 
 /**
@@ -59,29 +59,27 @@ function handleRouteChange() {
  */
 function setupNavLinks() {
     // Dashboard link
-    document.querySelectorAll('.nav-item').forEach(item => {
-        // Skip if has specific ID (handled separately)
-        if (item.id) return;
+    const dashboardLink = document.getElementById('navDashboard');
+    if (dashboardLink) {
+        dashboardLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigate('dashboard');
+        });
+    }
 
-        const text = item.textContent.toLowerCase().trim();
+    // Relatórios link
+    const relatoriosLink = document.getElementById('navRelatorios');
+    if (relatoriosLink) {
+        relatoriosLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigate('relatorios');
+        });
+    }
 
-        if (text.includes('dashboard')) {
-            item.addEventListener('click', (e) => {
-                e.preventDefault();
-                navigate('dashboard');
-            });
-        } else if (text.includes('relatório') || text.includes('report')) {
-            item.addEventListener('click', (e) => {
-                e.preventDefault();
-                navigate('relatorios');
-            });
-        }
-    });
-
-    // Settings link
-    const settingsLink = document.getElementById('navConfiguracoes');
-    if (settingsLink) {
-        settingsLink.addEventListener('click', (e) => {
+    // Configurações link
+    const configLink = document.getElementById('navConfiguracoes');
+    if (configLink) {
+        configLink.addEventListener('click', (e) => {
             e.preventDefault();
             navigate('configuracoes');
         });
@@ -92,19 +90,19 @@ function setupNavLinks() {
  * Update active navigation item
  */
 function updateActiveNav(route) {
+    // Remove active from all nav items
     document.querySelectorAll('.nav-item').forEach(item => {
         item.classList.remove('active');
-
-        const text = item.textContent.toLowerCase().trim();
-
-        if (route === 'dashboard' && text.includes('dashboard')) {
-            item.classList.add('active');
-        } else if (route === 'relatorios' && (text.includes('relatório') || text.includes('report'))) {
-            item.classList.add('active');
-        } else if (route === 'configuracoes' && item.id === 'navConfiguracoes') {
-            item.classList.add('active');
-        }
     });
+
+    // Add active to current route
+    if (route === 'dashboard') {
+        document.getElementById('navDashboard')?.classList.add('active');
+    } else if (route === 'relatorios') {
+        document.getElementById('navRelatorios')?.classList.add('active');
+    } else if (route === 'configuracoes') {
+        document.getElementById('navConfiguracoes')?.classList.add('active');
+    }
 }
 
 /**
@@ -114,6 +112,11 @@ function showPageContent(route) {
     const dashboardContent = document.querySelector('.dashboard-content');
     const relatoriosContent = document.getElementById('relatoriosPage');
     const configuracoesContent = document.getElementById('configuracoesPage');
+
+    console.log('📄 Showing page:', route);
+    console.log('  Dashboard:', dashboardContent ? 'found' : 'NOT FOUND');
+    console.log('  Relatórios:', relatoriosContent ? 'found' : 'NOT FOUND');
+    console.log('  Configurações:', configuracoesContent ? 'found' : 'NOT FOUND');
 
     // Hide all pages
     if (dashboardContent) dashboardContent.style.display = 'none';
@@ -137,3 +140,4 @@ function showPageContent(route) {
 }
 
 export { currentRoute };
+

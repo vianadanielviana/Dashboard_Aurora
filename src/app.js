@@ -55,16 +55,48 @@ function getAvatarColor(status) {
 }
 
 /**
- * Render students table
+ * Render students table with optional filters
  */
-async function renderStudentsTable() {
+async function renderStudentsTable(filters = {}) {
     const tableBody = document.getElementById('studentsTableBody');
     if (!tableBody) return;
 
-    const students = await getStudents();
+    let students = cachedStudents.length > 0 ? [...cachedStudents] : await getStudents();
+
+    // Apply search filter
+    if (filters.search) {
+        const searchLower = filters.search.toLowerCase();
+        students = students.filter(s =>
+            s.name?.toLowerCase().includes(searchLower) ||
+            s.email?.toLowerCase().includes(searchLower)
+        );
+    }
+
+    // Apply status filter
+    if (filters.status) {
+        students = students.filter(s => s.status?.toLowerCase() === filters.status.toLowerCase());
+    }
+
+    // Apply sorting
+    if (filters.sort) {
+        switch (filters.sort) {
+            case 'nome':
+                students.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+                break;
+            case 'dias':
+                students.sort((a, b) => (b.onboarding_days || 0) - (a.onboarding_days || 0));
+                break;
+            case 'score':
+                students.sort((a, b) => (b.score || 0) - (a.score || 0));
+                break;
+            case 'followups':
+                students.sort((a, b) => (b.follow_ups || 0) - (a.follow_ups || 0));
+                break;
+        }
+    }
 
     tableBody.innerHTML = students.map(student => `
-        <tr>
+        <tr data-student-id="${student.id}">
             <td>
                 <div class="student-cell">
                     <div class="student-avatar" style="background-color: ${getAvatarColor(student.status)}; color: #000;">
@@ -99,7 +131,7 @@ async function renderStudentsTable() {
                             <circle cx="12" cy="12" r="3"/>
                         </svg>
                     </button>
-                    <button class="action-btn" title="Mais ações" data-student-id="${student.id}">
+                    <button class="action-btn quick-actions-btn" title="Ações rápidas" data-student-id="${student.id}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="1"/>
                             <circle cx="19" cy="12" r="1"/>
@@ -115,6 +147,80 @@ async function renderStudentsTable() {
     const rows = tableBody.querySelectorAll('tr');
     rows.forEach((row, index) => {
         row.style.animationDelay = `${index * 50}ms`;
+    });
+
+    // Re-bind event listeners for action buttons
+    bindTableActions();
+}
+
+/**
+ * Initialize table filters
+ */
+function initTableFilters() {
+    const searchInput = document.getElementById('studentSearch');
+    const statusFilter = document.getElementById('statusFilter');
+    const sortFilter = document.getElementById('sortFilter');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', debounce(() => {
+            applyTableFilters();
+        }, 300));
+    }
+
+    if (statusFilter) {
+        statusFilter.addEventListener('change', () => applyTableFilters());
+    }
+
+    if (sortFilter) {
+        sortFilter.addEventListener('change', () => applyTableFilters());
+    }
+}
+
+/**
+ * Apply table filters
+ */
+function applyTableFilters() {
+    const filters = {
+        search: document.getElementById('studentSearch')?.value || '',
+        status: document.getElementById('statusFilter')?.value || '',
+        sort: document.getElementById('sortFilter')?.value || 'nome'
+    };
+    renderStudentsTable(filters);
+}
+
+/**
+ * Simple debounce function
+ */
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+/**
+ * Bind table action buttons
+ */
+function bindTableActions() {
+    // View details buttons
+    document.querySelectorAll('.view-details-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const studentId = e.currentTarget.getAttribute('data-student-id');
+            openStudentDetailsModal(studentId);
+        });
+    });
+
+    // Quick actions buttons
+    document.querySelectorAll('.quick-actions-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const studentId = e.currentTarget.getAttribute('data-student-id');
+            openQuickActionsModal(studentId);
+        });
     });
 }
 
@@ -832,6 +938,114 @@ function updateLanguageDisplay() {
 }
 
 /**
+ * Open Quick Actions Modal
+ */
+function openQuickActionsModal(studentId) {
+    const modalOverlay = document.getElementById('quickActionsModalOverlay');
+    const header = document.getElementById('quickActionsHeader');
+    const timeline = document.getElementById('studentTimeline');
+
+    if (!modalOverlay) return;
+
+    // Find student
+    const student = cachedStudents.find(s => s.id === studentId);
+    if (!student) return;
+
+    // Populate header
+    header.innerHTML = `
+        <div class="student-modal-avatar" style="background-color: ${getAvatarColor(student.status)}">
+            ${getInitials(student.name)}
+        </div>
+        <div class="student-modal-info">
+            <h2>${student.name}</h2>
+            <span class="status-badge ${getStatusClass(student.status)}">
+                ${student.status ? student.status.charAt(0).toUpperCase() + student.status.slice(1) : 'N/A'}
+            </span>
+        </div>
+    `;
+
+    // Populate timeline
+    const activities = [
+        { date: 'Há 2 dias', text: 'Último acesso à plataforma' },
+        { date: 'Há 3 dias', text: 'Follow-up enviado via WhatsApp' },
+        { date: 'Há 5 dias', text: 'Completou módulo de introdução' },
+        { date: 'Há 1 semana', text: 'Cadastro realizado' }
+    ];
+
+    timeline.innerHTML = activities.map(a => `
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-date">${a.date}</span>
+                <p>${a.text}</p>
+            </div>
+        </div>
+    `).join('');
+
+    // Show modal
+    modalOverlay.classList.add('active');
+}
+
+/**
+ * Open Student Details Modal
+ */
+function openStudentDetailsModal(studentId) {
+    const modalOverlay = document.getElementById('detalhesAlunoModalOverlay');
+    const modalBody = document.getElementById('detalhesAlunoBody');
+
+    if (modalOverlay) {
+        modalOverlay.classList.add('active');
+        loadAlunoDetalhes(studentId, modalBody);
+    }
+}
+
+/**
+ * Initialize Quick Actions Modal
+ */
+function initQuickActionsModal() {
+    const modalOverlay = document.getElementById('quickActionsModalOverlay');
+    const closeBtn = document.getElementById('closeQuickActionsModal');
+
+    if (!modalOverlay) return;
+
+    // Close modal
+    closeBtn?.addEventListener('click', () => {
+        modalOverlay.classList.remove('active');
+    });
+
+    // Close on overlay click
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+            modalOverlay.classList.remove('active');
+        }
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+            modalOverlay.classList.remove('active');
+        }
+    });
+
+    // Quick action buttons
+    document.getElementById('actionWhatsApp')?.addEventListener('click', () => {
+        alert('Abrindo WhatsApp...');
+    });
+
+    document.getElementById('actionPhone')?.addEventListener('click', () => {
+        alert('Iniciando ligação...');
+    });
+
+    document.getElementById('actionEmail')?.addEventListener('click', () => {
+        alert('Abrindo email...');
+    });
+
+    document.getElementById('actionSchedule')?.addEventListener('click', () => {
+        alert('Abrindo agenda...');
+    });
+}
+
+/**
  * Initialize App
  */
 export async function initApp() {
@@ -852,6 +1066,8 @@ export async function initApp() {
     initCommandPalette();
     initAlunosModal();
     initDetalhesAlunoModal();
+    initQuickActionsModal();
+    initTableFilters();
     updateTimestamp();
 
     // Subscribe to real-time updates
@@ -866,4 +1082,3 @@ export async function initApp() {
 }
 
 export { renderStudentsTable, updateTimestamp };
-
