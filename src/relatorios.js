@@ -255,64 +255,6 @@ export async function exportReportPDF() {
     showToast('PDF exportado com sucesso!', 'success');
 }
 
-/**
- * Export table as CSV
- */
-export async function exportTableCSV() {
-    try {
-        const students = await getStudents();
-
-        if (!students || students.length === 0) {
-            showToast('Nenhum dado para exportar', 'warning');
-            return;
-        }
-
-        // CSV header with BOM for Excel compatibility
-        const BOM = '\uFEFF';
-        const headers = ['Nome', 'Email', 'Status', 'Dias Onboarding', 'Follow-ups', 'Score'];
-
-        // CSV rows
-        const rows = students.map(student => [
-            (student.name || '').replace(/"/g, '""'),
-            (student.email || '').replace(/"/g, '""'),
-            (student.status || '').replace(/"/g, '""'),
-            student.onboarding_days || 0,
-            student.follow_ups || 0,
-            student.score || 0
-        ]);
-
-        // Combine header and rows - using semicolon for Excel compatibility
-        const csvContent = BOM + [
-            headers.join(';'),
-            ...rows.map(row => row.map(cell => `"${cell}"`).join(';'))
-        ].join('\r\n');
-
-        // Create blob
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-
-        // Create download link
-        const link = document.createElement('a');
-        const url = URL.createObjectURL(blob);
-        const filename = `relatorio_alunos_${new Date().toISOString().split('T')[0]}.csv`;
-
-        link.setAttribute('href', url);
-        link.setAttribute('download', filename);
-        link.style.visibility = 'hidden';
-
-        document.body.appendChild(link);
-        link.click();
-
-        // Cleanup
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-
-        showToast('CSV exportado com sucesso!', 'success');
-
-    } catch (error) {
-        console.error('Erro ao exportar CSV:', error);
-        showToast('Erro ao exportar CSV', 'error');
-    }
-}
 
 /**
  * Show toast notification
