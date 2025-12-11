@@ -495,7 +495,7 @@ function updateMetricCards(students) {
     const totalFollowUps = students.reduce((sum, s) => sum + (s.follow_ups || 0), 0);
     const mediaFollowUps = totalAlunos > 0 ? (totalFollowUps / totalAlunos).toFixed(1) : 0;
 
-    // Update DOM
+    // Update DOM - KPI Cards
     const metricTotalAlunos = document.getElementById('metricTotalAlunos');
     const metricEngajamento = document.getElementById('metricEngajamento');
     const metricTravados = document.getElementById('metricTravados');
@@ -505,6 +505,10 @@ function updateMetricCards(students) {
     if (metricEngajamento) metricEngajamento.textContent = `${taxaEngajamento}%`;
     if (metricTravados) metricTravados.textContent = travados;
     if (metricFollowUps) metricFollowUps.textContent = mediaFollowUps;
+
+    // Update Sidebar Badge - Alunos
+    const alunosBadge = document.getElementById('alunosBadge');
+    if (alunosBadge) alunosBadge.textContent = totalAlunos;
 
     console.log('📊 Métricas atualizadas:', { totalAlunos, taxaEngajamento, travados, mediaFollowUps });
 }
