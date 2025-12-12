@@ -314,14 +314,26 @@ function initAlunosModal() {
     const closeBtn = document.getElementById('closeAlunosModal');
     const modalBody = document.getElementById('alunosModalBody');
 
-    if (!navAlunos || !modalOverlay) return;
+    if (!modalOverlay) return;
 
-    // Open modal on click
-    navAlunos.addEventListener('click', async (e) => {
-        e.preventDefault();
-        modalOverlay.classList.add('active');
-        await loadAlunosModal(modalBody);
-    });
+    // Open modal from sidebar nav
+    if (navAlunos) {
+        navAlunos.addEventListener('click', async (e) => {
+            e.preventDefault();
+            modalOverlay.classList.add('active');
+            await loadAlunosModal(modalBody);
+        });
+    }
+
+    // Open modal from "Ver todos" link in table
+    const tableLinkVerTodos = document.querySelector('.table-link');
+    if (tableLinkVerTodos) {
+        tableLinkVerTodos.addEventListener('click', async (e) => {
+            e.preventDefault();
+            modalOverlay.classList.add('active');
+            await loadAlunosModal(modalBody);
+        });
+    }
 
     // Close modal
     closeBtn?.addEventListener('click', () => {
