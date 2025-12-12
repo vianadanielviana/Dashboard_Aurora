@@ -4,6 +4,7 @@
  */
 
 import { createClient } from '@supabase/supabase-js';
+import { notifyNovoAluno, notifyStatusChange } from './n8nIntegration.js';
 
 // Supabase configuration from environment variables
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -208,6 +209,204 @@ function getMockStatusCounts() {
         risco: 1,
         concluido: 1
     };
+}
+
+// ============================================
+// CRUD OPERATIONS WITH n8n INTEGRATION
+// ============================================
+
+/**
+ * Create a new student
+ * @param {object} alunoData - Student data
+ * @returns {object} - Created student
+ */
+export async function createStudent(alunoData) {
+    const newAluno = {
+        nome: alunoData.nome,
+        telefone: alunoData.telefone || alunoData.email,
+        status: alunoData.status || 'empenhado',
+        data_compra: alunoData.data_compra || new Date().toISOString(),
+        resumo: alunoData.resumo || '',
+        status_acompanhamento: alunoData.status_acompanhamento || 'Aguardando início',
+        quantidade_follow_up: 0
+    };
+
+    if (supabase) {
+        const { data, error } = await supabase
+            .from('aluno_acompanhamento')
+            .insert([newAluno])
+            .select()
+            .single();
+
+        if (error) {
+            console.error('Error creating student:', error);
+            return null;
+        }
+
+        // Notify n8n about new student
+        await notifyNovoAluno({
+            id: data.id,
+            nome: data.nome,
+            email: data.telefone,
+            telefone: data.telefone,
+            status: data.status,
+            dataInicio: data.data_compra
+        });
+
+        return data;
+    }
+
+    // Mock mode
+    const mockAluno = { id: Date.now(), ...newAluno };
+    await notifyNovoAluno({
+        id: mockAluno.id,
+        nome: mockAluno.nome,
+        email: mockAluno.telefone,
+        status: mockAluno.status
+    });
+    return mockAluno;
+}
+
+/**
+ * Update student status
+ * @param {number} studentId - Student ID
+ * @param {string} newStatus - New status
+ * @param {object} additionalData - Additional data to update
+ * @returns {object} - Updated student
+ */
+export async function updateStudentStatus(studentId, newStatus, additionalData = {}) {
+    // First, get current student data
+    let currentStudent = null;
+    let oldStatus = null;
+
+    if (supabase) {
+        const { data: existing } = await supabase
+            .from('aluno_acompanhamento')
+            .select('*')
+            .eq('id', studentId)
+            .single();
+
+        if (existing) {
+            currentStudent = existing;
+            oldStatus = existing.status;
+        }
+    }
+
+    const updateData = {
+        status: newStatus,
+        ...additionalData
+    };
+
+    if (supabase) {
+        const { data, error } = await supabase
+            .from('aluno_acompanhamento')
+            .update(updateData)
+            .eq('id', studentId)
+            .select()
+            .single();
+
+        if (error) {
+            console.error('Error updating student:', error);
+            return null;
+        }
+
+        // Notify n8n about status change
+        if (oldStatus !== newStatus) {
+            await notifyStatusChange({
+                id: data.id,
+                nome: data.nome,
+                email: data.telefone,
+                telefone: data.telefone,
+                status: data.status,
+                dataInicio: data.data_compra
+            }, oldStatus, newStatus);
+        }
+
+        return data;
+    }
+
+    // Mock mode - notify anyway for testing
+    await notifyStatusChange({
+        id: studentId,
+        nome: 'Aluno Teste',
+        email: 'teste@email.com',
+        status: newStatus
+    }, oldStatus || 'empenhado', newStatus);
+
+    return { id: studentId, status: newStatus };
+}
+
+/**
+ * Update student data
+ * @param {number} studentId - Student ID
+ * @param {object} updateData - Data to update
+ * @returns {object} - Updated student
+ */
+export async function updateStudent(studentId, updateData) {
+    if (supabase) {
+        const { data, error } = await supabase
+            .from('aluno_acompanhamento')
+            .update(updateData)
+            .eq('id', studentId)
+            .select()
+            .single();
+
+        if (error) {
+            console.error('Error updating student:', error);
+            return null;
+        }
+
+        return data;
+    }
+
+    return { id: studentId, ...updateData };
+}
+
+/**
+ * Delete student
+ * @param {number} studentId - Student ID
+ * @returns {boolean} - Success
+ */
+export async function deleteStudent(studentId) {
+    if (supabase) {
+        const { error } = await supabase
+            .from('aluno_acompanhamento')
+            .delete()
+            .eq('id', studentId);
+
+        if (error) {
+            console.error('Error deleting student:', error);
+            return false;
+        }
+
+        return true;
+    }
+
+    return true;
+}
+
+/**
+ * Get single student by ID
+ * @param {number} studentId - Student ID
+ * @returns {object} - Student data
+ */
+export async function getStudentById(studentId) {
+    if (supabase) {
+        const { data, error } = await supabase
+            .from('aluno_acompanhamento')
+            .select('*')
+            .eq('id', studentId)
+            .single();
+
+        if (error) {
+            console.error('Error fetching student:', error);
+            return null;
+        }
+
+        return data;
+    }
+
+    return null;
 }
 
 // Export client for direct access if needed

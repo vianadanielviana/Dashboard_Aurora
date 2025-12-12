@@ -11,16 +11,49 @@ import { initApp } from './src/app.js';
 import { initRouter } from './src/router.js';
 import { initRelatoriosPage, exportReportPDF } from './src/relatorios.js';
 import { initConfiguracoesPage } from './src/configuracoes.js';
-import { initI18n } from './src/i18n.js'; // Import i18n
+import { initI18n } from './src/i18n.js';
+import { initN8nIntegration } from './src/n8nIntegration.js';
+import { initSyncService } from './src/syncService.js';
+import { isAuthenticated, onAuthStateChange, signOut, getCurrentUser } from './src/auth.js';
 
 // Expose export functions globally for onclick handlers
 window.exportReportPDF = exportReportPDF;
+
+// Expose logout function globally
+window.handleLogout = async () => {
+    await signOut();
+    window.location.href = '/login.html';
+};
 
 // Initialize app when DOM is ready
 document.addEventListener('DOMContentLoaded', async () => {
     console.log('🚀 Dashboard Lendário carregando...');
 
     try {
+        // Check authentication first
+        const authenticated = await isAuthenticated();
+
+        if (!authenticated) {
+            console.log('⚠️ Usuário não autenticado, redirecionando para login...');
+            window.location.href = '/login.html';
+            return;
+        }
+
+        console.log('✅ Usuário autenticado');
+
+        // Get and display user info
+        const { user } = await getCurrentUser();
+        if (user) {
+            updateUserDisplay(user);
+        }
+
+        // Listen for auth state changes
+        onAuthStateChange((event, session) => {
+            if (event === 'SIGNED_OUT') {
+                window.location.href = '/login.html';
+            }
+        });
+
         // Initialize I18n first to set correct text
         initI18n();
         console.log('✅ I18n inicializado');
@@ -37,6 +70,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Initialize Neural Network
         initNeuralNetwork();
         console.log('✅ Digital Brain ativo');
+
+        // Initialize n8n Integration
+        initN8nIntegration();
+        console.log('✅ n8n Integration ativo');
+
+        // Initialize Sync Service
+        initSyncService();
+        console.log('✅ Sync Service ativo');
 
         // Initialize App (table, interactions)
         await initApp();
@@ -87,4 +128,31 @@ function showToast(message, type = 'info') {
     container.appendChild(toast);
 
     setTimeout(() => toast.remove(), 5000);
+}
+
+// Update user display in header
+function updateUserDisplay(user) {
+    // Update user name in header if element exists
+    const userNameElement = document.querySelector('.user-name, .header-user-name');
+    if (userNameElement) {
+        // Use email or metadata name
+        const displayName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Usuário';
+        userNameElement.textContent = displayName;
+    }
+
+    // Update user email if element exists
+    const userEmailElement = document.querySelector('.user-email');
+    if (userEmailElement && user.email) {
+        userEmailElement.textContent = user.email;
+    }
+
+    // Update avatar initials
+    const avatarElement = document.querySelector('.user-avatar, .header-avatar');
+    if (avatarElement) {
+        const name = user.user_metadata?.full_name || user.email || 'U';
+        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        if (!avatarElement.querySelector('img')) {
+            avatarElement.textContent = initials;
+        }
+    }
 }
