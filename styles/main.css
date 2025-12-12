@@ -2963,14 +2963,9 @@ small,
     border-radius: 4px;
 }
 
-/* Status Badge com Dot */
+/* Status Badge - Dot removido */
 .status-badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
+    display: none;
 }
 
 /* Score Bar Gradiente Dourado */
