@@ -337,6 +337,39 @@ small,
     flex-shrink: 0;
 }
 
+/* Logout Button */
+.nav-item.logout {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    width: 100%;
+    padding: var(--spacing-3) var(--spacing-4);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-lg);
+    font-family: 'Inter', sans-serif;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-sidebar-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    margin-top: var(--spacing-2);
+}
+
+.nav-item.logout:hover {
+    background: rgba(255, 59, 48, 0.1);
+    color: #FF3B30;
+}
+
+.nav-item.logout:hover .nav-icon {
+    color: #FF3B30;
+}
+
+.nav-item.logout .nav-icon {
+    transition: color 0.2s ease;
+}
+
 /* ====================================
    Nav Item Row (Configurações + Theme Toggle)
    ==================================== */

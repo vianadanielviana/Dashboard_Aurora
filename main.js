@@ -95,6 +95,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             initConfiguracoesPage();
         }
 
+        // Setup logout button
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async () => {
+                console.log('👋 Logout solicitado...');
+                await signOut();
+                window.location.href = '/login.html';
+            });
+        }
+
         // Show success toast
         showToast('Sistema "Lendário" carregado com sucesso!', 'success');
 
