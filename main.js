@@ -95,13 +95,42 @@ document.addEventListener('DOMContentLoaded', async () => {
             initConfiguracoesPage();
         }
 
-        // Setup logout button
+        // Setup logout button with confirmation modal
         const logoutBtn = document.getElementById('logoutBtn');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', async () => {
-                console.log('👋 Logout solicitado...');
+        const logoutModalOverlay = document.getElementById('logoutModalOverlay');
+        const cancelLogoutBtn = document.getElementById('cancelLogout');
+        const confirmLogoutBtn = document.getElementById('confirmLogout');
+
+        if (logoutBtn && logoutModalOverlay) {
+            // Open modal on logout click
+            logoutBtn.addEventListener('click', () => {
+                logoutModalOverlay.classList.add('active');
+            });
+
+            // Cancel logout
+            cancelLogoutBtn?.addEventListener('click', () => {
+                logoutModalOverlay.classList.remove('active');
+            });
+
+            // Confirm logout
+            confirmLogoutBtn?.addEventListener('click', async () => {
+                console.log('👋 Logout confirmado...');
                 await signOut();
                 window.location.href = '/login.html';
+            });
+
+            // Close on overlay click
+            logoutModalOverlay.addEventListener('click', (e) => {
+                if (e.target === logoutModalOverlay) {
+                    logoutModalOverlay.classList.remove('active');
+                }
+            });
+
+            // Close on ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && logoutModalOverlay.classList.contains('active')) {
+                    logoutModalOverlay.classList.remove('active');
+                }
             });
         }
 

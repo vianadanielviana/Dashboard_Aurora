@@ -203,7 +203,7 @@
                             </svg>
                         </div>
                     </div>
-                    <div class="metric-value" id="metricTotalAlunos">--</div>
+                    <div class="metric-value loading" id="metricTotalAlunos">--</div>
                     <div class="metric-change positive">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -226,7 +226,7 @@
                             </svg>
                         </div>
                     </div>
-                    <div class="metric-value" id="metricEngajamento">--</div>
+                    <div class="metric-value loading" id="metricEngajamento">--</div>
                     <div class="metric-change positive">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -251,7 +251,7 @@
                             </svg>
                         </div>
                     </div>
-                    <div class="metric-value" id="metricTravados">--</div>
+                    <div class="metric-value loading" id="metricTravados">--</div>
                     <div class="metric-change negative">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -274,7 +274,7 @@
                             </svg>
                         </div>
                     </div>
-                    <div class="metric-value" id="metricFollowUps">--</div>
+                    <div class="metric-value loading" id="metricFollowUps">--</div>
                     <div class="metric-change positive">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -420,6 +420,27 @@
             </div>
             <div class="modal-footer" style="justify-content: space-between; padding: 8px 16px;">
                 <span style="font-size: 10px; color: var(--color-text-tertiary);">Pro Tip: Use setas para navegar</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal-overlay" id="logoutModalOverlay">
+        <div class="modal logout-modal">
+            <div class="logout-modal-content">
+                <div class="logout-modal-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                </div>
+                <h3>Sair da conta?</h3>
+                <p>Você será redirecionado para a página de login.</p>
+                <div class="logout-modal-actions">
+                    <button class="btn-secondary" id="cancelLogout">Cancelar</button>
+                    <button class="btn-danger" id="confirmLogout">Sair</button>
+                </div>
             </div>
         </div>
     </div>

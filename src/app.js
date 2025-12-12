@@ -97,6 +97,27 @@ async function renderStudentsTable(filters = {}) {
         }
     }
 
+    // Check for empty state
+    if (students.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    <div class="table-empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <h3>Nenhum aluno encontrado</h3>
+                        <p>Os alunos aparecerão aqui conforme forem cadastrados ou ajuste os filtros de busca.</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
     tableBody.innerHTML = students.map(student => `
         <tr data-student-id="${student.id}">
             <td>
@@ -619,14 +640,23 @@ function updateMetricCards(students) {
     const metricTravados = document.getElementById('metricTravados');
     const metricFollowUps = document.getElementById('metricFollowUps');
 
-    if (metricTotalAlunos) metricTotalAlunos.textContent = totalAlunos;
-    if (metricEngajamento) metricEngajamento.textContent = `${taxaEngajamento}%`;
-    if (metricTravados) metricTravados.textContent = travados;
-    if (metricFollowUps) metricFollowUps.textContent = mediaFollowUps;
+    // Helper to update KPI with animation
+    const updateKPI = (el, value) => {
+        if (!el) return;
+        el.classList.remove('loading');
+        el.classList.add('loaded');
+        el.textContent = value;
+    };
+
+    updateKPI(metricTotalAlunos, totalAlunos);
+    updateKPI(metricEngajamento, `${taxaEngajamento}%`);
+    updateKPI(metricTravados, travados);
+    updateKPI(metricFollowUps, mediaFollowUps);
 
     // Update Sidebar Badge - Alunos
     const alunosBadge = document.getElementById('alunosBadge');
     if (alunosBadge) alunosBadge.textContent = totalAlunos;
+
 
     console.log('📊 Métricas atualizadas:', { totalAlunos, taxaEngajamento, travados, mediaFollowUps });
 }

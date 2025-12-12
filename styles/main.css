@@ -1028,6 +1028,44 @@ small,
     color: var(--color-danger);
 }
 
+/* Skeleton Loading for KPIs */
+.metric-value.loading {
+    display: inline-block;
+    width: 60px;
+    height: 36px;
+    background: linear-gradient(90deg, #242424 25%, #323232 50%, #242424 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.5s infinite;
+    border-radius: 6px;
+    color: transparent;
+}
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.metric-value.loaded {
+    animation: fadeInValue 0.3s ease;
+}
+
+@keyframes fadeInValue {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* ====================================
    8. Charts (and Digital Brain)
    ==================================== */
@@ -2599,6 +2637,40 @@ small,
     opacity: 0.5;
 }
 
+/* Table Empty State */
+.table-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.table-empty-state svg {
+    width: 56px;
+    height: 56px;
+    color: #525252;
+    margin-bottom: 16px;
+    opacity: 0.6;
+}
+
+.table-empty-state h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+}
+
+.table-empty-state p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #888888;
+    max-width: 320px;
+    line-height: 1.5;
+}
+
 /* Detalhes Aluno Modal */
 .detalhes-aluno-modal {
     max-width: 600px;
@@ -3205,6 +3277,62 @@ small,
 
 .btn-ghost:hover {
     opacity: 0.8;
+}
+
+/* Logout Modal */
+.logout-modal {
+    max-width: 400px;
+    width: 90vw;
+    padding: 0;
+}
+
+.logout-modal-content {
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.logout-modal-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background: rgba(255, 59, 48, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FF3B30;
+}
+
+.logout-modal-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.logout-modal-content h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+}
+
+.logout-modal-content p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #888888;
+    margin-bottom: 24px;
+}
+
+.logout-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.logout-modal-actions .btn-secondary,
+.logout-modal-actions .btn-danger {
+    flex: 1;
+    max-width: 140px;
 }
 
 .btn-primary-small {
