@@ -135,12 +135,17 @@ export const translations = {
     }
 };
 
-let currentLang = localStorage.getItem('appRange') || 'pt-BR';
+let currentLang = localStorage.getItem('appLang') || 'pt-BR';
 
 // SVG Flags Constants
 const FLAGS = {
     'pt-BR': `<rect width="36" height="24" fill="#009739" /><polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" /><circle cx="18" cy="12" r="6" fill="#002776" /><path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1" />`,
     'en-US': `<rect width="36" height="24" fill="#B22234" /><rect y="1.85" width="36" height="1.85" fill="#fff" /><rect y="5.54" width="36" height="1.85" fill="#fff" /><rect y="9.23" width="36" height="1.85" fill="#fff" /><rect y="12.92" width="36" height="1.85" fill="#fff" /><rect y="16.62" width="36" height="1.85" fill="#fff" /><rect y="20.31" width="36" height="1.85" fill="#fff" /><rect width="14.4" height="12.92" fill="#3C3B6E" /><g fill="#fff"><circle cx="2.4" cy="1.5" r="0.6" /><circle cx="4.8" cy="1.5" r="0.6" /><circle cx="7.2" cy="1.5" r="0.6" /><circle cx="9.6" cy="1.5" r="0.6" /><circle cx="12" cy="1.5" r="0.6" /><circle cx="1.2" cy="3" r="0.6" /><circle cx="3.6" cy="3" r="0.6" /><circle cx="6" cy="3" r="0.6" /><circle cx="8.4" cy="3" r="0.6" /><circle cx="10.8" cy="3" r="0.6" /><circle cx="13.2" cy="3" r="0.6" /></g>`
+};
+
+const LANG_LABELS = {
+    'pt-BR': 'Português (BR)',
+    'en-US': 'English (US)'
 };
 
 export function initI18n() {
@@ -149,17 +154,78 @@ export function initI18n() {
 }
 
 function setupLanguageSelector() {
-    // Simple Toggle Button Logic
-    const toggleBtn = document.getElementById('languageToggle');
+    const languageButton = document.getElementById('languageButton');
+    const languageDropdown = document.getElementById('languageDropdown');
+    const languageSelector = document.getElementById('languageSelector');
+    const languageOptions = document.querySelectorAll('.language-option');
 
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', (e) => {
+    if (!languageButton || !languageDropdown) return;
+
+    // Toggle dropdown
+    languageButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = languageDropdown.classList.contains('open');
+
+        if (isOpen) {
+            languageDropdown.classList.remove('open');
+            languageButton.setAttribute('aria-expanded', 'false');
+        } else {
+            languageDropdown.classList.add('open');
+            languageButton.setAttribute('aria-expanded', 'true');
+        }
+    });
+
+    // Handle language option clicks
+    languageOptions.forEach(option => {
+        option.addEventListener('click', (e) => {
             e.stopPropagation();
-            // Toggle between available languages
-            const nextLang = currentLang === 'pt-BR' ? 'en-US' : 'pt-BR';
-            setLanguage(nextLang);
+            const lang = option.getAttribute('data-lang');
+            setLanguage(lang);
+            languageDropdown.classList.remove('open');
+            languageButton.setAttribute('aria-expanded', 'false');
+            updateDropdownUI(lang);
         });
-    }
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!languageSelector?.contains(e.target)) {
+            languageDropdown.classList.remove('open');
+            languageButton.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    // Initialize dropdown UI
+    updateDropdownUI(currentLang);
+}
+
+function updateDropdownUI(lang) {
+    const languageOptions = document.querySelectorAll('.language-option');
+
+    // Update active state and add check icon
+    languageOptions.forEach(option => {
+        const optionLang = option.getAttribute('data-lang');
+        const isActive = optionLang === lang;
+
+        // Remove existing check icons
+        const existingCheck = option.querySelector('.language-check');
+        if (existingCheck) existingCheck.remove();
+
+        // Update active class
+        option.classList.toggle('active', isActive);
+
+        // Add check icon to active option
+        if (isActive) {
+            const checkIcon = document.createElement('svg');
+            checkIcon.className = 'language-check';
+            checkIcon.setAttribute('viewBox', '0 0 24 24');
+            checkIcon.setAttribute('fill', 'none');
+            checkIcon.setAttribute('stroke', 'currentColor');
+            checkIcon.setAttribute('stroke-width', '2');
+            checkIcon.innerHTML = '<polyline points="20 6 9 17 4 12" />';
+            option.appendChild(checkIcon);
+        }
+    });
 }
 
 export function setLanguage(lang) {
