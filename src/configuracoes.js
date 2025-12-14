@@ -154,7 +154,8 @@ function initGeralSection() {
     const timezoneSelect = document.getElementById('settingTimezone');
     const autoRefreshSelect = document.getElementById('settingAutoRefresh');
     const dateFormatSelect = document.getElementById('settingDateFormat');
-    const saveBtn = document.getElementById('saveGeralBtn');
+    const saveBtn = document.getElementById('btnSaveGeral');
+    const resetBtn = document.getElementById('btnResetGeral');
 
     // Load current values
     if (dashboardNameInput) dashboardNameInput.value = settings.geral.dashboardName;
@@ -170,6 +171,23 @@ function initGeralSection() {
             settings.geral.autoRefresh = autoRefreshSelect?.value || '5';
             settings.geral.dateFormat = dateFormatSelect?.value || 'DD/MM/YYYY';
             saveSettings();
+        });
+    }
+
+    // Reset button handler
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            const defaults = {
+                dashboardName: 'Dashboard Onboarding',
+                timezone: 'America/Sao_Paulo',
+                autoRefresh: '5min',
+                dateFormat: 'DD/MM/YYYY'
+            };
+            if (dashboardNameInput) dashboardNameInput.value = defaults.dashboardName;
+            if (timezoneSelect) timezoneSelect.value = defaults.timezone;
+            if (autoRefreshSelect) autoRefreshSelect.value = defaults.autoRefresh;
+            if (dateFormatSelect) dateFormatSelect.value = defaults.dateFormat;
+            showToast('Configurações gerais restauradas', 'info');
         });
     }
 }
@@ -221,9 +239,33 @@ function initNotificacoesSection() {
     });
 
     // Save button
-    const saveBtn = document.getElementById('saveNotificacoesBtn');
+    const saveBtn = document.getElementById('btnSaveNotificacoes');
     if (saveBtn) {
         saveBtn.addEventListener('click', saveSettings);
+    }
+
+    // Reset button
+    const resetBtn = document.getElementById('btnResetNotificacoes');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            // Reset all toggles to defaults
+            const defaults = {
+                alunoTravado: true,
+                alunoRisco: true,
+                novoAluno: false,
+                alunoIntegrado: true,
+                followupPendente: true,
+                relatorioSemanal: true
+            };
+            Object.entries(toggles).forEach(([elementId, settingKey]) => {
+                const toggle = document.getElementById(elementId);
+                if (toggle) {
+                    toggle.classList.toggle('active', defaults[settingKey]);
+                    settings.notificacoes[settingKey] = defaults[settingKey];
+                }
+            });
+            showToast('Notificações restauradas aos padrões', 'info');
+        });
     }
 }
 
@@ -366,13 +408,13 @@ function initAparenciaSection() {
     }
 
     // Save button
-    const saveBtn = document.getElementById('saveAparenciaBtn');
+    const saveBtn = document.getElementById('btnSaveAparencia');
     if (saveBtn) {
         saveBtn.addEventListener('click', saveSettings);
     }
 
     // Reset defaults button
-    const resetBtn = document.getElementById('resetAparenciaBtn');
+    const resetBtn = document.getElementById('btnResetAparencia');
     if (resetBtn) {
         resetBtn.addEventListener('click', () => {
             settings.aparencia = {
