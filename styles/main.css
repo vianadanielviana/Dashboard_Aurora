@@ -3561,30 +3561,52 @@ small,
 }
 
 .page-header {
+    /* Dimensões - IGUAL ao sidebar */
+    height: 72px;
+    min-height: 72px;
+
+    /* Layout */
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: var(--spacing-6);
-    padding-bottom: var(--spacing-6);
-    border-bottom: 1px solid var(--color-border);
+    padding: 0 24px;
+
+    /* Cores - IGUAL ao sidebar */
+    background: #000000;
+    border-bottom: 1px solid #242424;
+
+    /* Posicionamento para estender até as bordas */
+    margin: -24px -24px 24px -24px;
+    width: calc(100% + 48px);
+    box-sizing: border-box;
 }
 
-.page-header-content h1 {
+.page-header-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-header-content h1,
+.page-header .page-title {
     font-family: 'Inter', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--color-text-primary);
-    margin-bottom: var(--spacing-1);
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    margin: 0;
 }
 
-.page-subtitle {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-tertiary);
+.page-header .page-subtitle {
+    font-size: 12px;
+    color: #888888;
+    margin: 2px 0 0 0;
 }
 
 .page-header-actions {
     display: flex;
     gap: var(--spacing-3);
+    align-items: center;
 }
 
 /* Buttons */
