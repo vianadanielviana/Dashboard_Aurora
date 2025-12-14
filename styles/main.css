@@ -269,7 +269,12 @@ small,
 
 .sidebar-header {
     padding: var(--spacing-6);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: #242424;
+    border-bottom: 1px solid #3a3a3a;
+    min-height: 72px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
 }
 
 .logo {
