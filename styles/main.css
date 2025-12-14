@@ -3553,6 +3553,7 @@ small,
     bottom: 0;
     overflow-y: auto;
     z-index: 50;
+    border: none;
 }
 
 .page-header {
@@ -3569,6 +3570,9 @@ small,
     /* Cores - Cinza igual ao sidebar header */
     background: #1a1a1a;
     border-bottom: 1px solid #242424;
+    border-left: none;
+    border-right: none;
+    border-top: none;
 
     /* Posicionamento para estender até as bordas */
     margin: -24px -24px 24px -24px;
