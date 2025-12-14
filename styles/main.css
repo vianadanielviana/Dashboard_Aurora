@@ -876,22 +876,30 @@ small,
 }
 
 /* ====================================
-   5. Header
+   5. Page Header Bar
+   Estilo IDÊNTICO ao sidebar header
    ==================================== */
 .header {
-    position: sticky;
-    top: 0;
-    height: var(--header-height);
-    background: var(--color-surface);
+    /* Dimensões - IGUAL ao sidebar */
+    height: 72px;
+    min-height: 72px;
+
+    /* Layout */
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 var(--spacing-8);
+    padding: 0 24px;
+
+    /* Cores - IGUAL ao sidebar */
+    background: #0a0a0a;
+    border-bottom: 1px solid #242424;
+
+    /* Posicionamento para estender até as bordas */
+    position: sticky;
+    top: 0;
     z-index: 50;
-    width: calc(100% + var(--sidebar-width));
-    margin-left: calc(-1 * var(--sidebar-width));
-    padding-left: calc(var(--sidebar-width) + var(--spacing-8));
-    border-bottom: 1px solid var(--color-border);
+    margin: -24px -24px 24px -24px;
+    width: calc(100% + 48px);
     box-sizing: border-box;
 }
 
@@ -922,18 +930,61 @@ small,
     height: 24px;
 }
 
+/* Título - IGUAL ao "Academia Lendária" */
 .page-title {
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--color-text-primary);
-    letter-spacing: -0.02em;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    margin: 0;
 }
 
 .header-right {
     display: flex;
     align-items: center;
-    gap: var(--spacing-4);
+    gap: 12px;
+}
+
+/* Indicador de status online */
+.status-online {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #888888;
+}
+
+.status-online::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #34C759;
+    border-radius: 50%;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Tema Light */
+[data-theme="light"] .header {
+    background: #FFFFFF;
+    border-bottom-color: #E5E5E7;
+}
+
+[data-theme="light"] .page-title {
+    color: #1D1D1F;
 }
 
 .last-update {
