@@ -58,6 +58,11 @@
     --color-sidebar-active-bg: rgba(201, 178, 152, 0.10);
     --color-sidebar-active-text: #C9B298;
 
+    /* Header Unificado - Barra Contínua */
+    --header-bg: #111111;
+    --header-height: 72px;
+    --header-border: #242424;
+
     /* Typography - Inter (UI) & Source Serif 4 (Long Text) */
     --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-family-serif: 'Source Serif 4', serif;
@@ -253,18 +258,28 @@ small,
     flex-direction: column;
     z-index: 100;
     transition: transform var(--transition-base), width var(--transition-base);
+    /* Borda direita começa ABAIXO do header */
+    border-right: 1px solid var(--header-border);
+    padding-top: var(--header-height);
 }
 
 /* Pseudo-elemento removido - causava conflito de cores */
 
 .sidebar-header {
-    height: 72px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
     padding: 0 20px;
     display: flex;
     align-items: center;
-    background: #1a1a1a;
-    border-bottom: 1px solid #242424;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    border-right: none;
+    /* SEM borda direita - continuidade */
     box-sizing: border-box;
+    z-index: 101;
 }
 
 .logo {
@@ -876,8 +891,8 @@ small,
    ==================================== */
 .header {
     /* Dimensões - IGUAL ao sidebar */
-    height: 72px;
-    min-height: 72px;
+    height: var(--header-height);
+    min-height: var(--header-height);
 
     /* Layout */
     display: flex;
@@ -885,9 +900,10 @@ small,
     justify-content: space-between;
     padding: 0 24px;
 
-    /* Cores - Cinza igual ao sidebar header */
-    background: #1a1a1a;
-    border-bottom: 1px solid #242424;
+    /* Cores - MESMA cor do sidebar header */
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    border-left: none;
 
     /* Posicionamento para estender até as bordas */
     position: sticky;
@@ -3558,8 +3574,8 @@ small,
 
 .page-header {
     /* Dimensões - IGUAL ao sidebar */
-    height: 72px;
-    min-height: 72px;
+    height: var(--header-height);
+    min-height: var(--header-height);
 
     /* Layout */
     display: flex;
@@ -3567,9 +3583,9 @@ small,
     justify-content: space-between;
     padding: 0 24px;
 
-    /* Cores - Cinza igual ao sidebar header */
-    background: #1a1a1a;
-    border-bottom: 1px solid #242424;
+    /* Cores - MESMA cor do sidebar header */
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
     border-left: none;
     border-right: none;
     border-top: none;
