@@ -52,9 +52,9 @@
     --color-text-inverse: #000000;
 
     /* Colors - Sidebar */
-    --color-sidebar-bg: #242424;
+    --color-sidebar-bg: #000000;
     --color-sidebar-text: #888888;
-    --color-sidebar-hover: #2e2e2e;
+    --color-sidebar-hover: #161616;
     --color-sidebar-active-bg: rgba(201, 178, 152, 0.10);
     --color-sidebar-active-text: #C9B298;
 
