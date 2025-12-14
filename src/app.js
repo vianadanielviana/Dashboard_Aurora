@@ -8,6 +8,73 @@ import { updateChartsTheme } from './charts.js';
 import { notifyStatusChange, notifyNovoAluno, verificarAlunosTravados } from './n8nIntegration.js';
 
 /**
+ * Render skeleton loading rows for table
+ */
+function renderTableSkeleton(rows = 5) {
+    let html = '';
+    for (let i = 0; i < rows; i++) {
+        html += `
+            <tr class="skeleton-row">
+                <td>
+                    <div class="student-cell">
+                        <div class="skeleton skeleton-avatar"></div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div class="skeleton skeleton-text" style="width: 120px;"></div>
+                            <div class="skeleton skeleton-text-sm" style="width: 100px;"></div>
+                        </div>
+                    </div>
+                </td>
+                <td><div class="skeleton skeleton-badge"></div></td>
+                <td><div class="skeleton skeleton-text" style="width: 60px;"></div></td>
+                <td><div class="skeleton skeleton-text" style="width: 40px;"></div></td>
+                <td>
+                    <div class="score-cell">
+                        <div class="skeleton skeleton-score-bar"></div>
+                        <div class="skeleton skeleton-text" style="width: 28px;"></div>
+                    </div>
+                </td>
+                <td>
+                    <div class="action-buttons">
+                        <div class="skeleton skeleton-btn"></div>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }
+    return html;
+}
+
+/**
+ * Render skeleton for bar chart
+ */
+function renderChartSkeleton() {
+    const heights = [60, 80, 45, 90, 70, 55, 75];
+    return `
+        <div class="chart-skeleton">
+            ${heights.map(h => `<div class="skeleton chart-skeleton-bar" style="height: ${h}%;"></div>`).join('')}
+        </div>
+    `;
+}
+
+/**
+ * Render skeleton for donut chart
+ */
+function renderDonutSkeleton() {
+    return `
+        <div class="donut-skeleton">
+            <div class="skeleton donut-skeleton-ring"></div>
+            <div class="donut-legend-skeleton">
+                <div class="skeleton" style="width: 100%;"></div>
+                <div class="skeleton" style="width: 80%;"></div>
+                <div class="skeleton" style="width: 90%;"></div>
+                <div class="skeleton" style="width: 70%;"></div>
+                <div class="skeleton" style="width: 85%;"></div>
+            </div>
+        </div>
+    `;
+}
+
+/**
  * Get score bar color based on value
  */
 function getScoreColor(score) {
@@ -62,6 +129,11 @@ function getAvatarColor(status) {
 async function renderStudentsTable(filters = {}) {
     const tableBody = document.getElementById('studentsTableBody');
     if (!tableBody) return;
+
+    // Show skeleton loading if no cached data
+    if (cachedStudents.length === 0) {
+        tableBody.innerHTML = renderTableSkeleton(5);
+    }
 
     let students = cachedStudents.length > 0 ? [...cachedStudents] : await getStudents();
 
