@@ -3560,7 +3560,9 @@ small,
     flex-direction: column;
     margin-left: var(--sidebar-width);
     min-height: 100vh;
-    padding: var(--spacing-8);
+    padding: 0;
+    /* Removido padding para header ficar no topo */
+    padding-top: 0;
     background: var(--color-background);
     position: fixed;
     top: 0;
@@ -3573,7 +3575,7 @@ small,
 }
 
 .page-header {
-    /* Dimensões - IGUAL ao sidebar */
+    /* Dimensões - IGUAL ao sidebar header */
     height: var(--header-height);
     min-height: var(--header-height);
 
@@ -3590,9 +3592,13 @@ small,
     border-right: none;
     border-top: none;
 
-    /* Posicionamento para estender até as bordas */
-    margin: -24px -24px 24px -24px;
-    width: calc(100% + 48px);
+    /* Posicionamento FIXO no topo */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    margin: 0;
+    /* SEM margem - encosta no topo */
+    width: 100%;
     box-sizing: border-box;
 }
 
@@ -3629,8 +3635,18 @@ small,
     font-family: 'Inter', sans-serif;
     font-size: 14px;
     color: #888888;
-    margin: 20px 0;
+    margin: 20px 24px;
     padding: 0;
+}
+
+/* Container para conteúdo da página (abaixo do header) */
+.page-content>*:not(.page-header) {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.page-content>.page-header+* {
+    margin-top: 0;
 }
 
 /* Buttons */
