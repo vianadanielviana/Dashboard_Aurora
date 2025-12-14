@@ -1264,6 +1264,8 @@ small,
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: visible;
+    padding: 10px;
 }
 
 .chart-legend {

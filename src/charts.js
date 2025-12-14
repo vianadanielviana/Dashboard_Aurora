@@ -201,7 +201,7 @@ export async function initStatusChart() {
             backgroundColor: statusData.map(item => item.color),
             borderColor: themeColors.borderColor,
             borderWidth: 2,
-            hoverOffset: 8
+            hoverOffset: 4
         }]
     };
 
