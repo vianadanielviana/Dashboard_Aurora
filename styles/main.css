@@ -52,9 +52,9 @@
     --color-text-inverse: #000000;
 
     /* Colors - Sidebar */
-    --color-sidebar-bg: #000000;
+    --color-sidebar-bg: #242424;
     --color-sidebar-text: #888888;
-    --color-sidebar-hover: #161616;
+    --color-sidebar-hover: #2e2e2e;
     --color-sidebar-active-bg: rgba(201, 178, 152, 0.10);
     --color-sidebar-active-text: #C9B298;
 
@@ -255,21 +255,10 @@ small,
     transition: transform var(--transition-base), width var(--transition-base);
 }
 
-.sidebar::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--header-height);
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
-    z-index: -1;
-}
+/* Pseudo-elemento removido - causava conflito de cores */
 
 .sidebar-header {
     padding: var(--spacing-6);
-    background: #242424;
     border-bottom: 1px solid #3a3a3a;
     min-height: 72px;
     box-sizing: border-box;
