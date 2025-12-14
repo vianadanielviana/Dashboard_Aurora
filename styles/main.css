@@ -890,9 +890,9 @@ small,
     justify-content: space-between;
     padding: 0 24px;
 
-    /* Cores - IGUAL ao sidebar */
-    background: #000000;
-    border-bottom: 1px solid #242424;
+    /* Cores - Cinza chumbo igual à borda */
+    background: #242424;
+    border-bottom: 1px solid #3a3a3a;
 
     /* Posicionamento para estender até as bordas */
     position: sticky;
@@ -3571,9 +3571,9 @@ small,
     justify-content: space-between;
     padding: 0 24px;
 
-    /* Cores - IGUAL ao sidebar */
-    background: #000000;
-    border-bottom: 1px solid #242424;
+    /* Cores - Cinza chumbo igual à borda */
+    background: #242424;
+    border-bottom: 1px solid #3a3a3a;
 
     /* Posicionamento para estender até as bordas */
     margin: -24px -24px 24px -24px;
