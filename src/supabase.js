@@ -77,6 +77,7 @@ export async function getStudents() {
             status: aluno.status || 'empenhado',
             onboarding_days: diffDays,
             follow_ups: aluno.quantidade_follow_up || 0,
+            next_follow_up: aluno.follow_up, // Data do próximo follow-up
             score: score,
             resumo: aluno.resumo,
             status_acompanhamento: aluno.status_acompanhamento

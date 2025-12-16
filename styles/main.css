@@ -1656,6 +1656,35 @@ small,
     min-width: 24px;
 }
 
+/* Follow-up Date Indicators */
+.next-followup-cell {
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+}
+
+.followup-overdue {
+    color: #FF3B30;
+    font-weight: var(--font-weight-semibold);
+}
+
+.followup-today {
+    color: #FF9500;
+    font-weight: var(--font-weight-semibold);
+}
+
+.followup-soon {
+    color: #C9B298;
+    font-weight: var(--font-weight-medium);
+}
+
+.followup-future {
+    color: var(--color-text-tertiary);
+}
+
+.text-muted {
+    color: var(--color-text-tertiary);
+}
+
 /* ====================================
    5. Components (Buttons & Inputs)
    ==================================== */

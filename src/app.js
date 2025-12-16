@@ -8,6 +8,48 @@ import { updateChartsTheme } from './charts.js';
 import { notifyStatusChange, notifyNovoAluno, verificarAlunosTravados } from './n8nIntegration.js';
 
 /**
+ * Formata data do próximo follow-up de forma legível
+ * @param {string} dateString - Data em formato ISO
+ * @returns {string} - Data formatada ou placeholder
+ */
+function formatFollowUpDate(dateString) {
+    if (!dateString) return '<span class="text-muted">-</span>';
+
+    try {
+        const date = new Date(dateString);
+        const now = new Date();
+        const diffTime = date - now;
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        // Formatar data: 29/12 10:08
+        const day = date.getDate().toString().padStart(2, '0');
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const hours = date.getHours().toString().padStart(2, '0');
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+
+        const formattedDate = `${day}/${month} ${hours}:${minutes}`;
+
+        // Adicionar indicador visual baseado na proximidade
+        if (diffDays < 0) {
+            // Atrasado
+            return `<span class="followup-overdue" title="Atrasado">${formattedDate}</span>`;
+        } else if (diffDays === 0) {
+            // Hoje
+            return `<span class="followup-today" title="Hoje">${formattedDate}</span>`;
+        } else if (diffDays <= 3) {
+            // Próximos 3 dias
+            return `<span class="followup-soon" title="Em ${diffDays} dia(s)">${formattedDate}</span>`;
+        } else {
+            // Futuro
+            return `<span class="followup-future">${formattedDate}</span>`;
+        }
+    } catch (e) {
+        console.error('Error formatting follow-up date:', e);
+        return '<span class="text-muted">-</span>';
+    }
+}
+
+/**
  * Render skeleton loading rows for table
  */
 function renderTableSkeleton(rows = 5) {
@@ -27,6 +69,7 @@ function renderTableSkeleton(rows = 5) {
                 <td><div class="skeleton skeleton-badge"></div></td>
                 <td><div class="skeleton skeleton-text" style="width: 60px;"></div></td>
                 <td><div class="skeleton skeleton-text" style="width: 40px;"></div></td>
+                <td><div class="skeleton skeleton-text" style="width: 80px;"></div></td>
                 <td>
                     <div class="score-cell">
                         <div class="skeleton skeleton-score-bar"></div>
@@ -173,7 +216,7 @@ async function renderStudentsTable(filters = {}) {
     if (students.length === 0) {
         tableBody.innerHTML = `
             <tr>
-                <td colspan="6">
+                <td colspan="7">
                     <div class="table-empty-state">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -210,6 +253,7 @@ async function renderStudentsTable(filters = {}) {
             </td>
             <td>${student.onboarding_days || 0} dias</td>
             <td>${student.follow_ups || 0}</td>
+            <td class="next-followup-cell">${formatFollowUpDate(student.next_follow_up)}</td>
             <td>
                 <div class="score-cell">
                     <div class="score-bar">
