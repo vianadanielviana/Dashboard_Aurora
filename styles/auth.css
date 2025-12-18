@@ -103,10 +103,17 @@
 /* ============================================
    Auth Page Layout
    ============================================ */
+
+/* Reset body flex from main.css for auth pages */
+body:has(.auth-page) {
+    display: block;
+}
+
 .auth-page {
     display: grid;
     grid-template-columns: 420px 1fr;
     min-height: 100vh;
+    width: 100%;
     background: var(--color-background);
 }
 
