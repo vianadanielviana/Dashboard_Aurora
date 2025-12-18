@@ -358,16 +358,18 @@ body:has(.auth-page) {
     color: var(--color-primary);
 }
 
+.auth-page .form-input,
 .form-input {
     width: 100%;
-    padding: 14px 14px 14px 48px;
+    padding: 14px 14px 14px 48px !important;
     background: #111111;
     border: 1px solid #1a1a1a;
-    border-radius: var(--radius-lg);
+    border-radius: 10px;
     font-family: var(--font-family);
     font-size: 14px;
     color: var(--color-text-primary);
     transition: all 0.25s ease;
+    box-sizing: border-box;
 }
 
 .form-input::placeholder {
@@ -850,7 +852,7 @@ body:has(.auth-page) {
     }
 
     .form-input {
-        padding: var(--spacing-3) var(--spacing-3) var(--spacing-3) var(--spacing-11);
+        padding: 14px 14px 14px 48px;
         font-size: 16px; /* Prevent zoom on iOS */
     }
 
