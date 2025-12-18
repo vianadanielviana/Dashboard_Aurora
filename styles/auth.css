@@ -343,12 +343,15 @@ body:has(.auth-page) {
 
 .input-icon {
     position: absolute;
-    left: var(--spacing-4);
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
     width: 18px;
     height: 18px;
-    color: var(--color-muted);
+    color: #525252;
     pointer-events: none;
     transition: color 0.25s ease;
+    z-index: 1;
 }
 
 .input-wrapper:focus-within .input-icon {
@@ -357,12 +360,12 @@ body:has(.auth-page) {
 
 .form-input {
     width: 100%;
-    padding: var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-12);
+    padding: 14px 14px 14px 48px;
     background: #111111;
     border: 1px solid #1a1a1a;
     border-radius: var(--radius-lg);
     font-family: var(--font-family);
-    font-size: var(--font-size-sm);
+    font-size: 14px;
     color: var(--color-text-primary);
     transition: all 0.25s ease;
 }
