@@ -53,7 +53,8 @@ export const translations = {
                 engajados: 'Engajados',
                 travados: 'Travados',
                 cadastrados: 'Cadastrados',
-                empenhados: 'Empenhados'
+                empenhados: 'Empenhados',
+                em_risco: 'Em Risco'
             },
             table: {
                 semana: 'Semana',
@@ -120,7 +121,8 @@ export const translations = {
                 engajados: 'Engaged',
                 travados: 'Stuck',
                 cadastrados: 'Registered',
-                empenhados: 'Committed'
+                empenhados: 'Committed',
+                em_risco: 'At Risk'
             },
             table: {
                 semana: 'Week',
@@ -307,6 +309,14 @@ export function setLanguage(lang) {
     set('[data-i18n="relatorios.charts.funil"]', t.relatorios.charts.funil);
     set('[data-i18n="relatorios.charts.performance"]', t.relatorios.charts.performance);
 
+    // Chart legends
+    set('[data-i18n="relatorios.charts.integrados"]', t.relatorios.charts.integrados);
+    set('[data-i18n="relatorios.charts.engajados"]', t.relatorios.charts.engajados);
+    set('[data-i18n="relatorios.charts.travados"]', t.relatorios.charts.travados);
+    set('[data-i18n="relatorios.charts.em_risco"]', t.relatorios.charts.em_risco);
+    set('[data-i18n="relatorios.charts.cadastrados"]', t.relatorios.charts.cadastrados);
+    set('[data-i18n="relatorios.charts.empenhados"]', t.relatorios.charts.empenhados);
+
     // Table Headers
     set('[data-i18n="relatorios.table.semana"]', t.relatorios.table.semana);
     set('[data-i18n="relatorios.table.novos"]', t.relatorios.table.novos);
@@ -328,4 +338,7 @@ export function setLanguage(lang) {
     }
 
     console.log(`Language set to ${lang}`);
+
+    // Dispatch event for components that need to refresh on language change
+    window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang } }));
 }

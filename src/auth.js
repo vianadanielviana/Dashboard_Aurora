@@ -66,6 +66,26 @@ export async function signIn(email, password) {
 }
 
 /**
+ * Sign in with Google OAuth
+ * @returns {object} - { error }
+ */
+export async function signInWithGoogle() {
+    const client = getSupabase();
+    if (!client) {
+        return { error: { message: 'Supabase não configurado' } };
+    }
+
+    const { data, error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+            redirectTo: `${window.location.origin}/`
+        }
+    });
+
+    return { data, error };
+}
+
+/**
  * Sign out current user
  * @returns {object} - { error }
  */

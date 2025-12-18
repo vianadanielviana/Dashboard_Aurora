@@ -7,16 +7,25 @@ import Chart from 'chart.js/auto';
 import { getActivities, getStatusCounts } from './supabase.js';
 
 // Design System Colors v4.1
+// Get colors from CSS variables when available
+function getCSSVariable(name, fallback) {
+    if (typeof getComputedStyle !== 'undefined' && document.documentElement) {
+        const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+    }
+    return fallback;
+}
+
 const COLORS = {
-    primary: '#C9B298',    // Dourado - MAX 8% da interface
-    success: '#34C759',    // Green - Engajado/Ativo
-    warning: '#FF9500',    // Orange - Travado/Atenção
-    danger: '#FF3B30',     // Red - Risco/Crítico
-    info: '#007AFF',       // Blue - Empenhado/Info
-    textPrimary: '#FFFFFF',
-    textSecondary: '#888888',
-    gridColor: '#242424',
-    cardBg: '#161616'
+    get primary() { return getCSSVariable('--color-primary', '#C9B298'); },    // Dourado - MAX 8% da interface
+    get success() { return getCSSVariable('--color-success', '#34C759'); },    // Green - Engajado/Ativo
+    get warning() { return getCSSVariable('--color-warning', '#FF9500'); },    // Orange - Travado/Atenção
+    get danger() { return getCSSVariable('--color-danger', '#FF3B30'); },     // Red - Risco/Crítico
+    get info() { return getCSSVariable('--color-info', '#007AFF'); },       // Blue - Empenhado/Info
+    get textPrimary() { return getCSSVariable('--color-text-primary', '#FFFFFF'); },
+    get textSecondary() { return getCSSVariable('--color-text-tertiary', '#888888'); },
+    get gridColor() { return getCSSVariable('--color-border', '#242424'); },
+    get cardBg() { return getCSSVariable('--color-surface', '#161616'); }
 };
 
 // Chart instances

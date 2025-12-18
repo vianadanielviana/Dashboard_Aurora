@@ -4,10 +4,19 @@
  */
 
 import { getStudents, getStatusCounts, getActivities } from './supabase.js';
+import { translations } from './i18n.js';
 import Chart from 'chart.js/auto';
 
 let lineChart = null;
 let funnelChart = null;
+
+/**
+ * Get current language translations for reports
+ */
+function getTranslations() {
+    const lang = localStorage.getItem('appLang') || 'pt-BR';
+    return translations[lang]?.relatorios?.charts || translations['pt-BR'].relatorios.charts;
+}
 
 /**
  * Initialize Reports Page
@@ -17,6 +26,12 @@ export async function initRelatoriosPage() {
     await initEvolutionChart();
     await initFunnelChart();
     initPeriodFilters();
+
+    // Listen for language changes to refresh charts with new translations
+    window.addEventListener('languageChanged', async () => {
+        await initEvolutionChart();
+        await initFunnelChart();
+    });
 
     console.log('📊 Relatórios page initialized');
 }
@@ -67,17 +82,21 @@ async function initEvolutionChart() {
 
     const ctx = canvas.getContext('2d');
 
+    // Get translations for current language
+    const t = getTranslations();
+
     // Extract data for chart (reverse chronological for chart left-to-right)
     const chartLabels = weeklyData.map(w => w.label).reverse();
     const integradosData = weeklyData.map(w => w.integrados).reverse();
     const engajadosData = weeklyData.map(w => w.engajados).reverse();
+    const travadosData = weeklyData.map(w => w.travados).reverse();
     const riscoData = weeklyData.map(w => w.risco).reverse();
 
     const data = {
         labels: chartLabels,
         datasets: [
             {
-                label: 'Integrados',
+                label: t.integrados || 'Integrados',
                 data: integradosData,
                 borderColor: '#C9B298',
                 backgroundColor: 'rgba(201, 178, 152, 0.1)',
@@ -88,7 +107,7 @@ async function initEvolutionChart() {
                 pointBackgroundColor: '#C9B298'
             },
             {
-                label: 'Engajados',
+                label: t.engajados || 'Engajados',
                 data: engajadosData,
                 borderColor: '#34C759',
                 backgroundColor: 'transparent',
@@ -98,7 +117,17 @@ async function initEvolutionChart() {
                 pointBackgroundColor: '#34C759'
             },
             {
-                label: 'Em Risco',
+                label: t.travados || 'Travados',
+                data: travadosData,
+                borderColor: '#FF9500',
+                backgroundColor: 'transparent',
+                tension: 0.4,
+                borderWidth: 2,
+                pointRadius: 4,
+                pointBackgroundColor: '#FF9500'
+            },
+            {
+                label: t.em_risco || 'Em Risco',
                 data: riscoData,
                 borderColor: '#FF3B30',
                 backgroundColor: 'transparent',
@@ -182,6 +211,7 @@ function processWeeklyData(students) {
             students: [],
             integrados: 0,
             engajados: 0,
+            travados: 0,
             risco: 0,
             novos: 0,
             tempoMedio: 0
@@ -203,6 +233,7 @@ function processWeeklyData(students) {
             const status = (student.status || '').toLowerCase();
             if (status === 'concluido') week.integrados++;
             if (['engajado', 'empenhado'].includes(status)) week.engajados++;
+            if (status === 'travado') week.travados++;
             if (status === 'risco') week.risco++;
 
             // Accumulate days for average
@@ -292,40 +323,59 @@ async function initFunnelChart() {
         // Helper for safe percentage
         const calcPercent = (val) => total > 0 ? Math.round((val / total) * 100) : 0;
 
+        // Get translations for current language
+        const t = getTranslations();
+
         // Calculate stages
         const cadastrados = total;
-        const empenhados = students.filter(s => ['empenhado', 'engajado', 'concluido'].includes((s.status || '').toLowerCase())).length;
-        const engajados = students.filter(s => ['engajado', 'concluido'].includes((s.status || '').toLowerCase())).length;
+        const empenhados = students.filter(s => (s.status || '').toLowerCase() === 'empenhado').length;
+        const engajados = students.filter(s => (s.status || '').toLowerCase() === 'engajado').length;
+        const travados = students.filter(s => (s.status || '').toLowerCase() === 'travado').length;
+        const risco = students.filter(s => (s.status || '').toLowerCase() === 'risco').length;
         const integrados = students.filter(s => (s.status || '').toLowerCase() === 'concluido').length;
 
         const funnelData = [
             {
-                stage: 'Cadastrados',
+                stage: t.cadastrados || 'Cadastrados',
                 value: cadastrados,
                 percentage: '100%',
                 width: '100%',
-                color: '#007AFF'
+                color: '#8E8E93' // Gray - Total cadastrados
             },
             {
-                stage: 'Empenhados',
+                stage: t.empenhados || 'Empenhados',
                 value: empenhados,
                 percentage: `${calcPercent(empenhados)}%`,
-                width: `${calcPercent(empenhados)}%`,
-                color: '#5856D6' // Adjusted color similar to badges
+                width: `${Math.max(calcPercent(empenhados), 10)}%`,
+                color: '#007AFF' // Blue - Empenhado (igual ao Status Chart)
             },
             {
-                stage: 'Engajados',
+                stage: t.engajados || 'Engajados',
                 value: engajados,
                 percentage: `${calcPercent(engajados)}%`,
-                width: `${calcPercent(engajados)}%`,
-                color: '#34C759'
+                width: `${Math.max(calcPercent(engajados), 10)}%`,
+                color: '#34C759' // Green - Engajado (igual ao Status Chart)
             },
             {
-                stage: 'Integrados',
+                stage: t.travados || 'Travados',
+                value: travados,
+                percentage: `${calcPercent(travados)}%`,
+                width: `${Math.max(calcPercent(travados), 10)}%`,
+                color: '#FF9500' // Orange - Travado (igual ao Status Chart)
+            },
+            {
+                stage: t.em_risco || 'Em Risco',
+                value: risco,
+                percentage: `${calcPercent(risco)}%`,
+                width: `${Math.max(calcPercent(risco), 10)}%`,
+                color: '#FF3B30' // Red - Risco (igual ao Status Chart)
+            },
+            {
+                stage: t.integrados || 'Integrados',
                 value: integrados,
                 percentage: `${calcPercent(integrados)}%`,
-                width: `${calcPercent(integrados)}%`,
-                color: '#C9B298'
+                width: `${Math.max(calcPercent(integrados), 10)}%`,
+                color: '#C9B298' // Gold - Integrado/Concluído (igual ao Status Chart)
             }
         ];
 

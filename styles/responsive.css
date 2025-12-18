@@ -1,0 +1,567 @@
+/* ====================================
+   Responsive - Academia Lendária DS v4.1
+   Mobile-First Responsive Design
+   ==================================== */
+
+/* ====================================
+   1. BREAKPOINT SYSTEM
+   - xs: < 480px (small phones)
+   - sm: 480px - 639px (phones)
+   - md: 640px - 767px (large phones/small tablets)
+   - lg: 768px - 1023px (tablets)
+   - xl: 1024px - 1279px (laptops)
+   - 2xl: 1280px+ (desktops)
+   ==================================== */
+
+/* ====================================
+   2. MOBILE NAVIGATION
+   ==================================== */
+
+/* Mobile Menu Button (hidden on desktop) */
+.mobile-menu-btn {
+    display: none;
+    padding: var(--spacing-2);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    cursor: pointer;
+}
+
+.mobile-menu-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Mobile Overlay */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 99;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.sidebar-overlay.visible {
+    opacity: 1;
+}
+
+/* Tablet Styles (< 1024px) */
+@media (max-width: 1023px) {
+    /* Sidebar transforms to overlay */
+    .sidebar {
+        transform: translateX(-100%);
+        z-index: 100;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        display: block;
+    }
+
+    /* Show mobile menu button */
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    /* Main content takes full width */
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Header adjustments */
+    .page-header {
+        padding: var(--spacing-4) var(--spacing-4);
+    }
+
+    /* Grid adjustments */
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Table horizontal scroll */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+        min-width: 800px;
+    }
+}
+
+/* Phone Styles (< 768px) */
+@media (max-width: 767px) {
+    /* Root spacing adjustments */
+    :root {
+        --header-height: 64px;
+    }
+
+    /* Metrics single column on small tablets */
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-3);
+    }
+
+    /* Page header */
+    .page-header {
+        padding: var(--spacing-3);
+    }
+
+    .page-title {
+        font-size: var(--font-size-h4);
+    }
+
+    /* Card padding */
+    .card-content {
+        padding: var(--spacing-4);
+    }
+
+    .metric-card {
+        padding: var(--spacing-4);
+    }
+
+    /* Charts */
+    .chart-card {
+        padding: var(--spacing-4);
+    }
+
+    /* Modal */
+    .modal {
+        margin: var(--spacing-3);
+        max-height: calc(100vh - var(--spacing-6));
+    }
+}
+
+/* Small Phone Styles (< 480px) */
+@media (max-width: 479px) {
+    /* Single column metrics */
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Page header stack */
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-3);
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    /* Button full width on mobile */
+    .btn-mobile-full {
+        width: 100%;
+    }
+
+    /* Form options stack */
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-3);
+    }
+
+    /* Compact metric cards */
+    .metric-card {
+        padding: var(--spacing-3);
+    }
+
+    .metric-value {
+        font-size: var(--font-size-h3);
+    }
+
+    /* Modal footer stack */
+    .modal-footer {
+        flex-direction: column;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+    }
+
+    /* Toast full width */
+    .toast-container {
+        left: var(--spacing-3);
+        right: var(--spacing-3);
+        bottom: var(--spacing-3);
+    }
+
+    .toast {
+        min-width: auto;
+        max-width: none;
+    }
+
+    /* Tabs scroll */
+    .tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+    }
+
+    .tab {
+        flex-shrink: 0;
+    }
+}
+
+/* ====================================
+   3. RESPONSIVE TYPOGRAPHY
+   ==================================== */
+
+@media (max-width: 767px) {
+    :root {
+        --font-size-hero: 3rem;
+        --font-size-h1: 2.25rem;
+        --font-size-h2: 1.875rem;
+        --font-size-h3: 1.5rem;
+        --font-size-h4: 1.25rem;
+    }
+}
+
+@media (max-width: 479px) {
+    :root {
+        --font-size-hero: 2.25rem;
+        --font-size-h1: 1.875rem;
+        --font-size-h2: 1.5rem;
+        --font-size-h3: 1.25rem;
+        --font-size-h4: 1.125rem;
+    }
+}
+
+/* ====================================
+   4. RESPONSIVE UTILITIES
+   ==================================== */
+
+/* Hide on mobile */
+.hide-mobile {
+    display: block;
+}
+
+@media (max-width: 767px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+/* Hide on desktop */
+.hide-desktop {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .hide-desktop {
+        display: block !important;
+    }
+}
+
+/* Show only on mobile */
+.show-mobile {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    .show-mobile {
+        display: block !important;
+    }
+
+    .show-mobile-flex {
+        display: flex !important;
+    }
+}
+
+/* Text alignment responsive */
+@media (max-width: 767px) {
+    .text-center-mobile {
+        text-align: center;
+    }
+
+    .text-left-mobile {
+        text-align: left;
+    }
+}
+
+/* Spacing responsive */
+@media (max-width: 767px) {
+    .p-mobile-0 { padding: 0 !important; }
+    .p-mobile-2 { padding: var(--spacing-2) !important; }
+    .p-mobile-3 { padding: var(--spacing-3) !important; }
+    .p-mobile-4 { padding: var(--spacing-4) !important; }
+
+    .px-mobile-3 {
+        padding-left: var(--spacing-3) !important;
+        padding-right: var(--spacing-3) !important;
+    }
+
+    .gap-mobile-2 { gap: var(--spacing-2) !important; }
+    .gap-mobile-3 { gap: var(--spacing-3) !important; }
+}
+
+/* ====================================
+   5. RESPONSIVE GRID
+   ==================================== */
+
+.grid-responsive {
+    display: grid;
+    gap: var(--spacing-4);
+}
+
+/* 2 columns on tablet, 1 on mobile */
+.grid-cols-2-1 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 767px) {
+    .grid-cols-2-1 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 3 columns -> 2 -> 1 */
+.grid-cols-3-2-1 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1023px) {
+    .grid-cols-3-2-1 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 639px) {
+    .grid-cols-3-2-1 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 4 columns -> 2 -> 1 */
+.grid-cols-4-2-1 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1023px) {
+    .grid-cols-4-2-1 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 639px) {
+    .grid-cols-4-2-1 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ====================================
+   6. RESPONSIVE FLEX
+   ==================================== */
+
+.flex-col-mobile {
+    display: flex;
+    gap: var(--spacing-4);
+}
+
+@media (max-width: 767px) {
+    .flex-col-mobile {
+        flex-direction: column;
+    }
+}
+
+.flex-wrap-mobile {
+    display: flex;
+    gap: var(--spacing-3);
+}
+
+@media (max-width: 767px) {
+    .flex-wrap-mobile {
+        flex-wrap: wrap;
+    }
+
+    .flex-wrap-mobile > * {
+        flex: 1 1 100%;
+    }
+}
+
+/* ====================================
+   7. TOUCH OPTIMIZATIONS
+   ==================================== */
+
+@media (hover: none) and (pointer: coarse) {
+    /* Larger touch targets */
+    .btn {
+        min-height: 44px;
+    }
+
+    .nav-item {
+        min-height: 48px;
+    }
+
+    .input {
+        min-height: 48px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .checkbox-custom,
+    .switch-track {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    /* Remove hover effects on touch */
+    .btn:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .card-interactive:hover {
+        transform: none;
+    }
+
+    /* Add active states for touch feedback */
+    .btn:active {
+        transform: scale(0.98);
+        opacity: 0.9;
+    }
+
+    .card-interactive:active {
+        transform: scale(0.99);
+    }
+}
+
+/* ====================================
+   8. SAFE AREAS (for notched phones)
+   ==================================== */
+
+@supports (padding: env(safe-area-inset-top)) {
+    .sidebar {
+        padding-top: calc(var(--header-height) + env(safe-area-inset-top));
+    }
+
+    .sidebar-header {
+        padding-top: env(safe-area-inset-top);
+        height: calc(var(--header-height) + env(safe-area-inset-top));
+    }
+
+    .page-header {
+        padding-top: calc(var(--spacing-4) + env(safe-area-inset-top));
+    }
+
+    .toast-container {
+        bottom: calc(var(--spacing-6) + env(safe-area-inset-bottom));
+    }
+}
+
+/* ====================================
+   9. PRINT STYLES
+   ==================================== */
+
+@media print {
+    /* Hide non-essential elements */
+    .sidebar,
+    .sidebar-overlay,
+    .mobile-menu-btn,
+    .toast-container,
+    .modal-overlay,
+    .btn,
+    .theme-toggle,
+    .language-selector {
+        display: none !important;
+    }
+
+    /* Full width content */
+    .main-content {
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Remove backgrounds */
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .card,
+    .metric-card,
+    .chart-card {
+        background: white !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+
+    /* Ensure text is readable */
+    * {
+        color: black !important;
+    }
+
+    /* Page breaks */
+    .page-break-before {
+        page-break-before: always;
+    }
+
+    .page-break-after {
+        page-break-after: always;
+    }
+
+    .no-page-break {
+        page-break-inside: avoid;
+    }
+}
+
+/* ====================================
+   10. LANDSCAPE PHONE ADJUSTMENTS
+   ==================================== */
+
+@media (max-width: 767px) and (orientation: landscape) {
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-hero {
+        display: none;
+    }
+
+    .modal {
+        max-height: 80vh;
+    }
+}
+
+/* ====================================
+   11. HIGH CONTRAST MODE
+   ==================================== */
+
+@media (prefers-contrast: high) {
+    :root {
+        --color-border: #666666;
+        --color-border-light: #888888;
+    }
+
+    .btn-outline,
+    .card,
+    .input {
+        border-width: 2px;
+    }
+}
+
+/* ====================================
+   12. DARK MODE MEDIA QUERY
+   (for system preference detection)
+   ==================================== */
+
+@media (prefers-color-scheme: light) {
+    /* Only apply if no manual theme is set */
+    html:not([data-theme]) {
+        /* Light mode variables would go here */
+        /* Currently dark-first, so this is for future use */
+    }
+}

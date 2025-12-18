@@ -4,21 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dashboard de Onboarding - Academia Lendária">
+    <meta name="description" content="Dashboard de Onboarding - Academia Lendária. Acompanhe seus alunos em tempo real.">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Dashboard Onboarding | Academia Lendária</title>
 
     <!-- Google Fonts - Inter & Source Serif 4 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 
-    <!-- Styles -->
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+    <!-- Styles - Design System v4.1 -->
     <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/components.css">
+    <link rel="stylesheet" href="/styles/responsive.css">
+    <link rel="stylesheet" href="/styles/accessibility.css">
 </head>
 
 <body>
+    <!-- Skip Links (Accessibility) -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    <a href="#sidebar" class="skip-link">Pular para navegação</a>
+
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
@@ -163,6 +175,9 @@
             </div>
         </nav>
     </aside>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
     <!-- Main Content -->
     <main class="main-content">
@@ -717,6 +732,8 @@
                             <span data-i18n="relatorios.charts.engajados">Engajados</span></span>
                         <span class="legend-item"><span class="legend-dot" style="background: #FF9500;"></span>
                             <span data-i18n="relatorios.charts.travados">Travados</span></span>
+                        <span class="legend-item"><span class="legend-dot" style="background: #FF3B30;"></span>
+                            <span data-i18n="relatorios.charts.em_risco">Em Risco</span></span>
                     </div>
                 </div>
                 <div class="chart-body">
@@ -1231,6 +1248,17 @@
 
     <!-- Vite Entry Point -->
     <script type="module" src="/main.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('[SW] Registered:', reg.scope))
+                    .catch(err => console.error('[SW] Registration failed:', err));
+            });
+        }
+    </script>
 </body>
 
 </html>
