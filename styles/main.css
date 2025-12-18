@@ -55,6 +55,7 @@
     --color-sidebar-bg: #000000;
     --color-sidebar-text: #888888;
     --color-sidebar-hover: #161616;
+    --color-sidebar-active: rgba(201, 178, 152, 0.10);
     --color-sidebar-active-bg: rgba(201, 178, 152, 0.10);
     --color-sidebar-active-text: #C9B298;
 
@@ -92,6 +93,12 @@
     --font-weight-semibold: 600;
     /* UI Standard */
     --font-weight-bold: 700;
+
+    /* Line Heights */
+    --line-height-tight: 1.25;
+    --line-height-snug: 1.375;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.625;
 
     /* Spacing - 8px Grid System */
     /* p-1 = 4px (correction: specs say p-1/gap-1 is usually 4px, grid starts at 4px then 8px) */
@@ -371,12 +378,16 @@ small,
 
 .nav-item:hover {
     background: var(--color-sidebar-hover);
-    color: var(--color-text-inverse);
+    color: var(--color-text-primary);
 }
 
 .nav-item.active {
     background: var(--color-sidebar-active);
-    color: var(--color-text-inverse);
+    color: var(--color-sidebar-active-text);
+}
+
+.nav-item.active .nav-icon {
+    color: var(--color-sidebar-active-text);
 }
 
 .nav-icon {
