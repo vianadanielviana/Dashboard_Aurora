@@ -1,179 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dashboard de Onboarding - Academia Lendária. Acompanhe seus alunos em tempo real.">
-    <meta name="theme-color" content="#000000">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dashboard de Onboarding - Academia Lendária. Acompanhe seus alunos em tempo real."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
     <title>Dashboard Onboarding | Academia Lendária</title>
 
     <!-- Google Fonts - Inter & Source Serif 4 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Flaticon UIcons - Academia Lendária v4.1 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css"
+    />
 
     <!-- PWA Manifest -->
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 
     <!-- Styles - Design System v4.1 -->
-    <link rel="stylesheet" href="/styles/main.css">
-    <link rel="stylesheet" href="/styles/components.css">
-    <link rel="stylesheet" href="/styles/responsive.css">
-    <link rel="stylesheet" href="/styles/accessibility.css">
-</head>
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/components.css" />
+    <link rel="stylesheet" href="/styles/responsive.css" />
+    <link rel="stylesheet" href="/styles/accessibility.css" />
+  </head>
 
-<body>
+  <body>
     <!-- Skip Links (Accessibility) -->
-    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    <a href="#main-content" class="skip-link"
+      >Pular para o conteúdo principal</a
+    >
     <a href="#sidebar" class="skip-link">Pular para navegação</a>
 
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <div class="logo">
-                <span class="logo-text">Academia Lendária</span>
-            </div>
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-text">Academia Lendária</span>
         </div>
-        <nav class="sidebar-nav">
-            <!-- Grupo Principal -->
-            <span class="nav-group-label" data-i18n="sidebar.main">Principal</span>
-            <a href="#dashboard" class="nav-item active" id="navDashboard">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="3" width="7" height="7" rx="1" />
-                    <rect x="14" y="3" width="7" height="7" rx="1" />
-                    <rect x="3" y="14" width="7" height="7" rx="1" />
-                    <rect x="14" y="14" width="7" height="7" rx="1" />
-                </svg>
-                <span data-i18n="sidebar.dashboard">Dashboard</span>
-            </a>
-            <a href="#" class="nav-item" id="navAlunos">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-                <span data-i18n="sidebar.alunos">Alunos</span>
-                <span class="nav-badge" id="alunosBadge">2</span>
-            </a>
+      </div>
+      <nav class="sidebar-nav">
+        <!-- Grupo Principal -->
+        <span class="nav-group-label" data-i18n="sidebar.main">Principal</span>
+        <a href="#dashboard" class="nav-item active" id="navDashboard">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span data-i18n="sidebar.dashboard">Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" id="navAlunos">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span data-i18n="sidebar.alunos">Alunos</span>
+          <span class="nav-badge" id="alunosBadge">2</span>
+        </a>
 
-            <!-- Grupo Análise -->
-            <span class="nav-group-label" data-i18n="sidebar.analysis">Análise</span>
-            <a href="#relatorios" class="nav-item" id="navRelatorios">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14,2 14,8 20,8" />
-                    <line x1="16" y1="13" x2="8" y2="13" />
-                    <line x1="16" y1="17" x2="8" y2="17" />
-                    <polyline points="10,9 9,9 8,9" />
-                </svg>
-                <span data-i18n="sidebar.relatorios">Relatórios</span>
-            </a>
+        <!-- Grupo Análise -->
+        <span class="nav-group-label" data-i18n="sidebar.analysis"
+          >Análise</span
+        >
+        <a href="#relatorios" class="nav-item" id="navRelatorios">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+            />
+            <polyline points="14,2 14,8 20,8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10,9 9,9 8,9" />
+          </svg>
+          <span data-i18n="sidebar.relatorios">Relatórios</span>
+        </a>
 
-            <!-- Grupo Sistema -->
-            <span class="nav-group-label nav-group-bottom" data-i18n="sidebar.system">Sistema</span>
+        <!-- Grupo Sistema -->
+        <span
+          class="nav-group-label nav-group-bottom"
+          data-i18n="sidebar.system"
+          >Sistema</span
+        >
 
-            <!-- Configurações + Theme Toggle -->
-            <div class="nav-item-row">
-                <a href="#" class="nav-item" id="navConfiguracoes">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="3" />
-                        <path
-                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                    </svg>
-                    <span data-i18n="sidebar.settings">Settings</span>
-                </a>
-                <button class="theme-toggle" id="themeToggle" title="Alternar tema">
-                    <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                    <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2">
-                        <circle cx="12" cy="12" r="5" />
-                        <line x1="12" y1="1" x2="12" y2="3" />
-                        <line x1="12" y1="21" x2="12" y2="23" />
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                        <line x1="1" y1="12" x2="3" y2="12" />
-                        <line x1="21" y1="12" x2="23" y2="12" />
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                    </svg>
-                </button>
-            </div>
+        <!-- Configurações + Theme Toggle -->
+        <div class="nav-item-row">
+          <a href="#" class="nav-item" id="navConfiguracoes">
+            <svg
+              class="nav-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+              />
+            </svg>
+            <span data-i18n="sidebar.settings">Settings</span>
+          </a>
+          <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+            <svg
+              class="theme-icon theme-icon-dark"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg
+              class="theme-icon theme-icon-light"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </div>
 
-            <!-- Logout Button -->
-            <button class="nav-item logout" id="logoutBtn">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                    <polyline points="16 17 21 12 16 7" />
-                    <line x1="21" y1="12" x2="9" y2="12" />
-                </svg>
-                <span data-i18n="sidebar.logout">Sair</span>
+        <!-- Logout Button -->
+        <button class="nav-item logout" id="logoutBtn">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span data-i18n="sidebar.logout">Sair</span>
+        </button>
+
+        <!-- Language Selector -->
+        <div class="sidebar-controls">
+          <div class="language-selector" id="languageSelector">
+            <button
+              class="language-button"
+              id="languageButton"
+              aria-expanded="false"
+            >
+              <svg class="language-flag" viewBox="0 0 36 24" id="currentFlag">
+                <rect width="36" height="24" fill="#009739" />
+                <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" />
+                <circle cx="18" cy="12" r="6" fill="#002776" />
+                <path
+                  d="M12 11.5 Q18 15, 24 11.5"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="1"
+                />
+              </svg>
+              <span class="language-label" id="currentLangLabel"
+                >Português (BR)</span
+              >
+              <svg
+                class="language-chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
             </button>
 
-            <!-- Language Selector -->
-            <div class="sidebar-controls">
-                <div class="language-selector" id="languageSelector">
-                    <button class="language-button" id="languageButton" aria-expanded="false">
-                        <svg class="language-flag" viewBox="0 0 36 24" id="currentFlag">
-                            <rect width="36" height="24" fill="#009739" />
-                            <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" />
-                            <circle cx="18" cy="12" r="6" fill="#002776" />
-                            <path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1" />
-                        </svg>
-                        <span class="language-label" id="currentLangLabel">Português (BR)</span>
-                        <svg class="language-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                    </button>
-
-                    <div class="language-dropdown" id="languageDropdown">
-                        <button class="language-option active" data-lang="pt-BR">
-                            <svg class="language-flag" viewBox="0 0 36 24">
-                                <rect width="36" height="24" fill="#009739" />
-                                <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" />
-                                <circle cx="18" cy="12" r="6" fill="#002776" />
-                                <path d="M12 11.5 Q18 15, 24 11.5" fill="none" stroke="#fff" stroke-width="1" />
-                            </svg>
-                            <span>Português (BR)</span>
-                        </button>
-                        <button class="language-option" data-lang="en-US">
-                            <svg class="language-flag" viewBox="0 0 36 24">
-                                <rect width="36" height="24" fill="#B22234" />
-                                <rect y="1.85" width="36" height="1.85" fill="#fff" />
-                                <rect y="5.54" width="36" height="1.85" fill="#fff" />
-                                <rect y="9.23" width="36" height="1.85" fill="#fff" />
-                                <rect y="12.92" width="36" height="1.85" fill="#fff" />
-                                <rect y="16.62" width="36" height="1.85" fill="#fff" />
-                                <rect y="20.31" width="36" height="1.85" fill="#fff" />
-                                <rect width="14.4" height="12.92" fill="#3C3B6E" />
-                                <g fill="#fff">
-                                    <circle cx="2.4" cy="1.5" r="0.6" />
-                                    <circle cx="4.8" cy="1.5" r="0.6" />
-                                    <circle cx="7.2" cy="1.5" r="0.6" />
-                                    <circle cx="9.6" cy="1.5" r="0.6" />
-                                    <circle cx="12" cy="1.5" r="0.6" />
-                                    <circle cx="1.2" cy="3" r="0.6" />
-                                    <circle cx="3.6" cy="3" r="0.6" />
-                                    <circle cx="6" cy="3" r="0.6" />
-                                    <circle cx="8.4" cy="3" r="0.6" />
-                                    <circle cx="10.8" cy="3" r="0.6" />
-                                    <circle cx="13.2" cy="3" r="0.6" />
-                                </g>
-                            </svg>
-                            <span>English (US)</span>
-                        </button>
-                    </div>
-                </div>
+            <div class="language-dropdown" id="languageDropdown">
+              <button class="language-option active" data-lang="pt-BR">
+                <svg class="language-flag" viewBox="0 0 36 24">
+                  <rect width="36" height="24" fill="#009739" />
+                  <polygon points="18,2 34,12 18,22 2,12" fill="#FEDD00" />
+                  <circle cx="18" cy="12" r="6" fill="#002776" />
+                  <path
+                    d="M12 11.5 Q18 15, 24 11.5"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="1"
+                  />
+                </svg>
+                <span>Português (BR)</span>
+              </button>
+              <button class="language-option" data-lang="en-US">
+                <svg class="language-flag" viewBox="0 0 36 24">
+                  <rect width="36" height="24" fill="#B22234" />
+                  <rect y="1.85" width="36" height="1.85" fill="#fff" />
+                  <rect y="5.54" width="36" height="1.85" fill="#fff" />
+                  <rect y="9.23" width="36" height="1.85" fill="#fff" />
+                  <rect y="12.92" width="36" height="1.85" fill="#fff" />
+                  <rect y="16.62" width="36" height="1.85" fill="#fff" />
+                  <rect y="20.31" width="36" height="1.85" fill="#fff" />
+                  <rect width="14.4" height="12.92" fill="#3C3B6E" />
+                  <g fill="#fff">
+                    <circle cx="2.4" cy="1.5" r="0.6" />
+                    <circle cx="4.8" cy="1.5" r="0.6" />
+                    <circle cx="7.2" cy="1.5" r="0.6" />
+                    <circle cx="9.6" cy="1.5" r="0.6" />
+                    <circle cx="12" cy="1.5" r="0.6" />
+                    <circle cx="1.2" cy="3" r="0.6" />
+                    <circle cx="3.6" cy="3" r="0.6" />
+                    <circle cx="6" cy="3" r="0.6" />
+                    <circle cx="8.4" cy="3" r="0.6" />
+                    <circle cx="10.8" cy="3" r="0.6" />
+                    <circle cx="13.2" cy="3" r="0.6" />
+                  </g>
+                </svg>
+                <span>English (US)</span>
+              </button>
             </div>
-        </nav>
+          </div>
+        </div>
+      </nav>
     </aside>
 
     <!-- Sidebar Overlay (Mobile) -->
@@ -181,284 +271,424 @@
 
     <!-- Main Content -->
     <main class="main-content">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-left">
-                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="3" y1="12" x2="21" y2="12" />
-                        <line x1="3" y1="6" x2="21" y2="6" />
-                        <line x1="3" y1="18" x2="21" y2="18" />
-                    </svg>
-                </button>
-                <h1 class="page-title" data-i18n="header.dashboard_title">Dashboard Onboarding</h1>
-            </div>
-            <div class="header-right">
-                <span class="last-update status-online">Última atualização: Hoje, 10:30</span>
-            </div>
-        </header>
-
-        <!-- Dashboard Content -->
-        <div class="dashboard-content">
-            <!-- Metric Cards -->
-            <div class="metrics-grid">
-                <!-- Card 1: Total de Alunos -->
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-label" data-i18n="dashboard.total_alunos">Total de Alunos</span>
-                        <div class="metric-icon metric-icon-blue">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="6" r="3" />
-                                <path d="M12 9a5 5 0 0 0-5 5v2h10v-2a5 5 0 0 0-5-5z" />
-                                <circle cx="5" cy="8" r="2" />
-                                <path d="M5 10c-2 0-3.5 1.5-3.5 3v1h5" />
-                                <circle cx="19" cy="8" r="2" />
-                                <path d="M19 10c2 0 3.5 1.5 3.5 3v1h-5" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="metric-value loading" id="metricTotalAlunos">--</div>
-                    <div class="metric-change positive">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
-                            <polyline points="17,6 23,6 23,12" />
-                        </svg>
-                        <span>+12% vs. mês passado</span>
-                    </div>
-                </div>
-
-                <!-- Card 2: Taxa de Engajamento -->
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-label" data-i18n="dashboard.taxa_engajamento">Taxa de Engajamento</span>
-                        <div class="metric-icon metric-icon-green">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                                <polyline points="22,4 12,14.01 9,11.01" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="metric-value loading" id="metricEngajamento">--</div>
-                    <div class="metric-change positive">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
-                            <polyline points="17,6 23,6 23,12" />
-                        </svg>
-                        <span>+5% vs. mês passado</span>
-                    </div>
-                </div>
-
-                <!-- Card 3: Alunos Travados -->
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-label" data-i18n="dashboard.alunos_travados">Alunos Travados</span>
-                        <div class="metric-icon metric-icon-orange">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path
-                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                                <line x1="12" y1="9" x2="12" y2="13" />
-                                <line x1="12" y1="17" x2="12.01" y2="17" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="metric-value loading" id="metricTravados">--</div>
-                    <div class="metric-change negative">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="23,18 13.5,8.5 8.5,13.5 1,6" />
-                            <polyline points="17,18 23,18 23,12" />
-                        </svg>
-                        <span>-2% vs. mês passado</span>
-                    </div>
-                </div>
-
-                <!-- Card 4: Média de Follow-ups -->
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-label">Média de Follow-ups</span>
-                        <div class="metric-icon metric-icon-gold">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10" />
-                                <polyline points="12,6 12,12 16,14" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="metric-value loading" id="metricFollowUps">--</div>
-                    <div class="metric-change positive">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
-                            <polyline points="17,6 23,6 23,12" />
-                        </svg>
-                        <span>+0.5 vs. mês passado</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Charts Grid -->
-            <div class="charts-grid">
-                <!-- Digital Brain: Mapa de Conexões -->
-                <div class="chart-card chart-card-wide">
-                    <div class="chart-body"
-                        style="position: relative; height: 300px; padding: 0; overflow: hidden; background: #000;">
-                        <canvas id="neuralNetworkCanvas"></canvas>
-                        <div class="neural-overlay">
-                            <h3 class="neural-title">Aurora</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Bar Chart: Atividade de Onboarding -->
-                <div class="chart-card">
-                    <div class="chart-header">
-                        <h2 class="chart-title" data-i18n="dashboard.atividades_onboarding">Dias de Onboarding (por
-                            aluno)</h2>
-                    </div>
-                    <div class="chart-body">
-                        <canvas id="activityChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Doughnut Chart: Status -->
-                <div class="chart-card">
-                    <div class="chart-header">
-                        <h2 class="chart-title" data-i18n="dashboard.distribuicao_status">Informações dos Alunos</h2>
-                    </div>
-                    <div class="chart-body chart-body-doughnut">
-                        <canvas id="statusChart"></canvas>
-                    </div>
-                    <div class="chart-legend" id="statusLegend"></div>
-                </div>
-            </div>
-
-            <!-- Table Section -->
-            <div class="table-card">
-                <div class="table-header">
-                    <h2 class="table-title" data-i18n="dashboard.ultimos_alunos">Detalhamento de Alunos</h2>
-                    <a href="#" class="table-link" data-i18n="dashboard.ver_todos">Ver Todos</a>
-                </div>
-                <!-- Table Filters -->
-                <div class="table-filters">
-                    <div class="search-input-wrapper">
-                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8" />
-                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                        </svg>
-                        <input type="text" class="search-input" id="studentSearch" placeholder="Buscar aluno...">
-                    </div>
-                    <div class="filter-dropdowns">
-                        <select class="filter-select" id="statusFilter">
-                            <option value="" data-i18n="dashboard.filtros.status">Todos os Status</option>
-                            <option value="concluido">Integrado</option>
-                            <option value="engajado">Engajado</option>
-                            <option value="empenhado">Empenhado</option>
-                            <option value="travado">Travado</option>
-                            <option value="risco">Risco</option>
-                        </select>
-                        <select class="filter-select" id="sortFilter">
-                            <option value="nome" data-i18n="dashboard.filtros.ordenar">Ordenar por Nome</option>
-                            <option value="dias">Ordenar por Dias</option>
-                            <option value="score">Ordenar por Score</option>
-                            <option value="followups">Ordenar por Follow-ups</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="table-wrapper">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Aluno</th>
-                                <th>Status</th>
-                                <th>Dias Onboarding</th>
-                                <th>Follow-ups</th>
-                                <th>Próximo Follow-Up</th>
-                                <th>Score</th>
-                                <th>Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody id="studentsTableBody">
-                            <!-- Data will be populated by JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <h1 class="page-title" data-i18n="header.dashboard_title">
+            Dashboard Onboarding
+          </h1>
         </div>
+        <div class="header-right">
+          <span class="last-update status-online"
+            >Última atualização: Hoje, 10:30</span
+          >
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <div class="dashboard-content">
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+          <!-- Card 1: Total de Alunos -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label" data-i18n="dashboard.total_alunos"
+                >Total de Alunos</span
+              >
+              <div class="metric-icon metric-icon-blue">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="6" r="3" />
+                  <path d="M12 9a5 5 0 0 0-5 5v2h10v-2a5 5 0 0 0-5-5z" />
+                  <circle cx="5" cy="8" r="2" />
+                  <path d="M5 10c-2 0-3.5 1.5-3.5 3v1h5" />
+                  <circle cx="19" cy="8" r="2" />
+                  <path d="M19 10c2 0 3.5 1.5 3.5 3v1h-5" />
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value loading" id="metricTotalAlunos">--</div>
+            <div class="metric-change positive">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
+                <polyline points="17,6 23,6 23,12" />
+              </svg>
+              <span>+12% vs. mês passado</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Taxa de Engajamento -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label" data-i18n="dashboard.taxa_engajamento"
+                >Taxa de Engajamento</span
+              >
+              <div class="metric-icon metric-icon-green">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22,4 12,14.01 9,11.01" />
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value loading" id="metricEngajamento">--</div>
+            <div class="metric-change positive">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
+                <polyline points="17,6 23,6 23,12" />
+              </svg>
+              <span>+5% vs. mês passado</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Alunos Travados -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label" data-i18n="dashboard.alunos_travados"
+                >Alunos Travados</span
+              >
+              <div class="metric-icon metric-icon-orange">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                  />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value loading" id="metricTravados">--</div>
+            <div class="metric-change negative">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="23,18 13.5,8.5 8.5,13.5 1,6" />
+                <polyline points="17,18 23,18 23,12" />
+              </svg>
+              <span>-2% vs. mês passado</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Média de Follow-ups -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">Média de Follow-ups</span>
+              <div class="metric-icon metric-icon-gold">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12,6 12,12 16,14" />
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value loading" id="metricFollowUps">--</div>
+            <div class="metric-change positive">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
+                <polyline points="17,6 23,6 23,12" />
+              </svg>
+              <span>+0.5 vs. mês passado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+          <!-- Digital Brain: Mapa de Conexões -->
+          <div class="chart-card chart-card-wide">
+            <div
+              class="chart-body"
+              style="
+                position: relative;
+                height: 300px;
+                padding: 0;
+                overflow: hidden;
+                background: #000;
+              "
+            >
+              <canvas id="neuralNetworkCanvas"></canvas>
+              <div class="neural-overlay">
+                <h3 class="neural-title">Aurora</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bar Chart: Atividade de Onboarding -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h2
+                class="chart-title"
+                data-i18n="dashboard.atividades_onboarding"
+              >
+                Dias de Onboarding (por aluno)
+              </h2>
+            </div>
+            <div class="chart-body">
+              <canvas id="activityChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Doughnut Chart: Status -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h2 class="chart-title" data-i18n="dashboard.distribuicao_status">
+                Informações dos Alunos
+              </h2>
+            </div>
+            <div class="chart-body chart-body-doughnut">
+              <canvas id="statusChart"></canvas>
+            </div>
+            <div class="chart-legend" id="statusLegend"></div>
+          </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-card">
+          <div class="table-header">
+            <h2 class="table-title" data-i18n="dashboard.ultimos_alunos">
+              Detalhamento de Alunos
+            </h2>
+            <a href="#" class="table-link" data-i18n="dashboard.ver_todos"
+              >Ver Todos</a
+            >
+          </div>
+          <!-- Table Filters -->
+          <div class="table-filters">
+            <div class="search-input-wrapper">
+              <svg
+                class="search-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                class="search-input"
+                id="studentSearch"
+                placeholder="Buscar aluno..."
+              />
+            </div>
+            <div class="filter-dropdowns">
+              <select class="filter-select" id="statusFilter">
+                <option value="" data-i18n="dashboard.filtros.status">
+                  Todos os Status
+                </option>
+                <option value="concluido">Integrado</option>
+                <option value="engajado">Engajado</option>
+                <option value="empenhado">Empenhado</option>
+                <option value="travado">Travado</option>
+                <option value="risco">Risco</option>
+              </select>
+              <select class="filter-select" id="sortFilter">
+                <option value="nome" data-i18n="dashboard.filtros.ordenar">
+                  Ordenar por Nome
+                </option>
+                <option value="dias">Ordenar por Dias</option>
+                <option value="score">Ordenar por Score</option>
+                <option value="followups">Ordenar por Follow-ups</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Status</th>
+                  <th>Dias Onboarding</th>
+                  <th>Follow-ups</th>
+                  <th>Próximo Follow-Up</th>
+                  <th>Score</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <!-- Data will be populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </main>
 
     <!-- Command Palette Modal -->
     <div class="modal-overlay" id="commandPaletteOverlay">
-        <div class="modal command-palette-wrapper">
-            <div class="command-input-wrapper">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    opacity="0.5">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" class="command-input" placeholder="Buscar comandos..." id="commandInput">
-                <span class="command-badge">ESC</span>
-            </div>
-            <div class="command-list" id="commandList">
-                <div class="command-item selected">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 3h18v18H3zM21 9H3M21 15H3" />
-                    </svg>
-                    <span>Ir para Dashboard</span>
-                </div>
-                <div class="command-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                    </svg>
-                    <span>Gerenciar Alunos</span>
-                </div>
-                <div class="command-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="18" height="18" rx="2" />
-                        <path d="M3 9h18" />
-                    </svg>
-                    <span>Ver Relatórios</span>
-                </div>
-                <div class="command-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="3" />
-                        <path
-                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                    </svg>
-                    <span>Configurações</span>
-                </div>
-            </div>
-            <div class="modal-footer" style="justify-content: space-between; padding: 8px 16px;">
-                <span style="font-size: 10px; color: var(--color-text-tertiary);">Pro Tip: Use setas para navegar</span>
-            </div>
+      <div class="modal command-palette-wrapper">
+        <div class="command-input-wrapper">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            opacity="0.5"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            class="command-input"
+            placeholder="Buscar comandos..."
+            id="commandInput"
+          />
+          <span class="command-badge">ESC</span>
         </div>
+        <div class="command-list" id="commandList">
+          <div class="command-item selected">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 3h18v18H3zM21 9H3M21 15H3" />
+            </svg>
+            <span>Ir para Dashboard</span>
+          </div>
+          <div class="command-item">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            </svg>
+            <span>Gerenciar Alunos</span>
+          </div>
+          <div class="command-item">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18" />
+            </svg>
+            <span>Ver Relatórios</span>
+          </div>
+          <div class="command-item">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+              />
+            </svg>
+            <span>Configurações</span>
+          </div>
+        </div>
+        <div
+          class="modal-footer"
+          style="justify-content: space-between; padding: 8px 16px"
+        >
+          <span style="font-size: 10px; color: var(--color-text-tertiary)"
+            >Pro Tip: Use setas para navegar</span
+          >
+        </div>
+      </div>
     </div>
 
     <!-- Logout Confirmation Modal -->
     <div class="modal-overlay" id="logoutModalOverlay">
-        <div class="modal logout-modal">
-            <div class="logout-modal-content">
-                <div class="logout-modal-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                        <polyline points="16 17 21 12 16 7" />
-                        <line x1="21" y1="12" x2="9" y2="12" />
-                    </svg>
-                </div>
-                <h3>Sair da conta?</h3>
-                <p>Você será redirecionado para a página de login.</p>
-                <div class="logout-modal-actions">
-                    <button class="btn-secondary" id="cancelLogout">Cancelar</button>
-                    <button class="btn-danger" id="confirmLogout">Sair</button>
-                </div>
-            </div>
+      <div class="modal logout-modal">
+        <div class="logout-modal-content">
+          <div class="logout-modal-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </div>
+          <h3>Sair da conta?</h3>
+          <p>Você será redirecionado para a página de login.</p>
+          <div class="logout-modal-actions">
+            <button class="btn-secondary" id="cancelLogout">Cancelar</button>
+            <button class="btn-danger" id="confirmLogout">Sair</button>
+          </div>
         </div>
+      </div>
     </div>
 
     <!-- Toast Container -->
@@ -466,784 +696,1236 @@
 
     <!-- Modal Alunos -->
     <div class="modal-overlay" id="alunosModalOverlay">
-        <div class="modal alunos-modal">
-            <div class="modal-header">
-                <h2 class="modal-title">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        style="margin-right: 8px; vertical-align: middle;">
-                        <!-- Pessoa central -->
-                        <circle cx="12" cy="7" r="3" stroke="#8E8E93" stroke-width="1.5" />
-                        <path d="M12 12c-3 0-5 2-5 4.5V18h10v-1.5c0-2.5-2-4.5-5-4.5z" stroke="#8E8E93"
-                            stroke-width="1.5" stroke-linecap="round" />
-                        <!-- Pessoa esquerda -->
-                        <circle cx="5" cy="9" r="2" stroke="#8E8E93" stroke-width="1.5" />
-                        <path d="M5 12c-2 0-3.5 1.5-3.5 3v1h5" stroke="#8E8E93" stroke-width="1.5"
-                            stroke-linecap="round" />
-                        <!-- Pessoa direita -->
-                        <circle cx="19" cy="9" r="2" stroke="#8E8E93" stroke-width="1.5" />
-                        <path d="M19 12c2 0 3.5 1.5 3.5 3v1h-5" stroke="#8E8E93" stroke-width="1.5"
-                            stroke-linecap="round" />
-                    </svg>
-                    Lista de Alunos
-                </h2>
-                <button class="modal-close" id="closeAlunosModal">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body" id="alunosModalBody">
-                <!-- Alunos serão carregados aqui -->
-                <div class="loading-spinner">Carregando alunos...</div>
-            </div>
+      <div class="modal alunos-modal">
+        <div class="modal-header">
+          <h2 class="modal-title">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              style="margin-right: 8px; vertical-align: middle"
+            >
+              <!-- Pessoa central -->
+              <circle
+                cx="12"
+                cy="7"
+                r="3"
+                stroke="#8E8E93"
+                stroke-width="1.5"
+              />
+              <path
+                d="M12 12c-3 0-5 2-5 4.5V18h10v-1.5c0-2.5-2-4.5-5-4.5z"
+                stroke="#8E8E93"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <!-- Pessoa esquerda -->
+              <circle cx="5" cy="9" r="2" stroke="#8E8E93" stroke-width="1.5" />
+              <path
+                d="M5 12c-2 0-3.5 1.5-3.5 3v1h5"
+                stroke="#8E8E93"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <!-- Pessoa direita -->
+              <circle
+                cx="19"
+                cy="9"
+                r="2"
+                stroke="#8E8E93"
+                stroke-width="1.5"
+              />
+              <path
+                d="M19 12c2 0 3.5 1.5 3.5 3v1h-5"
+                stroke="#8E8E93"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            Lista de Alunos
+          </h2>
+          <button class="modal-close" id="closeAlunosModal">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
+        <div class="modal-body" id="alunosModalBody">
+          <!-- Alunos serão carregados aqui -->
+          <div class="loading-spinner">Carregando alunos...</div>
+        </div>
+      </div>
     </div>
 
     <!-- Modal Detalhes do Aluno -->
     <div class="modal-overlay" id="detalhesAlunoModalOverlay">
-        <div class="modal detalhes-aluno-modal">
-            <div class="modal-header">
-                <h2 class="modal-title">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="1.5"
-                        style="margin-right: 8px; vertical-align: middle;">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                        <circle cx="12" cy="12" r="3" />
-                    </svg>
-                    Detalhes do Aluno
-                </h2>
-                <button class="modal-close" id="closeDetalhesModal">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body" id="detalhesAlunoBody">
-                <!-- Detalhes serão carregados aqui -->
-            </div>
+      <div class="modal detalhes-aluno-modal">
+        <div class="modal-header">
+          <h2 class="modal-title">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#8E8E93"
+              stroke-width="1.5"
+              style="margin-right: 8px; vertical-align: middle"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            Detalhes do Aluno
+          </h2>
+          <button class="modal-close" id="closeDetalhesModal">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
+        <div class="modal-body" id="detalhesAlunoBody">
+          <!-- Detalhes serão carregados aqui -->
+        </div>
+      </div>
     </div>
 
     <!-- Modal Ações Rápidas -->
     <div class="modal-overlay" id="quickActionsModalOverlay">
-        <div class="modal quick-actions-modal">
-            <div class="modal-header">
-                <div class="student-modal-header" id="quickActionsHeader">
-                    <!-- Será preenchido por JS -->
-                </div>
-                <button class="modal-close" id="closeQuickActionsModal">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="quick-actions-section">
-                    <h3>Ações Rápidas</h3>
-                    <div class="quick-actions-grid">
-                        <button class="quick-action" id="actionWhatsApp">
-                            <svg viewBox="0 0 24 24" fill="#25D366">
-                                <path
-                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                            </svg>
-                            <span>WhatsApp</span>
-                        </button>
-                        <button class="quick-action" id="actionPhone">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="#30D158" stroke-width="2">
-                                <path
-                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                            </svg>
-                            <span>Ligar</span>
-                        </button>
-                        <button class="quick-action" id="actionEmail">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                <polyline points="22,6 12,13 2,6" />
-                            </svg>
-                            <span>Email</span>
-                        </button>
-                        <button class="quick-action" id="actionSchedule">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="#C9B298" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                                <line x1="16" y1="2" x2="16" y2="6" />
-                                <line x1="8" y1="2" x2="8" y2="6" />
-                                <line x1="3" y1="10" x2="21" y2="10" />
-                            </svg>
-                            <span>Agendar</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="timeline-section">
-                    <h3>Histórico de Atividades</h3>
-                    <div class="timeline" id="studentTimeline">
-                        <!-- Será preenchido por JS -->
-                    </div>
-                </div>
-            </div>
+      <div class="modal quick-actions-modal">
+        <div class="modal-header">
+          <div class="student-modal-header" id="quickActionsHeader">
+            <!-- Será preenchido por JS -->
+          </div>
+          <button class="modal-close" id="closeQuickActionsModal">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
+        <div class="modal-body">
+          <div class="quick-actions-section">
+            <h3>Ações Rápidas</h3>
+            <div class="quick-actions-grid">
+              <button class="quick-action" id="actionWhatsApp">
+                <svg viewBox="0 0 24 24" fill="#25D366">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                <span>WhatsApp</span>
+              </button>
+              <button class="quick-action" id="actionPhone">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#30D158"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+                <span>Ligar</span>
+              </button>
+              <button class="quick-action" id="actionEmail">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#007AFF"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span>Email</span>
+              </button>
+              <button class="quick-action" id="actionSchedule">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#C9B298"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>Agendar</span>
+              </button>
+            </div>
+          </div>
+          <div class="timeline-section">
+            <h3>Histórico de Atividades</h3>
+            <div class="timeline" id="studentTimeline">
+              <!-- Será preenchido por JS -->
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ============================================ -->
     <!-- PÁGINA: RELATÓRIOS -->
     <!-- ============================================ -->
-    <div class="page-content" id="relatoriosPage" style="display: none;">
-        <!-- Page Header -->
-        <header class="page-header">
-            <h1 class="page-title" data-i18n="header.relatorios_title">Relatórios</h1>
-            <div class="page-header-actions">
-                <button class="btn-secondary">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                    </svg>
-                    <span data-i18n="relatorios.periodo.ultimos_30">Últimos 30 dias</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <button class="btn-primary" onclick="exportReportPDF()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                        <polyline points="7 10 12 15 17 10" />
-                        <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span data-i18n="relatorios.export_pdf">Exportar PDF</span>
-                </button>
-            </div>
-        </header>
+    <div class="page-content" id="relatoriosPage" style="display: none">
+      <!-- Page Header -->
+      <header class="page-header">
+        <h1 class="page-title" data-i18n="header.relatorios_title">
+          Relatórios
+        </h1>
+        <div class="page-header-actions">
+          <button class="btn-secondary">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span data-i18n="relatorios.periodo.ultimos_30"
+              >Últimos 30 dias</span
+            >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <button class="btn-primary" onclick="exportReportPDF()">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="relatorios.export_pdf">Exportar PDF</span>
+          </button>
+        </div>
+      </header>
 
-        <!-- Subtítulo FORA do header -->
-        <p class="page-description" data-i18n="header.relatorios_subtitle">Análise detalhada do desempenho de onboarding
-        </p>
+      <!-- Subtítulo FORA do header -->
+      <p class="page-description" data-i18n="header.relatorios_subtitle">
+        Análise detalhada do desempenho de onboarding
+      </p>
 
-        <!-- Period Filters -->
-        <div class="report-filters">
-            <button class="filter-chip active" data-i18n="relatorios.periodo.dias_7">7 dias</button>
-            <button class="filter-chip" data-i18n="relatorios.periodo.dias_15">15 dias</button>
-            <button class="filter-chip" data-i18n="relatorios.periodo.dias_30">30 dias</button>
-            <button class="filter-chip" data-i18n="relatorios.periodo.dias_90">90 dias</button>
-            <button class="filter-chip" data-i18n="relatorios.periodo.personalizado">Personalizado</button>
+      <!-- Period Filters -->
+      <div class="report-filters">
+        <button
+          class="filter-chip active"
+          data-i18n="relatorios.periodo.dias_7"
+        >
+          7 dias
+        </button>
+        <button class="filter-chip" data-i18n="relatorios.periodo.dias_15">
+          15 dias
+        </button>
+        <button class="filter-chip" data-i18n="relatorios.periodo.dias_30">
+          30 dias
+        </button>
+        <button class="filter-chip" data-i18n="relatorios.periodo.dias_90">
+          90 dias
+        </button>
+        <button
+          class="filter-chip"
+          data-i18n="relatorios.periodo.personalizado"
+        >
+          Personalizado
+        </button>
+      </div>
+
+      <!-- Report Metrics Grid -->
+      <div class="report-metrics-grid">
+        <div class="report-metric-card">
+          <div class="report-metric-icon blue">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="report-metric-content">
+            <span
+              class="report-metric-label"
+              data-i18n="relatorios.metrics.total_onboarded"
+              >Total de Alunos Onboardeados</span
+            >
+            <span class="report-metric-value" id="reportMetricTotal">--</span>
+            <span class="report-metric-change positive">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
+              </svg>
+              +12 vs. período anterior
+            </span>
+          </div>
         </div>
 
-        <!-- Report Metrics Grid -->
-        <div class="report-metrics-grid">
-            <div class="report-metric-card">
-                <div class="report-metric-icon blue">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                    </svg>
-                </div>
-                <div class="report-metric-content">
-                    <span class="report-metric-label" data-i18n="relatorios.metrics.total_onboarded">Total de Alunos
-                        Onboardeados</span>
-                    <span class="report-metric-value" id="reportMetricTotal">--</span>
-                    <span class="report-metric-change positive">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
-                        </svg>
-                        +12 vs. período anterior
-                    </span>
-                </div>
-            </div>
-
-            <div class="report-metric-card">
-                <div class="report-metric-icon green">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12,6 12,12 16,14" />
-                    </svg>
-                </div>
-                <div class="report-metric-content">
-                    <span class="report-metric-label" data-i18n="relatorios.metrics.tempo_medio">Tempo Médio de
-                        Onboarding</span>
-                    <span class="report-metric-value"><span id="reportMetricDays">--</span> <small>dias</small></span>
-                    <span class="report-metric-change positive">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <polyline points="23,18 13.5,8.5 8.5,13.5 1,6" />
-                        </svg>
-                        -0.8 vs. período anterior
-                    </span>
-                </div>
-            </div>
-
-            <div class="report-metric-card">
-                <div class="report-metric-icon gold">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                        <polyline points="22,4 12,14.01 9,11.01" />
-                    </svg>
-                </div>
-                <div class="report-metric-content">
-                    <span class="report-metric-label" data-i18n="relatorios.metrics.taxa_conclusao">Taxa de
-                        Conclusão</span>
-                    <span class="report-metric-value" id="reportMetricRate">--%</span>
-                    <span class="report-metric-change positive">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
-                        </svg>
-                        +5% vs. período anterior
-                    </span>
-                </div>
-            </div>
-
-            <div class="report-metric-card">
-                <div class="report-metric-icon red">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path
-                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                        <line x1="12" y1="9" x2="12" y2="13" />
-                        <line x1="12" y1="17" x2="12.01" y2="17" />
-                    </svg>
-                </div>
-                <div class="report-metric-content">
-                    <span class="report-metric-label" data-i18n="relatorios.metrics.risco">Alunos em Risco</span>
-                    <span class="report-metric-value" id="reportMetricRisk">--</span>
-                    <span class="report-metric-change negative">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
-                        </svg>
-                        +1 vs. período anterior
-                    </span>
-                </div>
-            </div>
+        <div class="report-metric-card">
+          <div class="report-metric-icon green">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12,6 12,12 16,14" />
+            </svg>
+          </div>
+          <div class="report-metric-content">
+            <span
+              class="report-metric-label"
+              data-i18n="relatorios.metrics.tempo_medio"
+              >Tempo Médio de Onboarding</span
+            >
+            <span class="report-metric-value"
+              ><span id="reportMetricDays">--</span> <small>dias</small></span
+            >
+            <span class="report-metric-change positive">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="23,18 13.5,8.5 8.5,13.5 1,6" />
+              </svg>
+              -0.8 vs. período anterior
+            </span>
+          </div>
         </div>
 
-        <!-- Charts Row -->
-        <div class="report-charts-grid">
-            <!-- Evolution Chart -->
-            <div class="chart-card">
-                <div class="chart-header">
-                    <h2 class="chart-title" data-i18n="relatorios.charts.evolucao">Evolução do Onboarding</h2>
-                    <div class="chart-legend">
-                        <span class="legend-item"><span class="legend-dot" style="background: #C9B298;"></span>
-                            <span data-i18n="relatorios.charts.integrados">Integrados</span></span>
-                        <span class="legend-item"><span class="legend-dot" style="background: #34C759;"></span>
-                            <span data-i18n="relatorios.charts.engajados">Engajados</span></span>
-                        <span class="legend-item"><span class="legend-dot" style="background: #FF9500;"></span>
-                            <span data-i18n="relatorios.charts.travados">Travados</span></span>
-                        <span class="legend-item"><span class="legend-dot" style="background: #FF3B30;"></span>
-                            <span data-i18n="relatorios.charts.em_risco">Em Risco</span></span>
-                    </div>
-                </div>
-                <div class="chart-body">
-                    <canvas id="evolutionChart"></canvas>
-                </div>
-            </div>
-
-            <!-- Funnel Chart -->
-            <div class="chart-card">
-                <div class="chart-header">
-                    <h2 class="chart-title" data-i18n="relatorios.charts.funil">Funil de Onboarding</h2>
-                </div>
-                <div class="chart-body funnel-container">
-                    <div class="funnel-stages" id="funnelStages">
-                        <!-- Populated by JS -->
-                    </div>
-                </div>
-            </div>
+        <div class="report-metric-card">
+          <div class="report-metric-icon gold">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22,4 12,14.01 9,11.01" />
+            </svg>
+          </div>
+          <div class="report-metric-content">
+            <span
+              class="report-metric-label"
+              data-i18n="relatorios.metrics.taxa_conclusao"
+              >Taxa de Conclusão</span
+            >
+            <span class="report-metric-value" id="reportMetricRate">--%</span>
+            <span class="report-metric-change positive">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
+              </svg>
+              +5% vs. período anterior
+            </span>
+          </div>
         </div>
 
-        <!-- Performance Table -->
-        <div class="table-card">
-            <div class="table-header">
-                <h2 class="table-title" data-i18n="relatorios.charts.performance">Performance Semanal</h2>
-
-            </div>
-            <div class="table-wrapper">
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th data-i18n="relatorios.table.semana">Semana</th>
-                            <th data-i18n="relatorios.table.novos">Novos Alunos</th>
-                            <th data-i18n="relatorios.table.integrados">Integrados</th>
-                            <th data-i18n="relatorios.table.conversao">Taxa Conversão</th>
-                            <th data-i18n="relatorios.table.tempo">Tempo Médio</th>
-                            <th data-i18n="relatorios.table.tendencia">Tendência</th>
-                        </tr>
-                    </thead>
-                    <tbody id="performanceTableBody">
-                        <!-- Preenchido via JavaScript -->
-                    </tbody>
-                </table>
-            </div>
+        <div class="report-metric-card">
+          <div class="report-metric-icon red">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+              />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <div class="report-metric-content">
+            <span
+              class="report-metric-label"
+              data-i18n="relatorios.metrics.risco"
+              >Alunos em Risco</span
+            >
+            <span class="report-metric-value" id="reportMetricRisk">--</span>
+            <span class="report-metric-change negative">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="23,6 13.5,15.5 8.5,10.5 1,18" />
+              </svg>
+              +1 vs. período anterior
+            </span>
+          </div>
         </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="report-charts-grid">
+        <!-- Evolution Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title" data-i18n="relatorios.charts.evolucao">
+              Evolução do Onboarding
+            </h2>
+            <div class="chart-legend">
+              <span class="legend-item"
+                ><span class="legend-dot" style="background: #c9b298"></span>
+                <span data-i18n="relatorios.charts.integrados"
+                  >Integrados</span
+                ></span
+              >
+              <span class="legend-item"
+                ><span class="legend-dot" style="background: #34c759"></span>
+                <span data-i18n="relatorios.charts.engajados"
+                  >Engajados</span
+                ></span
+              >
+              <span class="legend-item"
+                ><span class="legend-dot" style="background: #ff9500"></span>
+                <span data-i18n="relatorios.charts.travados"
+                  >Travados</span
+                ></span
+              >
+              <span class="legend-item"
+                ><span class="legend-dot" style="background: #ff3b30"></span>
+                <span data-i18n="relatorios.charts.em_risco"
+                  >Em Risco</span
+                ></span
+              >
+            </div>
+          </div>
+          <div class="chart-body">
+            <canvas id="evolutionChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Funnel Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title" data-i18n="relatorios.charts.funil">
+              Funil de Onboarding
+            </h2>
+          </div>
+          <div class="chart-body funnel-container">
+            <div class="funnel-stages" id="funnelStages">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <h2 class="table-title" data-i18n="relatorios.charts.performance">
+            Performance Semanal
+          </h2>
+        </div>
+        <div class="table-wrapper">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th data-i18n="relatorios.table.semana">Semana</th>
+                <th data-i18n="relatorios.table.novos">Novos Alunos</th>
+                <th data-i18n="relatorios.table.integrados">Integrados</th>
+                <th data-i18n="relatorios.table.conversao">Taxa Conversão</th>
+                <th data-i18n="relatorios.table.tempo">Tempo Médio</th>
+                <th data-i18n="relatorios.table.tendencia">Tendência</th>
+              </tr>
+            </thead>
+            <tbody id="performanceTableBody">
+              <!-- Preenchido via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <!-- ============================================ -->
     <!-- PÁGINA: CONFIGURAÇÕES -->
     <!-- ============================================ -->
-    <div class="page-content" id="configuracoesPage" style="display: none;">
-        <div class="settings-layout">
-            <!-- Settings Sidebar -->
-            <aside class="settings-sidebar">
-                <button class="settings-nav-item active" data-section="sectionGeral">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="3" />
-                        <path
-                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                    </svg>
-                    Geral
+    <div class="page-content" id="configuracoesPage" style="display: none">
+      <div class="settings-layout">
+        <!-- Settings Sidebar -->
+        <aside class="settings-sidebar">
+          <button class="settings-nav-item active" data-section="sectionGeral">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+              />
+            </svg>
+            Geral
+          </button>
+          <button class="settings-nav-item" data-section="sectionNotificacoes">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            Notificações
+          </button>
+          <button class="settings-nav-item" data-section="sectionIntegracoes">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M16 16v4a2 2 0 01-2 2H6a2 2 0 01-2-2V10a2 2 0 012-2h4" />
+              <path d="M18 14V4a2 2 0 00-2-2H8a2 2 0 00-2 2" />
+              <path d="M12 12l6-6" />
+              <path d="M14 6h4v4" />
+            </svg>
+            Integrações
+          </button>
+          <button class="settings-nav-item" data-section="sectionAparencia">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="12" r="6" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+            Aparência
+          </button>
+          <button class="settings-nav-item" data-section="sectionDados">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+            </svg>
+            Dados
+          </button>
+        </aside>
+
+        <!-- Settings Content -->
+        <main class="settings-content">
+          <!-- Section: Geral -->
+          <section class="settings-section" id="sectionGeral">
+            <h2 class="settings-section-title">Configurações Gerais</h2>
+            <p class="settings-section-description">
+              Configure as preferências básicas do seu dashboard.
+            </p>
+
+            <div class="settings-group">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Nome do Dashboard</h3>
+                  <p class="setting-description">
+                    Aparece no header e em relatórios exportados
+                  </p>
+                </div>
+                <input
+                  type="text"
+                  class="setting-input"
+                  id="settingDashboardName"
+                  value="Dashboard Onboarding"
+                />
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Fuso Horário</h3>
+                  <p class="setting-description">
+                    Usado para exibição de datas e horários
+                  </p>
+                </div>
+                <select class="setting-select" id="settingTimezone">
+                  <option value="America/Sao_Paulo">
+                    America/Sao_Paulo (GMT-3)
+                  </option>
+                  <option value="America/Manaus">America/Manaus (GMT-4)</option>
+                  <option value="America/Fortaleza">
+                    America/Fortaleza (GMT-3)
+                  </option>
+                </select>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Atualização Automática</h3>
+                  <p class="setting-description">
+                    Frequência de refresh dos dados
+                  </p>
+                </div>
+                <select class="setting-select" id="settingAutoRefresh">
+                  <option value="1min">A cada 1 minuto</option>
+                  <option value="5min" selected>A cada 5 minutos</option>
+                  <option value="15min">A cada 15 minutos</option>
+                  <option value="manual">Manual</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Settings Actions -->
+            <div class="settings-actions">
+              <button class="btn-secondary-outline" id="btnResetGeral">
+                Restaurar Padrões
+              </button>
+              <button class="btn-primary" id="btnSaveGeral">
+                Salvar Alterações
+              </button>
+            </div>
+          </section>
+
+          <!-- Section: Notificações -->
+          <section
+            class="settings-section"
+            id="sectionNotificacoes"
+            style="display: none"
+          >
+            <h2 class="settings-section-title">Notificações</h2>
+            <p class="settings-section-description">
+              Configure quando e como você deseja ser notificado.
+            </p>
+
+            <div class="settings-group">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Aluno Travado</h3>
+                  <p class="setting-description">
+                    Quando um aluno ficar mais de 3 dias sem atividade
+                  </p>
+                </div>
+                <button
+                  class="toggle active"
+                  id="toggleAlunoTravado"
+                  role="switch"
+                  aria-checked="true"
+                >
+                  <span class="toggle-thumb"></span>
                 </button>
-                <button class="settings-nav-item" data-section="sectionNotificacoes">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                    </svg>
-                    Notificações
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Aluno em Risco</h3>
+                  <p class="setting-description">
+                    Quando o score de um aluno cair abaixo de 30
+                  </p>
+                </div>
+                <button
+                  class="toggle active"
+                  id="toggleAlunoRisco"
+                  role="switch"
+                  aria-checked="true"
+                >
+                  <span class="toggle-thumb"></span>
                 </button>
-                <button class="settings-nav-item" data-section="sectionIntegracoes">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M16 16v4a2 2 0 01-2 2H6a2 2 0 01-2-2V10a2 2 0 012-2h4" />
-                        <path d="M18 14V4a2 2 0 00-2-2H8a2 2 0 00-2 2" />
-                        <path d="M12 12l6-6" />
-                        <path d="M14 6h4v4" />
-                    </svg>
-                    Integrações
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Novo Aluno Cadastrado</h3>
+                  <p class="setting-description">
+                    Quando um novo aluno entrar no onboarding
+                  </p>
+                </div>
+                <button
+                  class="toggle"
+                  id="toggleNovoAluno"
+                  role="switch"
+                  aria-checked="false"
+                >
+                  <span class="toggle-thumb"></span>
                 </button>
-                <button class="settings-nav-item" data-section="sectionAparencia">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <circle cx="12" cy="12" r="6" />
-                        <circle cx="12" cy="12" r="2" />
-                    </svg>
-                    Aparência
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Aluno Integrado</h3>
+                  <p class="setting-description">
+                    Quando um aluno completar o onboarding
+                  </p>
+                </div>
+                <button
+                  class="toggle active"
+                  id="toggleAlunoIntegrado"
+                  role="switch"
+                  aria-checked="true"
+                >
+                  <span class="toggle-thumb"></span>
                 </button>
-                <button class="settings-nav-item" data-section="sectionDados">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <ellipse cx="12" cy="5" rx="9" ry="3" />
-                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
-                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-                    </svg>
-                    Dados
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Relatório Semanal</h3>
+                  <p class="setting-description">
+                    Receba um resumo toda segunda-feira
+                  </p>
+                </div>
+                <button
+                  class="toggle active"
+                  id="toggleRelatorioSemanal"
+                  role="switch"
+                  aria-checked="true"
+                >
+                  <span class="toggle-thumb"></span>
                 </button>
-            </aside>
+              </div>
+            </div>
 
-            <!-- Settings Content -->
-            <main class="settings-content">
-                <!-- Section: Geral -->
-                <section class="settings-section" id="sectionGeral">
-                    <h2 class="settings-section-title">Configurações Gerais</h2>
-                    <p class="settings-section-description">Configure as preferências básicas do seu dashboard.</p>
+            <div class="notification-channels">
+              <h3 class="subsection-title">Canais de Notificação</h3>
+              <div class="channel-options">
+                <label class="channel-option">
+                  <input type="checkbox" checked data-channel="email" />
+                  <span class="channel-icon">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                      />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </span>
+                  <span class="channel-label">Email</span>
+                </label>
+                <label class="channel-option">
+                  <input type="checkbox" checked data-channel="whatsapp" />
+                  <span class="channel-icon">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                      />
+                    </svg>
+                  </span>
+                  <span class="channel-label">WhatsApp</span>
+                </label>
+                <label class="channel-option">
+                  <input type="checkbox" data-channel="slack" />
+                  <span class="channel-icon">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"
+                      />
+                    </svg>
+                  </span>
+                  <span class="channel-label">Slack</span>
+                </label>
+              </div>
+            </div>
 
-                    <div class="settings-group">
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Nome do Dashboard</h3>
-                                <p class="setting-description">Aparece no header e em relatórios exportados</p>
-                            </div>
-                            <input type="text" class="setting-input" id="settingDashboardName"
-                                value="Dashboard Onboarding">
-                        </div>
+            <!-- Settings Actions -->
+            <div class="settings-actions">
+              <button class="btn-secondary-outline" id="btnResetNotificacoes">
+                Restaurar Padrões
+              </button>
+              <button class="btn-primary" id="btnSaveNotificacoes">
+                Salvar Alterações
+              </button>
+            </div>
+          </section>
 
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Fuso Horário</h3>
-                                <p class="setting-description">Usado para exibição de datas e horários</p>
-                            </div>
-                            <select class="setting-select" id="settingTimezone">
-                                <option value="America/Sao_Paulo">America/Sao_Paulo (GMT-3)</option>
-                                <option value="America/Manaus">America/Manaus (GMT-4)</option>
-                                <option value="America/Fortaleza">America/Fortaleza (GMT-3)</option>
-                            </select>
-                        </div>
+          <!-- Section: Integrações -->
+          <section
+            class="settings-section"
+            id="sectionIntegracoes"
+            style="display: none"
+          >
+            <h2 class="settings-section-title">Integrações</h2>
+            <p class="settings-section-description">
+              Conecte suas ferramentas para sincronizar dados automaticamente.
+            </p>
 
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Atualização Automática</h3>
-                                <p class="setting-description">Frequência de refresh dos dados</p>
-                            </div>
-                            <select class="setting-select" id="settingAutoRefresh">
-                                <option value="1min">A cada 1 minuto</option>
-                                <option value="5min" selected>A cada 5 minutos</option>
-                                <option value="15min">A cada 15 minutos</option>
-                                <option value="manual">Manual</option>
-                            </select>
-                        </div>
-                    </div>
+            <div class="integrations-grid">
+              <div class="integration-card connected">
+                <div class="integration-header">
+                  <div class="integration-logo supabase">
+                    <svg viewBox="0 0 109 113" fill="none">
+                      <path
+                        d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z"
+                        fill="url(#paint0_linear)"
+                      />
+                      <path
+                        d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z"
+                        fill="url(#paint1_linear)"
+                        fill-opacity="0.2"
+                      />
+                      <path
+                        d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z"
+                        fill="#3ECF8E"
+                      />
+                      <defs>
+                        <linearGradient
+                          id="paint0_linear"
+                          x1="53.9738"
+                          y1="54.974"
+                          x2="94.1635"
+                          y2="71.8295"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop stop-color="#249361" />
+                          <stop offset="1" stop-color="#3ECF8E" />
+                        </linearGradient>
+                        <linearGradient
+                          id="paint1_linear"
+                          x1="36.1558"
+                          y1="30.578"
+                          x2="54.4844"
+                          y2="65.0806"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop />
+                          <stop offset="1" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                  <span class="integration-status connected">Conectado</span>
+                </div>
+                <h3 class="integration-name">Supabase</h3>
+                <p class="integration-description">Banco de dados principal</p>
+                <div class="integration-footer">
+                  <span class="integration-sync">Última sync: há 2 min</span>
+                  <button
+                    class="btn-ghost integration-config-btn"
+                    data-integration="supabase"
+                  >
+                    Configurar
+                  </button>
+                </div>
+              </div>
 
-                    <!-- Settings Actions -->
-                    <div class="settings-actions">
-                        <button class="btn-secondary-outline" id="btnResetGeral">Restaurar Padrões</button>
-                        <button class="btn-primary" id="btnSaveGeral">Salvar Alterações</button>
-                    </div>
-                </section>
+              <div class="integration-card">
+                <div class="integration-header">
+                  <div class="integration-logo n8n">
+                    <svg viewBox="0 0 24 24" fill="#EA4B71">
+                      <path
+                        d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"
+                      />
+                    </svg>
+                  </div>
+                  <span class="integration-status">Desconectado</span>
+                </div>
+                <h3 class="integration-name">n8n</h3>
+                <p class="integration-description">Automações de workflow</p>
+                <div class="integration-footer">
+                  <button
+                    class="btn-primary-small integration-connect-btn"
+                    data-integration="n8n"
+                  >
+                    Conectar
+                  </button>
+                </div>
+              </div>
 
-                <!-- Section: Notificações -->
-                <section class="settings-section" id="sectionNotificacoes" style="display: none;">
-                    <h2 class="settings-section-title">Notificações</h2>
-                    <p class="settings-section-description">Configure quando e como você deseja ser notificado.</p>
+              <div class="integration-card">
+                <div class="integration-header">
+                  <div class="integration-logo sheets">
+                    <svg viewBox="0 0 24 24" fill="#0F9D58">
+                      <path
+                        d="M19.385 2H4.615C3.17 2 2 3.17 2 4.615v14.77C2 20.83 3.17 22 4.615 22h14.77c1.445 0 2.615-1.17 2.615-2.615V4.615C22 3.17 20.83 2 19.385 2zM11.538 18H6.154v-2.462h5.384V18zm0-4.308H6.154v-2.461h5.384v2.461zm0-4.307H6.154V6.923h5.384v2.462zm6.308 8.615h-5.385v-2.462h5.385V18zm0-4.308h-5.385v-2.461h5.385v2.461zm0-4.307h-5.385V6.923h5.385v2.462z"
+                      />
+                    </svg>
+                  </div>
+                  <span class="integration-status">Desconectado</span>
+                </div>
+                <h3 class="integration-name">Google Sheets</h3>
+                <p class="integration-description">Exportação de dados</p>
+                <div class="integration-footer">
+                  <button
+                    class="btn-primary-small integration-connect-btn"
+                    data-integration="Google Sheets"
+                  >
+                    Conectar
+                  </button>
+                </div>
+              </div>
 
-                    <div class="settings-group">
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Aluno Travado</h3>
-                                <p class="setting-description">Quando um aluno ficar mais de 3 dias sem atividade</p>
-                            </div>
-                            <button class="toggle active" id="toggleAlunoTravado" role="switch" aria-checked="true">
-                                <span class="toggle-thumb"></span>
-                            </button>
-                        </div>
+              <div class="integration-card connected">
+                <div class="integration-header">
+                  <div class="integration-logo whatsapp">
+                    <svg viewBox="0 0 24 24" fill="#25D366">
+                      <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                      />
+                    </svg>
+                  </div>
+                  <span class="integration-status connected">Conectado</span>
+                </div>
+                <h3 class="integration-name">Evolution API</h3>
+                <p class="integration-description">WhatsApp para follow-ups</p>
+                <div class="integration-footer">
+                  <span class="integration-sync">Última sync: há 5 min</span>
+                  <button
+                    class="btn-ghost integration-config-btn"
+                    data-integration="evolution"
+                  >
+                    Configurar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
 
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Aluno em Risco</h3>
-                                <p class="setting-description">Quando o score de um aluno cair abaixo de 30</p>
-                            </div>
-                            <button class="toggle active" id="toggleAlunoRisco" role="switch" aria-checked="true">
-                                <span class="toggle-thumb"></span>
-                            </button>
-                        </div>
+          <!-- Section: Aparência -->
+          <section
+            class="settings-section"
+            id="sectionAparencia"
+            style="display: none"
+          >
+            <h2 class="settings-section-title">Aparência</h2>
+            <p class="settings-section-description">
+              Personalize a aparência do seu dashboard.
+            </p>
 
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Novo Aluno Cadastrado</h3>
-                                <p class="setting-description">Quando um novo aluno entrar no onboarding</p>
-                            </div>
-                            <button class="toggle" id="toggleNovoAluno" role="switch" aria-checked="false">
-                                <span class="toggle-thumb"></span>
-                            </button>
-                        </div>
+            <div class="settings-group">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Tema</h3>
+                  <p class="setting-description">
+                    Escolha entre modo claro e escuro
+                  </p>
+                </div>
+                <div class="theme-selector">
+                  <button class="theme-option" data-theme="light">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="12" cy="12" r="5" />
+                      <line x1="12" y1="1" x2="12" y2="3" />
+                      <line x1="12" y1="21" x2="12" y2="23" />
+                      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                      <line x1="1" y1="12" x2="3" y2="12" />
+                      <line x1="21" y1="12" x2="23" y2="12" />
+                      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    Claro
+                  </button>
+                  <button class="theme-option active" data-theme="dark">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                      />
+                    </svg>
+                    Escuro
+                  </button>
+                  <button class="theme-option" data-theme="system">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                      <line x1="8" y1="21" x2="16" y2="21" />
+                      <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg>
+                    Sistema
+                  </button>
+                </div>
+              </div>
 
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Aluno Integrado</h3>
-                                <p class="setting-description">Quando um aluno completar o onboarding</p>
-                            </div>
-                            <button class="toggle active" id="toggleAlunoIntegrado" role="switch" aria-checked="true">
-                                <span class="toggle-thumb"></span>
-                            </button>
-                        </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Cor de Destaque</h3>
+                  <p class="setting-description">
+                    Cor primária usada em elementos interativos
+                  </p>
+                </div>
+                <div class="color-selector">
+                  <button
+                    class="color-option gold active"
+                    data-color="gold"
+                    title="Dourado"
+                  ></button>
+                  <button
+                    class="color-option blue"
+                    data-color="blue"
+                    title="Azul"
+                  ></button>
+                  <button
+                    class="color-option green"
+                    data-color="green"
+                    title="Verde"
+                  ></button>
+                  <button
+                    class="color-option purple"
+                    data-color="purple"
+                    title="Roxo"
+                  ></button>
+                </div>
+              </div>
 
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Relatório Semanal</h3>
-                                <p class="setting-description">Receba um resumo toda segunda-feira</p>
-                            </div>
-                            <button class="toggle active" id="toggleRelatorioSemanal" role="switch" aria-checked="true">
-                                <span class="toggle-thumb"></span>
-                            </button>
-                        </div>
-                    </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Sidebar Compacta</h3>
+                  <p class="setting-description">
+                    Mostrar apenas ícones na sidebar
+                  </p>
+                </div>
+                <button
+                  class="toggle"
+                  id="toggleSidebarCompacta"
+                  role="switch"
+                  aria-checked="false"
+                >
+                  <span class="toggle-thumb"></span>
+                </button>
+              </div>
 
-                    <div class="notification-channels">
-                        <h3 class="subsection-title">Canais de Notificação</h3>
-                        <div class="channel-options">
-                            <label class="channel-option">
-                                <input type="checkbox" checked data-channel="email">
-                                <span class="channel-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path
-                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                        <polyline points="22,6 12,13 2,6" />
-                                    </svg>
-                                </span>
-                                <span class="channel-label">Email</span>
-                            </label>
-                            <label class="channel-option">
-                                <input type="checkbox" checked data-channel="whatsapp">
-                                <span class="channel-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                        <path
-                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                                    </svg>
-                                </span>
-                                <span class="channel-label">WhatsApp</span>
-                            </label>
-                            <label class="channel-option">
-                                <input type="checkbox" data-channel="slack">
-                                <span class="channel-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                        <path
-                                            d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" />
-                                    </svg>
-                                </span>
-                                <span class="channel-label">Slack</span>
-                            </label>
-                        </div>
-                    </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <h3 class="setting-label">Animações</h3>
+                  <p class="setting-description">
+                    Ativar animações e transições
+                  </p>
+                </div>
+                <button
+                  class="toggle active"
+                  id="toggleAnimacoes"
+                  role="switch"
+                  aria-checked="true"
+                >
+                  <span class="toggle-thumb"></span>
+                </button>
+              </div>
+            </div>
 
-                    <!-- Settings Actions -->
-                    <div class="settings-actions">
-                        <button class="btn-secondary-outline" id="btnResetNotificacoes">Restaurar Padrões</button>
-                        <button class="btn-primary" id="btnSaveNotificacoes">Salvar Alterações</button>
-                    </div>
-                </section>
+            <!-- Settings Actions -->
+            <div class="settings-actions">
+              <button class="btn-secondary-outline" id="btnResetAparencia">
+                Restaurar Padrões
+              </button>
+              <button class="btn-primary" id="btnSaveAparencia">
+                Salvar Alterações
+              </button>
+            </div>
+          </section>
 
-                <!-- Section: Integrações -->
-                <section class="settings-section" id="sectionIntegracoes" style="display: none;">
-                    <h2 class="settings-section-title">Integrações</h2>
-                    <p class="settings-section-description">Conecte suas ferramentas para sincronizar dados
-                        automaticamente.</p>
+          <!-- Section: Dados -->
+          <section
+            class="settings-section"
+            id="sectionDados"
+            style="display: none"
+          >
+            <h2 class="settings-section-title">Gestão de Dados</h2>
+            <p class="settings-section-description">
+              Exporte, importe ou limpe dados do sistema.
+            </p>
 
-                    <div class="integrations-grid">
-                        <div class="integration-card connected">
-                            <div class="integration-header">
-                                <div class="integration-logo supabase">
-                                    <svg viewBox="0 0 109 113" fill="none">
-                                        <path
-                                            d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z"
-                                            fill="url(#paint0_linear)" />
-                                        <path
-                                            d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z"
-                                            fill="url(#paint1_linear)" fill-opacity="0.2" />
-                                        <path
-                                            d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z"
-                                            fill="#3ECF8E" />
-                                        <defs>
-                                            <linearGradient id="paint0_linear" x1="53.9738" y1="54.974" x2="94.1635"
-                                                y2="71.8295" gradientUnits="userSpaceOnUse">
-                                                <stop stop-color="#249361" />
-                                                <stop offset="1" stop-color="#3ECF8E" />
-                                            </linearGradient>
-                                            <linearGradient id="paint1_linear" x1="36.1558" y1="30.578" x2="54.4844"
-                                                y2="65.0806" gradientUnits="userSpaceOnUse">
-                                                <stop />
-                                                <stop offset="1" stop-opacity="0" />
-                                            </linearGradient>
-                                        </defs>
-                                    </svg>
-                                </div>
-                                <span class="integration-status connected">Conectado</span>
-                            </div>
-                            <h3 class="integration-name">Supabase</h3>
-                            <p class="integration-description">Banco de dados principal</p>
-                            <div class="integration-footer">
-                                <span class="integration-sync">Última sync: há 2 min</span>
-                                <button class="btn-ghost integration-config-btn"
-                                    data-integration="supabase">Configurar</button>
-                            </div>
-                        </div>
+            <div class="data-actions">
+              <div class="data-action-card">
+                <div class="data-action-icon export">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </div>
+                <div class="data-action-content">
+                  <h3>Exportar Dados</h3>
+                  <p>Baixe todos os dados em formato CSV ou JSON</p>
+                  <button class="btn-secondary" id="btnExportData">
+                    Exportar
+                  </button>
+                </div>
+              </div>
 
-                        <div class="integration-card">
-                            <div class="integration-header">
-                                <div class="integration-logo n8n">
-                                    <svg viewBox="0 0 24 24" fill="#EA4B71">
-                                        <path
-                                            d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632" />
-                                    </svg>
-                                </div>
-                                <span class="integration-status">Desconectado</span>
-                            </div>
-                            <h3 class="integration-name">n8n</h3>
-                            <p class="integration-description">Automações de workflow</p>
-                            <div class="integration-footer">
-                                <button class="btn-primary-small integration-connect-btn"
-                                    data-integration="n8n">Conectar</button>
-                            </div>
-                        </div>
+              <div class="data-action-card">
+                <div class="data-action-icon import">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <div class="data-action-content">
+                  <h3>Importar Dados</h3>
+                  <p>Importe alunos a partir de um arquivo CSV</p>
+                  <button class="btn-secondary" id="btnImportData">
+                    Importar
+                  </button>
+                </div>
+              </div>
 
-                        <div class="integration-card">
-                            <div class="integration-header">
-                                <div class="integration-logo sheets">
-                                    <svg viewBox="0 0 24 24" fill="#0F9D58">
-                                        <path
-                                            d="M19.385 2H4.615C3.17 2 2 3.17 2 4.615v14.77C2 20.83 3.17 22 4.615 22h14.77c1.445 0 2.615-1.17 2.615-2.615V4.615C22 3.17 20.83 2 19.385 2zM11.538 18H6.154v-2.462h5.384V18zm0-4.308H6.154v-2.461h5.384v2.461zm0-4.307H6.154V6.923h5.384v2.462zm6.308 8.615h-5.385v-2.462h5.385V18zm0-4.308h-5.385v-2.461h5.385v2.461zm0-4.307h-5.385V6.923h5.385v2.462z" />
-                                    </svg>
-                                </div>
-                                <span class="integration-status">Desconectado</span>
-                            </div>
-                            <h3 class="integration-name">Google Sheets</h3>
-                            <p class="integration-description">Exportação de dados</p>
-                            <div class="integration-footer">
-                                <button class="btn-primary-small integration-connect-btn"
-                                    data-integration="Google Sheets">Conectar</button>
-                            </div>
-                        </div>
-
-                        <div class="integration-card connected">
-                            <div class="integration-header">
-                                <div class="integration-logo whatsapp">
-                                    <svg viewBox="0 0 24 24" fill="#25D366">
-                                        <path
-                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                                    </svg>
-                                </div>
-                                <span class="integration-status connected">Conectado</span>
-                            </div>
-                            <h3 class="integration-name">Evolution API</h3>
-                            <p class="integration-description">WhatsApp para follow-ups</p>
-                            <div class="integration-footer">
-                                <span class="integration-sync">Última sync: há 5 min</span>
-                                <button class="btn-ghost integration-config-btn"
-                                    data-integration="evolution">Configurar</button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Section: Aparência -->
-                <section class="settings-section" id="sectionAparencia" style="display: none;">
-                    <h2 class="settings-section-title">Aparência</h2>
-                    <p class="settings-section-description">Personalize a aparência do seu dashboard.</p>
-
-                    <div class="settings-group">
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Tema</h3>
-                                <p class="setting-description">Escolha entre modo claro e escuro</p>
-                            </div>
-                            <div class="theme-selector">
-                                <button class="theme-option" data-theme="light">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <circle cx="12" cy="12" r="5" />
-                                        <line x1="12" y1="1" x2="12" y2="3" />
-                                        <line x1="12" y1="21" x2="12" y2="23" />
-                                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                                        <line x1="1" y1="12" x2="3" y2="12" />
-                                        <line x1="21" y1="12" x2="23" y2="12" />
-                                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                                    </svg>
-                                    Claro
-                                </button>
-                                <button class="theme-option active" data-theme="dark">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                                    </svg>
-                                    Escuro
-                                </button>
-                                <button class="theme-option" data-theme="system">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                                        <line x1="8" y1="21" x2="16" y2="21" />
-                                        <line x1="12" y1="17" x2="12" y2="21" />
-                                    </svg>
-                                    Sistema
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Cor de Destaque</h3>
-                                <p class="setting-description">Cor primária usada em elementos interativos</p>
-                            </div>
-                            <div class="color-selector">
-                                <button class="color-option gold active" data-color="gold" title="Dourado"></button>
-                                <button class="color-option blue" data-color="blue" title="Azul"></button>
-                                <button class="color-option green" data-color="green" title="Verde"></button>
-                                <button class="color-option purple" data-color="purple" title="Roxo"></button>
-                            </div>
-                        </div>
-
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Sidebar Compacta</h3>
-                                <p class="setting-description">Mostrar apenas ícones na sidebar</p>
-                            </div>
-                            <button class="toggle" id="toggleSidebarCompacta" role="switch" aria-checked="false">
-                                <span class="toggle-thumb"></span>
-                            </button>
-                        </div>
-
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h3 class="setting-label">Animações</h3>
-                                <p class="setting-description">Ativar animações e transições</p>
-                            </div>
-                            <button class="toggle active" id="toggleAnimacoes" role="switch" aria-checked="true">
-                                <span class="toggle-thumb"></span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Settings Actions -->
-                    <div class="settings-actions">
-                        <button class="btn-secondary-outline" id="btnResetAparencia">Restaurar Padrões</button>
-                        <button class="btn-primary" id="btnSaveAparencia">Salvar Alterações</button>
-                    </div>
-                </section>
-
-                <!-- Section: Dados -->
-                <section class="settings-section" id="sectionDados" style="display: none;">
-                    <h2 class="settings-section-title">Gestão de Dados</h2>
-                    <p class="settings-section-description">Exporte, importe ou limpe dados do sistema.</p>
-
-                    <div class="data-actions">
-                        <div class="data-action-card">
-                            <div class="data-action-icon export">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                    <polyline points="7 10 12 15 17 10" />
-                                    <line x1="12" y1="15" x2="12" y2="3" />
-                                </svg>
-                            </div>
-                            <div class="data-action-content">
-                                <h3>Exportar Dados</h3>
-                                <p>Baixe todos os dados em formato CSV ou JSON</p>
-                                <button class="btn-secondary" id="btnExportData">Exportar</button>
-                            </div>
-                        </div>
-
-                        <div class="data-action-card">
-                            <div class="data-action-icon import">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                    <polyline points="17 8 12 3 7 8" />
-                                    <line x1="12" y1="3" x2="12" y2="15" />
-                                </svg>
-                            </div>
-                            <div class="data-action-content">
-                                <h3>Importar Dados</h3>
-                                <p>Importe alunos a partir de um arquivo CSV</p>
-                                <button class="btn-secondary" id="btnImportData">Importar</button>
-                            </div>
-                        </div>
-
-                        <div class="data-action-card danger">
-                            <div class="data-action-icon danger">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="3 6 5 6 21 6" />
-                                    <path
-                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                                    <line x1="10" y1="11" x2="10" y2="17" />
-                                    <line x1="14" y1="11" x2="14" y2="17" />
-                                </svg>
-                            </div>
-                            <div class="data-action-content">
-                                <h3>Limpar Dados</h3>
-                                <p>Remove todos os dados de alunos (irreversível)</p>
-                                <button class="btn-danger" id="btnClearData">Limpar Tudo</button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </main>
-        </div>
+              <div class="data-action-card danger">
+                <div class="data-action-icon danger">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="3 6 5 6 21 6" />
+                    <path
+                      d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                    />
+                    <line x1="10" y1="11" x2="10" y2="17" />
+                    <line x1="14" y1="11" x2="14" y2="17" />
+                  </svg>
+                </div>
+                <div class="data-action-content">
+                  <h3>Limpar Dados</h3>
+                  <p>Remove todos os dados de alunos (irreversível)</p>
+                  <button class="btn-danger" id="btnClearData">
+                    Limpar Tudo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
 
     <!-- Modal Integração -->
     <div class="modal-overlay" id="integrationModalOverlay">
-        <div class="modal integration-modal">
-            <div class="modal-header">
-                <h2 class="modal-title" id="integrationModalTitle">Configurar Integração</h2>
-                <button class="modal-close" id="closeIntegrationModal">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body" id="integrationModalBody">
-                <!-- Conteúdo dinâmico -->
-            </div>
+      <div class="modal integration-modal">
+        <div class="modal-header">
+          <h2 class="modal-title" id="integrationModalTitle">
+            Configurar Integração
+          </h2>
+          <button class="modal-close" id="closeIntegrationModal">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
+        <div class="modal-body" id="integrationModalBody">
+          <!-- Conteúdo dinâmico -->
+        </div>
+      </div>
     </div>
 
     <!-- Vite Entry Point -->
@@ -1251,14 +1933,14 @@
 
     <!-- Service Worker Registration -->
     <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
-                    .then(reg => console.log('[SW] Registered:', reg.scope))
-                    .catch(err => console.error('[SW] Registration failed:', err));
-            });
-        }
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then((reg) => console.log("[SW] Registered:", reg.scope))
+            .catch((err) => console.error("[SW] Registration failed:", err));
+        });
+      }
     </script>
-</body>
-
+  </body>
 </html>

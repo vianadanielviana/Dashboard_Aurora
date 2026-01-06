@@ -1,327 +1,457 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cadastro - Academia Lendária Dashboard">
-    <meta name="theme-color" content="#000000">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cadastro - Academia Lendária Dashboard" />
+    <meta name="theme-color" content="#000000" />
     <title>Cadastro | Academia Lendária</title>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Flaticon UIcons - Academia Lendária v4.1 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css"
+    />
 
     <!-- Design System Styles -->
-    <link rel="stylesheet" href="/styles/main.css">
-    <link rel="stylesheet" href="/styles/auth.css">
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/auth.css" />
 
     <!-- PWA Manifest -->
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/icons/icon-192.png">
-</head>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  </head>
 
-<body>
+  <body>
     <div class="auth-page register">
-        <!-- Left Side - Form -->
-        <div class="auth-form-container">
-            <div class="auth-header">
-                <a href="/login.html" class="auth-logo">
-                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                        <path d="M2 17l10 5 10-5" />
-                        <path d="M2 12l10 5 10-5" />
-                    </svg>
-                </a>
-                <h1 class="auth-title">Criar sua conta</h1>
-                <p class="auth-subtitle">Preencha os dados para começar</p>
-            </div>
+      <!-- Left Side - Form -->
+      <div class="auth-form-container">
+        <div class="auth-header">
+          <a href="/login.html" class="auth-logo">
+            <svg
+              class="logo-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </a>
+          <h1 class="auth-title">Criar sua conta</h1>
+          <p class="auth-subtitle">Preencha os dados para começar</p>
+        </div>
 
-            <!-- Toast Message -->
-            <div id="authToast" class="auth-toast" role="alert" aria-live="polite">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="12" y1="8" x2="12" y2="12" />
-                    <line x1="12" y1="16" x2="12.01" y2="16" />
+        <!-- Toast Message -->
+        <div id="authToast" class="auth-toast" role="alert" aria-live="polite">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span id="toastMessage"></span>
+        </div>
+
+        <form id="registerForm" class="auth-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="firstName">Nome</label>
+              <div class="input-wrapper">
+                <svg
+                  class="input-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
                 </svg>
-                <span id="toastMessage"></span>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  class="form-input"
+                  placeholder="Seu nome"
+                  required
+                  autocomplete="given-name"
+                />
+              </div>
             </div>
+            <div class="form-group">
+              <label class="form-label" for="lastName">Sobrenome</label>
+              <div class="input-wrapper">
+                <svg
+                  class="input-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  class="form-input"
+                  placeholder="Sobrenome"
+                  required
+                  autocomplete="family-name"
+                />
+              </div>
+            </div>
+          </div>
 
-            <form id="registerForm" class="auth-form" novalidate>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label class="form-label" for="firstName">Nome</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                                <circle cx="12" cy="7" r="4" />
-                            </svg>
-                            <input type="text" id="firstName" name="firstName" class="form-input"
-                                placeholder="Seu nome" required autocomplete="given-name">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="lastName">Sobrenome</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                                <circle cx="12" cy="7" r="4" />
-                            </svg>
-                            <input type="text" id="lastName" name="lastName" class="form-input"
-                                placeholder="Sobrenome" required autocomplete="family-name">
-                        </div>
-                    </div>
-                </div>
+          <div class="form-group">
+            <label class="form-label" for="registerEmail">E-mail</label>
+            <div class="input-wrapper">
+              <svg
+                class="input-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <input
+                type="email"
+                id="registerEmail"
+                name="email"
+                class="form-input"
+                placeholder="seu@email.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+          </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="registerEmail">E-mail</label>
-                    <div class="input-wrapper">
-                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                            <polyline points="22,6 12,13 2,6" />
-                        </svg>
-                        <input type="email" id="registerEmail" name="email" class="form-input"
-                            placeholder="seu@email.com" required autocomplete="email">
-                    </div>
-                </div>
+          <div class="form-group">
+            <label class="form-label" for="registerPassword">Senha</label>
+            <div class="input-wrapper">
+              <svg
+                class="input-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <input
+                type="password"
+                id="registerPassword"
+                name="password"
+                class="form-input"
+                placeholder="Mínimo 6 caracteres"
+                required
+                autocomplete="new-password"
+                minlength="6"
+              />
+              <button
+                type="button"
+                class="input-action"
+                id="togglePassword"
+                aria-label="Mostrar senha"
+              >
+                <svg
+                  class="eye-open"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg
+                  class="eye-closed"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  style="display: none"
+                >
+                  <path
+                    d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                  />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <div
+                class="strength-text"
+                id="strengthText"
+                aria-live="polite"
+              ></div>
+            </div>
+          </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="registerPassword">Senha</label>
-                    <div class="input-wrapper">
-                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                        <input type="password" id="registerPassword" name="password" class="form-input"
-                            placeholder="Mínimo 6 caracteres" required autocomplete="new-password" minlength="6">
-                        <button type="button" class="input-action" id="togglePassword" aria-label="Mostrar senha">
-                            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                                <circle cx="12" cy="12" r="3" />
-                            </svg>
-                            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
-                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
-                                <line x1="1" y1="1" x2="23" y2="23" />
-                            </svg>
-                        </button>
-                    </div>
-                    <div class="password-strength">
-                        <div class="strength-bar">
-                            <div class="strength-fill" id="strengthFill"></div>
-                        </div>
-                        <div class="strength-text" id="strengthText" aria-live="polite"></div>
-                    </div>
-                </div>
+          <label class="terms-wrapper">
+            <input
+              type="checkbox"
+              id="acceptTerms"
+              class="checkbox-input"
+              required
+            />
+            <span class="checkbox-custom"></span>
+            <span class="terms-text">
+              Eu concordo com os <a href="#">Termos de Uso</a> e a
+              <a href="#">Política de Privacidade</a>
+            </span>
+          </label>
 
-                <label class="terms-wrapper">
-                    <input type="checkbox" id="acceptTerms" class="checkbox-input" required>
-                    <span class="checkbox-custom"></span>
-                    <span class="terms-text">
-                        Eu concordo com os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a>
-                    </span>
-                </label>
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg btn-full"
+            id="registerBtn"
+          >
+            <span class="btn-text">Criar conta</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+        </form>
 
-                <button type="submit" class="btn btn-primary btn-lg btn-full" id="registerBtn">
-                    <span class="btn-text">Criar conta</span>
-                    <span class="btn-loader" aria-hidden="true"></span>
-                </button>
-            </form>
+        <p class="auth-link">
+          Já tem uma conta? <a href="/login.html">Faça login</a>
+        </p>
+      </div>
 
-            <p class="auth-link">
-                Já tem uma conta? <a href="/login.html">Faça login</a>
-            </p>
+      <!-- Right Side - Hero -->
+      <div class="auth-hero">
+        <div
+          class="constellation-dots"
+          id="constellationDots"
+          aria-hidden="true"
+        ></div>
+        <div class="hero-circles" aria-hidden="true">
+          <div class="hero-circle"></div>
+          <div class="hero-circle"></div>
+          <div class="hero-circle"></div>
         </div>
-
-        <!-- Right Side - Hero -->
-        <div class="auth-hero">
-            <div class="constellation-dots" id="constellationDots" aria-hidden="true"></div>
-            <div class="hero-circles" aria-hidden="true">
-                <div class="hero-circle"></div>
-                <div class="hero-circle"></div>
-                <div class="hero-circle"></div>
-            </div>
-            <div class="hero-content">
-                <h2 class="hero-title">AURORA</h2>
-                <p class="hero-tagline">Comece sua jornada de transformação</p>
-            </div>
+        <div class="hero-content">
+          <h2 class="hero-title">AURORA</h2>
+          <p class="hero-tagline">Comece sua jornada de transformação</p>
         </div>
+      </div>
     </div>
 
     <script type="module">
-        import { signUp, getSession } from './src/auth.js';
+      import { signUp, getSession } from "./src/auth.js";
 
-        // ============================================
-        // Constellation Dots
-        // ============================================
-        function initConstellationDots() {
-            const container = document.getElementById('constellationDots');
-            if (!container) return;
+      // ============================================
+      // Constellation Dots
+      // ============================================
+      function initConstellationDots() {
+        const container = document.getElementById("constellationDots");
+        if (!container) return;
 
-            const sizes = ['small', 'medium', 'large'];
-            for (let i = 0; i < 50; i++) {
-                const dot = document.createElement('div');
-                dot.className = `constellation-dot ${sizes[Math.floor(Math.random() * 3)]}`;
-                dot.style.cssText = `
+        const sizes = ["small", "medium", "large"];
+        for (let i = 0; i < 50; i++) {
+          const dot = document.createElement("div");
+          dot.className = `constellation-dot ${sizes[Math.floor(Math.random() * 3)]}`;
+          dot.style.cssText = `
                     left: ${Math.random() * 100}%;
                     top: ${Math.random() * 100}%;
                     animation-delay: ${Math.random() * 5}s;
                     animation-duration: ${3 + Math.random() * 4}s;
                 `;
-                container.appendChild(dot);
-            }
-
-            // Main stars
-            const stars = [{ x: 15, y: 25 }, { x: 80, y: 20 }, { x: 25, y: 75 }, { x: 85, y: 70 }, { x: 50, y: 15 }];
-            stars.forEach((s, i) => {
-                const dot = document.createElement('div');
-                dot.className = 'constellation-dot star';
-                dot.style.cssText = `left: ${s.x}%; top: ${s.y}%; animation-delay: ${i * 0.5}s;`;
-                container.appendChild(dot);
-            });
+          container.appendChild(dot);
         }
-        initConstellationDots();
 
-        // ============================================
-        // Check if already logged in
-        // ============================================
-        async function checkAuth() {
-            const { session } = await getSession();
-            if (session) window.location.href = '/';
-        }
-        checkAuth();
-
-        // ============================================
-        // Elements
-        // ============================================
-        const form = document.getElementById('registerForm');
-        const togglePassword = document.getElementById('togglePassword');
-        const passwordInput = document.getElementById('registerPassword');
-        const registerBtn = document.getElementById('registerBtn');
-        const strengthFill = document.getElementById('strengthFill');
-        const strengthText = document.getElementById('strengthText');
-
-        // ============================================
-        // Toggle password
-        // ============================================
-        togglePassword.addEventListener('click', () => {
-            const eyeOpen = togglePassword.querySelector('.eye-open');
-            const eyeClosed = togglePassword.querySelector('.eye-closed');
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                eyeOpen.style.display = 'none';
-                eyeClosed.style.display = 'block';
-                togglePassword.setAttribute('aria-label', 'Ocultar senha');
-            } else {
-                passwordInput.type = 'password';
-                eyeOpen.style.display = 'block';
-                eyeClosed.style.display = 'none';
-                togglePassword.setAttribute('aria-label', 'Mostrar senha');
-            }
+        // Main stars
+        const stars = [
+          { x: 15, y: 25 },
+          { x: 80, y: 20 },
+          { x: 25, y: 75 },
+          { x: 85, y: 70 },
+          { x: 50, y: 15 },
+        ];
+        stars.forEach((s, i) => {
+          const dot = document.createElement("div");
+          dot.className = "constellation-dot star";
+          dot.style.cssText = `left: ${s.x}%; top: ${s.y}%; animation-delay: ${i * 0.5}s;`;
+          container.appendChild(dot);
         });
+      }
+      initConstellationDots();
 
-        // ============================================
-        // Password Strength
-        // ============================================
-        passwordInput.addEventListener('input', () => {
-            const password = passwordInput.value;
-            let strength = 0;
-            if (password.length >= 6) strength++;
-            if (password.length >= 8) strength++;
-            if (/[A-Z]/.test(password)) strength++;
-            if (/[0-9]/.test(password)) strength++;
-            if (/[^A-Za-z0-9]/.test(password)) strength++;
+      // ============================================
+      // Check if already logged in
+      // ============================================
+      async function checkAuth() {
+        const { session } = await getSession();
+        if (session) window.location.href = "/";
+      }
+      checkAuth();
 
-            strengthFill.className = 'strength-fill';
-            if (strength <= 2) {
-                strengthFill.classList.add('weak');
-                strengthText.textContent = 'Senha fraca';
-                strengthText.style.color = 'var(--color-danger)';
-            } else if (strength <= 3) {
-                strengthFill.classList.add('medium');
-                strengthText.textContent = 'Senha média';
-                strengthText.style.color = 'var(--color-warning)';
-            } else {
-                strengthFill.classList.add('strong');
-                strengthText.textContent = 'Senha forte';
-                strengthText.style.color = 'var(--color-success)';
-            }
+      // ============================================
+      // Elements
+      // ============================================
+      const form = document.getElementById("registerForm");
+      const togglePassword = document.getElementById("togglePassword");
+      const passwordInput = document.getElementById("registerPassword");
+      const registerBtn = document.getElementById("registerBtn");
+      const strengthFill = document.getElementById("strengthFill");
+      const strengthText = document.getElementById("strengthText");
 
-            if (!password) {
-                strengthFill.className = 'strength-fill';
-                strengthText.textContent = '';
-            }
-        });
+      // ============================================
+      // Toggle password
+      // ============================================
+      togglePassword.addEventListener("click", () => {
+        const eyeOpen = togglePassword.querySelector(".eye-open");
+        const eyeClosed = togglePassword.querySelector(".eye-closed");
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          eyeOpen.style.display = "none";
+          eyeClosed.style.display = "block";
+          togglePassword.setAttribute("aria-label", "Ocultar senha");
+        } else {
+          passwordInput.type = "password";
+          eyeOpen.style.display = "block";
+          eyeClosed.style.display = "none";
+          togglePassword.setAttribute("aria-label", "Mostrar senha");
+        }
+      });
 
-        // ============================================
-        // Toast
-        // ============================================
-        function showToast(message, type = 'error') {
-            const toast = document.getElementById('authToast');
-            const toastMessage = document.getElementById('toastMessage');
-            toast.className = `auth-toast show ${type}`;
-            toastMessage.textContent = message;
-            setTimeout(() => toast.classList.remove('show'), 5000);
+      // ============================================
+      // Password Strength
+      // ============================================
+      passwordInput.addEventListener("input", () => {
+        const password = passwordInput.value;
+        let strength = 0;
+        if (password.length >= 6) strength++;
+        if (password.length >= 8) strength++;
+        if (/[A-Z]/.test(password)) strength++;
+        if (/[0-9]/.test(password)) strength++;
+        if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+        strengthFill.className = "strength-fill";
+        if (strength <= 2) {
+          strengthFill.classList.add("weak");
+          strengthText.textContent = "Senha fraca";
+          strengthText.style.color = "var(--color-danger)";
+        } else if (strength <= 3) {
+          strengthFill.classList.add("medium");
+          strengthText.textContent = "Senha média";
+          strengthText.style.color = "var(--color-warning)";
+        } else {
+          strengthFill.classList.add("strong");
+          strengthText.textContent = "Senha forte";
+          strengthText.style.color = "var(--color-success)";
         }
 
-        // ============================================
-        // Error messages
-        // ============================================
-        function getErrorMessage(error) {
-            const messages = {
-                'User already registered': 'Este e-mail já está cadastrado',
-                'Invalid email': 'E-mail inválido',
-                'Password should be at least 6 characters': 'A senha deve ter pelo menos 6 caracteres',
-                'Signup requires a valid password': 'Insira uma senha válida'
-            };
-            return messages[error.message] || error.message || 'Erro ao criar conta';
+        if (!password) {
+          strengthFill.className = "strength-fill";
+          strengthText.textContent = "";
+        }
+      });
+
+      // ============================================
+      // Toast
+      // ============================================
+      function showToast(message, type = "error") {
+        const toast = document.getElementById("authToast");
+        const toastMessage = document.getElementById("toastMessage");
+        toast.className = `auth-toast show ${type}`;
+        toastMessage.textContent = message;
+        setTimeout(() => toast.classList.remove("show"), 5000);
+      }
+
+      // ============================================
+      // Error messages
+      // ============================================
+      function getErrorMessage(error) {
+        const messages = {
+          "User already registered": "Este e-mail já está cadastrado",
+          "Invalid email": "E-mail inválido",
+          "Password should be at least 6 characters":
+            "A senha deve ter pelo menos 6 caracteres",
+          "Signup requires a valid password": "Insira uma senha válida",
+        };
+        return (
+          messages[error.message] || error.message || "Erro ao criar conta"
+        );
+      }
+
+      // ============================================
+      // Form submit
+      // ============================================
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const firstName = document.getElementById("firstName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+        const email = document.getElementById("registerEmail").value.trim();
+        const password = document.getElementById("registerPassword").value;
+        const acceptTerms = document.getElementById("acceptTerms").checked;
+
+        if (!acceptTerms) {
+          showToast("Você precisa aceitar os termos de uso", "error");
+          return;
         }
 
-        // ============================================
-        // Form submit
-        // ============================================
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
+        // Loading state
+        registerBtn.classList.add("loading");
+        registerBtn.disabled = true;
 
-            const firstName = document.getElementById('firstName').value.trim();
-            const lastName = document.getElementById('lastName').value.trim();
-            const email = document.getElementById('registerEmail').value.trim();
-            const password = document.getElementById('registerPassword').value;
-            const acceptTerms = document.getElementById('acceptTerms').checked;
+        try {
+          const { user, error } = await signUp(email, password, {
+            full_name: `${firstName} ${lastName}`,
+            first_name: firstName,
+            last_name: lastName,
+          });
 
-            if (!acceptTerms) {
-                showToast('Você precisa aceitar os termos de uso', 'error');
-                return;
-            }
-
-            // Loading state
-            registerBtn.classList.add('loading');
-            registerBtn.disabled = true;
-
-            try {
-                const { user, error } = await signUp(email, password, {
-                    full_name: `${firstName} ${lastName}`,
-                    first_name: firstName,
-                    last_name: lastName
-                });
-
-                if (error) {
-                    showToast(getErrorMessage(error), 'error');
-                } else if (user) {
-                    showToast('Conta criada com sucesso! Redirecionando...', 'success');
-                    setTimeout(() => {
-                        window.location.href = '/login.html';
-                    }, 2000);
-                }
-            } catch (err) {
-                console.error('Register error:', err);
-                showToast('Erro ao criar conta. Tente novamente.', 'error');
-            } finally {
-                registerBtn.classList.remove('loading');
-                registerBtn.disabled = false;
-            }
-        });
+          if (error) {
+            showToast(getErrorMessage(error), "error");
+          } else if (user) {
+            showToast("Conta criada com sucesso! Redirecionando...", "success");
+            setTimeout(() => {
+              window.location.href = "/login.html";
+            }, 2000);
+          }
+        } catch (err) {
+          console.error("Register error:", err);
+          showToast("Erro ao criar conta. Tente novamente.", "error");
+        } finally {
+          registerBtn.classList.remove("loading");
+          registerBtn.disabled = false;
+        }
+      });
     </script>
-</body>
-
+  </body>
 </html>

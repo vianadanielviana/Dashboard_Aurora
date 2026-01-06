@@ -1,339 +1,454 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Login - Academia Lendária Dashboard">
-    <meta name="theme-color" content="#000000">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Login - Academia Lendária Dashboard" />
+    <meta name="theme-color" content="#000000" />
     <title>Login | Academia Lendária</title>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Flaticon UIcons - Academia Lendária v4.1 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css"
+    />
 
     <!-- Design System Styles -->
-    <link rel="stylesheet" href="/styles/main.css">
-    <link rel="stylesheet" href="/styles/auth.css">
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/auth.css" />
 
     <!-- PWA Manifest -->
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/icons/icon-192.png">
-</head>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  </head>
 
-<body>
+  <body>
     <div class="auth-page">
-        <!-- Left Side - Form -->
-        <div class="auth-form-container">
-            <div class="auth-content">
-                <div class="auth-header">
-                    <div class="auth-logo">
-                        <svg class="logo-icon infinity" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z" />
-                        </svg>
-                    </div>
-                    <h1 class="auth-title">Academia Lendária</h1>
-                    <div class="title-decorator">
-                        <span class="decorator-line"></span>
-                        <span class="decorator-icon">✦</span>
-                        <span class="decorator-line"></span>
-                    </div>
-                    <p class="auth-subtitle">Faça login para acessar o dashboard</p>
-                </div>
+      <!-- Left Side - Form -->
+      <div class="auth-form-container">
+        <div class="auth-content">
+          <div class="auth-header">
+            <div class="auth-logo">
+              <svg
+                class="logo-icon infinity"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"
+                />
+              </svg>
+            </div>
+            <h1 class="auth-title">Academia Lendária</h1>
+            <div class="title-decorator">
+              <span class="decorator-line"></span>
+              <span class="decorator-icon">✦</span>
+              <span class="decorator-line"></span>
+            </div>
+            <p class="auth-subtitle">Faça login para acessar o dashboard</p>
+          </div>
 
-                <!-- Toast Message -->
-                <div id="authToast" class="auth-toast" role="alert" aria-live="polite">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <line x1="12" y1="8" x2="12" y2="12" />
-                        <line x1="12" y1="16" x2="12.01" y2="16" />
-                    </svg>
-                    <span id="toastMessage"></span>
-                </div>
+          <!-- Toast Message -->
+          <div
+            id="authToast"
+            class="auth-toast"
+            role="alert"
+            aria-live="polite"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span id="toastMessage"></span>
+          </div>
 
-                <form id="loginForm" class="auth-form" novalidate>
-                    <div class="form-group">
-                        <label class="form-label" for="loginEmail">E-mail</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                <polyline points="22,6 12,13 2,6" />
-                            </svg>
-                            <input type="email" id="loginEmail" name="email" class="form-input"
-                                placeholder="seu@email.com" required autocomplete="email"
-                                aria-describedby="emailError">
-                        </div>
-                        <span id="emailError" class="form-error" role="alert"></span>
-                    </div>
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">E-mail</label>
+              <div class="input-wrapper">
+                <svg
+                  class="input-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <input
+                  type="email"
+                  id="loginEmail"
+                  name="email"
+                  class="form-input"
+                  placeholder="seu@email.com"
+                  required
+                  autocomplete="email"
+                  aria-describedby="emailError"
+                />
+              </div>
+              <span id="emailError" class="form-error" role="alert"></span>
+            </div>
 
-                    <div class="form-group">
-                        <label class="form-label" for="loginPassword">Senha</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                            </svg>
-                            <input type="password" id="loginPassword" name="password" class="form-input"
-                                placeholder="••••••••" required autocomplete="current-password"
-                                aria-describedby="passwordError">
-                            <button type="button" class="input-action" id="togglePassword" aria-label="Mostrar senha">
-                                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                                    <circle cx="12" cy="12" r="3" />
-                                </svg>
-                                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
-                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
-                                    <line x1="1" y1="1" x2="23" y2="23" />
-                                </svg>
-                            </button>
-                        </div>
-                        <span id="passwordError" class="form-error" role="alert"></span>
-                    </div>
-
-                    <div class="form-options">
-                        <label class="checkbox-wrapper">
-                            <input type="checkbox" id="rememberMe" class="checkbox-input">
-                            <span class="checkbox-custom"></span>
-                            <span class="checkbox-label">Lembrar de mim</span>
-                        </label>
-                        <a href="#" class="forgot-link" id="forgotPasswordLink">Esqueceu a senha?</a>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary btn-lg btn-full" id="loginBtn">
-                        <span class="btn-text">Entrar</span>
-                        <span class="btn-loader" aria-hidden="true"></span>
-                    </button>
-                </form>
-
-                <div class="divider">
-                    <span class="divider-line"></span>
-                    <span class="divider-text">ou</span>
-                    <span class="divider-line"></span>
-                </div>
-
-                <button type="button" class="btn-google" id="googleBtn">
-                    <svg class="btn-google-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-                    </svg>
-                    <span>Continuar com Google</span>
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Senha</label>
+              <div class="input-wrapper">
+                <svg
+                  class="input-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  class="form-input"
+                  placeholder="••••••••"
+                  required
+                  autocomplete="current-password"
+                  aria-describedby="passwordError"
+                />
+                <button
+                  type="button"
+                  class="input-action"
+                  id="togglePassword"
+                  aria-label="Mostrar senha"
+                >
+                  <svg
+                    class="eye-open"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg
+                    class="eye-closed"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    style="display: none"
+                  >
+                    <path
+                      d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                    />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
                 </button>
-
-                <p class="auth-link">
-                    Não tem uma conta? <a href="/register.html">Cadastre-se</a>
-                </p>
+              </div>
+              <span id="passwordError" class="form-error" role="alert"></span>
             </div>
 
-            <!-- Footer -->
-            <footer class="auth-footer">
-                <p>© 2024 Academia Lendária. Todos os direitos reservados.</p>
-                <div class="footer-links">
-                    <a href="#">Termos</a>
-                    <span>•</span>
-                    <a href="#">Privacidade</a>
-                </div>
-            </footer>
+            <div class="form-options">
+              <label class="checkbox-wrapper">
+                <input type="checkbox" id="rememberMe" class="checkbox-input" />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-label">Lembrar de mim</span>
+              </label>
+              <a href="#" class="forgot-link" id="forgotPasswordLink"
+                >Esqueceu a senha?</a
+              >
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-lg btn-full"
+              id="loginBtn"
+            >
+              <span class="btn-text">Entrar</span>
+              <span class="btn-loader" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="divider">
+            <span class="divider-line"></span>
+            <span class="divider-text">ou</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <button type="button" class="btn-google" id="googleBtn">
+            <svg class="btn-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              />
+            </svg>
+            <span>Continuar com Google</span>
+          </button>
+
+          <p class="auth-link">
+            Não tem uma conta? <a href="/register.html">Cadastre-se</a>
+          </p>
         </div>
 
-        <!-- Right Side - Hero -->
-        <div class="auth-hero">
-            <!-- Constellation Dots -->
-            <div class="constellation-dots" id="constellationDots" aria-hidden="true"></div>
+        <!-- Footer -->
+        <footer class="auth-footer">
+          <p>© 2024 Academia Lendária. Todos os direitos reservados.</p>
+          <div class="footer-links">
+            <a href="#">Termos</a>
+            <span>•</span>
+            <a href="#">Privacidade</a>
+          </div>
+        </footer>
+      </div>
 
-            <!-- Decorative Circles -->
-            <div class="hero-circles" aria-hidden="true">
-                <div class="hero-circle"></div>
-                <div class="hero-circle"></div>
-                <div class="hero-circle"></div>
-            </div>
+      <!-- Right Side - Hero -->
+      <div class="auth-hero">
+        <!-- Constellation Dots -->
+        <div
+          class="constellation-dots"
+          id="constellationDots"
+          aria-hidden="true"
+        ></div>
 
-            <!-- Hero Content -->
-            <div class="hero-content">
-                <h2 class="hero-title">AURORA</h2>
-                <p class="hero-tagline">
-                    Transformando conhecimento em resultados extraordinários
-                </p>
-            </div>
+        <!-- Decorative Circles -->
+        <div class="hero-circles" aria-hidden="true">
+          <div class="hero-circle"></div>
+          <div class="hero-circle"></div>
+          <div class="hero-circle"></div>
         </div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+          <h2 class="hero-title">AURORA</h2>
+          <p class="hero-tagline">
+            Transformando conhecimento em resultados extraordinários
+          </p>
+        </div>
+      </div>
     </div>
 
     <script type="module">
-        import { signIn, signInWithGoogle, resetPassword, getSession } from './src/auth.js';
+      import {
+        signIn,
+        signInWithGoogle,
+        resetPassword,
+        getSession,
+      } from "./src/auth.js";
 
-        // ============================================
-        // Constellation Dots Animation
-        // ============================================
-        function initConstellationDots() {
-            const container = document.getElementById('constellationDots');
-            if (!container) return;
+      // ============================================
+      // Constellation Dots Animation
+      // ============================================
+      function initConstellationDots() {
+        const container = document.getElementById("constellationDots");
+        if (!container) return;
 
-            const sizes = ['small', 'medium', 'large'];
-            const count = 60;
+        const sizes = ["small", "medium", "large"];
+        const count = 60;
 
-            // Generate random dots
-            for (let i = 0; i < count; i++) {
-                const x = Math.random() * 100;
-                const y = Math.random() * 100;
-                const sizeClass = sizes[Math.floor(Math.random() * 3)];
-                const delay = Math.random() * 5;
-                const duration = 3 + Math.random() * 4;
+        // Generate random dots
+        for (let i = 0; i < count; i++) {
+          const x = Math.random() * 100;
+          const y = Math.random() * 100;
+          const sizeClass = sizes[Math.floor(Math.random() * 3)];
+          const delay = Math.random() * 5;
+          const duration = 3 + Math.random() * 4;
 
-                const dot = document.createElement('div');
-                dot.className = `constellation-dot ${sizeClass}`;
-                dot.style.cssText = `
+          const dot = document.createElement("div");
+          dot.className = `constellation-dot ${sizeClass}`;
+          dot.style.cssText = `
                     left: ${x}%;
                     top: ${y}%;
                     animation-delay: ${delay}s;
                     animation-duration: ${duration}s;
                 `;
-                container.appendChild(dot);
-            }
-
-            // Add main stars (brighter)
-            const mainStars = [
-                { x: 15, y: 20 }, { x: 75, y: 15 }, { x: 85, y: 45 },
-                { x: 25, y: 70 }, { x: 60, y: 85 }, { x: 90, y: 75 },
-                { x: 10, y: 50 }, { x: 50, y: 10 },
-            ];
-
-            mainStars.forEach((star, i) => {
-                const dot = document.createElement('div');
-                dot.className = 'constellation-dot star';
-                dot.style.cssText = `left: ${star.x}%; top: ${star.y}%; animation-delay: ${i * 0.5}s;`;
-                container.appendChild(dot);
-            });
+          container.appendChild(dot);
         }
 
-        initConstellationDots();
+        // Add main stars (brighter)
+        const mainStars = [
+          { x: 15, y: 20 },
+          { x: 75, y: 15 },
+          { x: 85, y: 45 },
+          { x: 25, y: 70 },
+          { x: 60, y: 85 },
+          { x: 90, y: 75 },
+          { x: 10, y: 50 },
+          { x: 50, y: 10 },
+        ];
 
-        // ============================================
-        // Check if already logged in
-        // ============================================
-        async function checkAuth() {
-            const { session } = await getSession();
-            if (session) {
-                window.location.href = '/';
-            }
-        }
-        checkAuth();
-
-        // ============================================
-        // Elements
-        // ============================================
-        const form = document.getElementById('loginForm');
-        const togglePassword = document.getElementById('togglePassword');
-        const passwordInput = document.getElementById('loginPassword');
-        const forgotPasswordLink = document.getElementById('forgotPasswordLink');
-        const loginBtn = document.getElementById('loginBtn');
-
-        // ============================================
-        // Toggle password visibility
-        // ============================================
-        togglePassword.addEventListener('click', () => {
-            const eyeOpen = togglePassword.querySelector('.eye-open');
-            const eyeClosed = togglePassword.querySelector('.eye-closed');
-
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                eyeOpen.style.display = 'none';
-                eyeClosed.style.display = 'block';
-                togglePassword.setAttribute('aria-label', 'Ocultar senha');
-            } else {
-                passwordInput.type = 'password';
-                eyeOpen.style.display = 'block';
-                eyeClosed.style.display = 'none';
-                togglePassword.setAttribute('aria-label', 'Mostrar senha');
-            }
+        mainStars.forEach((star, i) => {
+          const dot = document.createElement("div");
+          dot.className = "constellation-dot star";
+          dot.style.cssText = `left: ${star.x}%; top: ${star.y}%; animation-delay: ${i * 0.5}s;`;
+          container.appendChild(dot);
         });
+      }
 
-        // ============================================
-        // Toast notification
-        // ============================================
-        function showToast(message, type = 'error') {
-            const toast = document.getElementById('authToast');
-            const toastMessage = document.getElementById('toastMessage');
+      initConstellationDots();
 
-            toast.className = `auth-toast show ${type}`;
-            toastMessage.textContent = message;
+      // ============================================
+      // Check if already logged in
+      // ============================================
+      async function checkAuth() {
+        const { session } = await getSession();
+        if (session) {
+          window.location.href = "/";
+        }
+      }
+      checkAuth();
 
+      // ============================================
+      // Elements
+      // ============================================
+      const form = document.getElementById("loginForm");
+      const togglePassword = document.getElementById("togglePassword");
+      const passwordInput = document.getElementById("loginPassword");
+      const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+      const loginBtn = document.getElementById("loginBtn");
+
+      // ============================================
+      // Toggle password visibility
+      // ============================================
+      togglePassword.addEventListener("click", () => {
+        const eyeOpen = togglePassword.querySelector(".eye-open");
+        const eyeClosed = togglePassword.querySelector(".eye-closed");
+
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          eyeOpen.style.display = "none";
+          eyeClosed.style.display = "block";
+          togglePassword.setAttribute("aria-label", "Ocultar senha");
+        } else {
+          passwordInput.type = "password";
+          eyeOpen.style.display = "block";
+          eyeClosed.style.display = "none";
+          togglePassword.setAttribute("aria-label", "Mostrar senha");
+        }
+      });
+
+      // ============================================
+      // Toast notification
+      // ============================================
+      function showToast(message, type = "error") {
+        const toast = document.getElementById("authToast");
+        const toastMessage = document.getElementById("toastMessage");
+
+        toast.className = `auth-toast show ${type}`;
+        toastMessage.textContent = message;
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 5000);
+      }
+
+      // ============================================
+      // Error messages translation
+      // ============================================
+      function getErrorMessage(error) {
+        const messages = {
+          "Invalid login credentials": "E-mail ou senha inválidos",
+          "Email not confirmed":
+            "E-mail não confirmado. Verifique sua caixa de entrada.",
+          "User not found": "Usuário não encontrado",
+          "Invalid email": "E-mail inválido",
+          "Signup requires a valid password": "Senha inválida",
+          "Password should be at least 6 characters":
+            "A senha deve ter pelo menos 6 caracteres",
+        };
+
+        return messages[error.message] || error.message || "Erro desconhecido";
+      }
+
+      // ============================================
+      // Handle form submission
+      // ============================================
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+
+        // Show loading state
+        loginBtn.classList.add("loading");
+        loginBtn.disabled = true;
+
+        try {
+          const { user, error } = await signIn(email, password);
+
+          if (error) {
+            showToast(getErrorMessage(error), "error");
+          } else if (user) {
+            showToast("Login realizado com sucesso!", "success");
             setTimeout(() => {
-                toast.classList.remove('show');
-            }, 5000);
+              window.location.href = "/";
+            }, 1000);
+          }
+        } catch (err) {
+          console.error("Login error:", err);
+          showToast("Erro ao fazer login. Tente novamente.", "error");
+        } finally {
+          loginBtn.classList.remove("loading");
+          loginBtn.disabled = false;
         }
+      });
 
-        // ============================================
-        // Error messages translation
-        // ============================================
-        function getErrorMessage(error) {
-            const messages = {
-                'Invalid login credentials': 'E-mail ou senha inválidos',
-                'Email not confirmed': 'E-mail não confirmado. Verifique sua caixa de entrada.',
-                'User not found': 'Usuário não encontrado',
-                'Invalid email': 'E-mail inválido',
-                'Signup requires a valid password': 'Senha inválida',
-                'Password should be at least 6 characters': 'A senha deve ter pelo menos 6 caracteres'
-            };
-
-            return messages[error.message] || error.message || 'Erro desconhecido';
-        }
-
-        // ============================================
-        // Handle form submission
-        // ============================================
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const email = document.getElementById('loginEmail').value;
-            const password = document.getElementById('loginPassword').value;
-
-            // Show loading state
-            loginBtn.classList.add('loading');
-            loginBtn.disabled = true;
-
-            try {
-                const { user, error } = await signIn(email, password);
-
-                if (error) {
-                    showToast(getErrorMessage(error), 'error');
-                } else if (user) {
-                    showToast('Login realizado com sucesso!', 'success');
-                    setTimeout(() => {
-                        window.location.href = '/';
-                    }, 1000);
-                }
-            } catch (err) {
-                console.error('Login error:', err);
-                showToast('Erro ao fazer login. Tente novamente.', 'error');
-            } finally {
-                loginBtn.classList.remove('loading');
-                loginBtn.disabled = false;
-            }
-        });
-
-        // ============================================
-        // Handle Google Login
-        // ============================================
-        const googleBtn = document.getElementById('googleBtn');
-        googleBtn.addEventListener('click', async () => {
-            googleBtn.disabled = true;
-            googleBtn.innerHTML = `
+      // ============================================
+      // Handle Google Login
+      // ============================================
+      const googleBtn = document.getElementById("googleBtn");
+      googleBtn.addEventListener("click", async () => {
+        googleBtn.disabled = true;
+        googleBtn.innerHTML = `
                 <svg class="btn-google-icon spinner" viewBox="0 0 24 24" style="animation: spin 1s linear infinite;">
                     <circle cx="12" cy="12" r="10" stroke="#888" stroke-width="2" fill="none" stroke-dasharray="31.4" stroke-dashoffset="10"/>
                 </svg>
                 <span>Conectando...</span>
             `;
 
-            try {
-                const { error } = await signInWithGoogle();
+        try {
+          const { error } = await signInWithGoogle();
 
-                if (error) {
-                    showToast(error.message || 'Erro ao conectar com Google', 'error');
-                    googleBtn.disabled = false;
-                    googleBtn.innerHTML = `
+          if (error) {
+            showToast(error.message || "Erro ao conectar com Google", "error");
+            googleBtn.disabled = false;
+            googleBtn.innerHTML = `
                         <svg class="btn-google-icon" viewBox="0 0 24 24">
                             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
@@ -342,40 +457,39 @@
                         </svg>
                         <span>Continuar com Google</span>
                     `;
-                }
-            } catch (err) {
-                console.error('Google login error:', err);
-                showToast('Erro ao conectar com Google', 'error');
-                googleBtn.disabled = false;
-            }
-        });
+          }
+        } catch (err) {
+          console.error("Google login error:", err);
+          showToast("Erro ao conectar com Google", "error");
+          googleBtn.disabled = false;
+        }
+      });
 
-        // ============================================
-        // Handle forgot password
-        // ============================================
-        forgotPasswordLink.addEventListener('click', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value;
+      // ============================================
+      // Handle forgot password
+      // ============================================
+      forgotPasswordLink.addEventListener("click", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value;
 
-            if (!email) {
-                showToast('Digite seu e-mail para recuperar a senha', 'error');
-                document.getElementById('loginEmail').focus();
-                return;
-            }
+        if (!email) {
+          showToast("Digite seu e-mail para recuperar a senha", "error");
+          document.getElementById("loginEmail").focus();
+          return;
+        }
 
-            try {
-                const { error } = await resetPassword(email);
+        try {
+          const { error } = await resetPassword(email);
 
-                if (error) {
-                    showToast(getErrorMessage(error), 'error');
-                } else {
-                    showToast('E-mail de recuperação enviado!', 'success');
-                }
-            } catch (err) {
-                showToast('Erro ao enviar e-mail de recuperação.', 'error');
-            }
-        });
+          if (error) {
+            showToast(getErrorMessage(error), "error");
+          } else {
+            showToast("E-mail de recuperação enviado!", "success");
+          }
+        } catch (err) {
+          showToast("Erro ao enviar e-mail de recuperação.", "error");
+        }
+      });
     </script>
-</body>
-
+  </body>
 </html>
