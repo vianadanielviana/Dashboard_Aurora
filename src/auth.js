@@ -3,7 +3,7 @@
  * Handles user login, logout, and session management with Supabase Auth
  */
 
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from "@supabase/supabase-js";
 
 // Supabase configuration
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -15,10 +15,10 @@ let supabase = null;
  * Initialize Supabase client for auth
  */
 function getSupabase() {
-    if (!supabase && supabaseUrl && supabaseAnonKey) {
-        supabase = createClient(supabaseUrl, supabaseAnonKey);
-    }
-    return supabase;
+  if (!supabase && supabaseUrl && supabaseAnonKey) {
+    supabase = createClient(supabaseUrl, supabaseAnonKey);
+  }
+  return supabase;
 }
 
 /**
@@ -29,20 +29,20 @@ function getSupabase() {
  * @returns {object} - { user, error }
  */
 export async function signUp(email, password, metadata = {}) {
-    const client = getSupabase();
-    if (!client) {
-        return { user: null, error: { message: 'Supabase não configurado' } };
-    }
+  const client = getSupabase();
+  if (!client) {
+    return { user: null, error: { message: "Supabase não configurado" } };
+  }
 
-    const { data, error } = await client.auth.signUp({
-        email,
-        password,
-        options: {
-            data: metadata
-        }
-    });
+  const { data, error } = await client.auth.signUp({
+    email,
+    password,
+    options: {
+      data: metadata,
+    },
+  });
 
-    return { user: data?.user, session: data?.session, error };
+  return { user: data?.user, session: data?.session, error };
 }
 
 /**
@@ -52,17 +52,17 @@ export async function signUp(email, password, metadata = {}) {
  * @returns {object} - { user, session, error }
  */
 export async function signIn(email, password) {
-    const client = getSupabase();
-    if (!client) {
-        return { user: null, error: { message: 'Supabase não configurado' } };
-    }
+  const client = getSupabase();
+  if (!client) {
+    return { user: null, error: { message: "Supabase não configurado" } };
+  }
 
-    const { data, error } = await client.auth.signInWithPassword({
-        email,
-        password
-    });
+  const { data, error } = await client.auth.signInWithPassword({
+    email,
+    password,
+  });
 
-    return { user: data?.user, session: data?.session, error };
+  return { user: data?.user, session: data?.session, error };
 }
 
 /**
@@ -70,19 +70,19 @@ export async function signIn(email, password) {
  * @returns {object} - { error }
  */
 export async function signInWithGoogle() {
-    const client = getSupabase();
-    if (!client) {
-        return { error: { message: 'Supabase não configurado' } };
-    }
+  const client = getSupabase();
+  if (!client) {
+    return { error: { message: "Supabase não configurado" } };
+  }
 
-    const { data, error } = await client.auth.signInWithOAuth({
-        provider: 'google',
-        options: {
-            redirectTo: `${window.location.origin}/`
-        }
-    });
+  const { data, error } = await client.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${window.location.origin}/`,
+    },
+  });
 
-    return { data, error };
+  return { data, error };
 }
 
 /**
@@ -90,13 +90,13 @@ export async function signInWithGoogle() {
  * @returns {object} - { error }
  */
 export async function signOut() {
-    const client = getSupabase();
-    if (!client) {
-        return { error: null };
-    }
+  const client = getSupabase();
+  if (!client) {
+    return { error: null };
+  }
 
-    const { error } = await client.auth.signOut();
-    return { error };
+  const { error } = await client.auth.signOut();
+  return { error };
 }
 
 /**
@@ -104,13 +104,16 @@ export async function signOut() {
  * @returns {object} - { user, error }
  */
 export async function getCurrentUser() {
-    const client = getSupabase();
-    if (!client) {
-        return { user: null, error: null };
-    }
+  const client = getSupabase();
+  if (!client) {
+    return { user: null, error: null };
+  }
 
-    const { data: { user }, error } = await client.auth.getUser();
-    return { user, error };
+  const {
+    data: { user },
+    error,
+  } = await client.auth.getUser();
+  return { user, error };
 }
 
 /**
@@ -118,13 +121,16 @@ export async function getCurrentUser() {
  * @returns {object} - { session, error }
  */
 export async function getSession() {
-    const client = getSupabase();
-    if (!client) {
-        return { session: null, error: null };
-    }
+  const client = getSupabase();
+  if (!client) {
+    return { session: null, error: null };
+  }
 
-    const { data: { session }, error } = await client.auth.getSession();
-    return { session, error };
+  const {
+    data: { session },
+    error,
+  } = await client.auth.getSession();
+  return { session, error };
 }
 
 /**
@@ -132,8 +138,8 @@ export async function getSession() {
  * @returns {boolean}
  */
 export async function isAuthenticated() {
-    const { session } = await getSession();
-    return !!session;
+  const { session } = await getSession();
+  return !!session;
 }
 
 /**
@@ -142,12 +148,12 @@ export async function isAuthenticated() {
  * @returns {object} - Subscription object with unsubscribe method
  */
 export function onAuthStateChange(callback) {
-    const client = getSupabase();
-    if (!client) {
-        return { data: { subscription: { unsubscribe: () => { } } } };
-    }
+  const client = getSupabase();
+  if (!client) {
+    return { data: { subscription: { unsubscribe: () => {} } } };
+  }
 
-    return client.auth.onAuthStateChange(callback);
+  return client.auth.onAuthStateChange(callback);
 }
 
 /**
@@ -156,16 +162,16 @@ export function onAuthStateChange(callback) {
  * @returns {object} - { error }
  */
 export async function resetPassword(email) {
-    const client = getSupabase();
-    if (!client) {
-        return { error: { message: 'Supabase não configurado' } };
-    }
+  const client = getSupabase();
+  if (!client) {
+    return { error: { message: "Supabase não configurado" } };
+  }
 
-    const { error } = await client.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`
-    });
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/reset-password`,
+  });
 
-    return { error };
+  return { error };
 }
 
 /**
@@ -174,16 +180,16 @@ export async function resetPassword(email) {
  * @returns {object} - { user, error }
  */
 export async function updatePassword(newPassword) {
-    const client = getSupabase();
-    if (!client) {
-        return { user: null, error: { message: 'Supabase não configurado' } };
-    }
+  const client = getSupabase();
+  if (!client) {
+    return { user: null, error: { message: "Supabase não configurado" } };
+  }
 
-    const { data, error } = await client.auth.updateUser({
-        password: newPassword
-    });
+  const { data, error } = await client.auth.updateUser({
+    password: newPassword,
+  });
 
-    return { user: data?.user, error };
+  return { user: data?.user, error };
 }
 
 /**
@@ -191,32 +197,32 @@ export async function updatePassword(newPassword) {
  * Redirects to login if not authenticated
  */
 export async function initAuth() {
-    const isLoggedIn = await isAuthenticated();
+  const isLoggedIn = await isAuthenticated();
 
-    // Get current page
-    const currentPath = window.location.pathname;
-    const isLoginPage = currentPath.includes('login.html');
+  // Get current page
+  const currentPath = window.location.pathname;
+  const isLoginPage = currentPath.includes("login.html");
 
-    if (!isLoggedIn && !isLoginPage) {
-        // Redirect to login if not authenticated and not on login page
-        window.location.href = '/login.html';
-        return false;
-    }
+  if (!isLoggedIn && !isLoginPage) {
+    // Redirect to login if not authenticated and not on login page
+    window.location.href = "/login.html";
+    return false;
+  }
 
-    if (isLoggedIn && isLoginPage) {
-        // Redirect to dashboard if authenticated and on login page
-        window.location.href = '/';
-        return true;
-    }
+  if (isLoggedIn && isLoginPage) {
+    // Redirect to dashboard if authenticated and on login page
+    window.location.href = "/";
+    return true;
+  }
 
-    return isLoggedIn;
+  return isLoggedIn;
 }
 
 /**
  * Render login form HTML
  */
 export function renderLoginForm() {
-    return `
+  return `
         <div class="login-container">
             <div class="login-card">
                 <div class="login-header">
@@ -318,128 +324,130 @@ export function renderLoginForm() {
  * Initialize login page interactions
  */
 export function initLoginPage() {
-    const form = document.getElementById('loginForm');
-    const togglePassword = document.getElementById('togglePassword');
-    const passwordInput = document.getElementById('loginPassword');
-    const forgotPasswordLink = document.getElementById('forgotPasswordLink');
-    const signupLink = document.getElementById('signupLink');
+  const form = document.getElementById("loginForm");
+  const togglePassword = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("loginPassword");
+  const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+  const signupLink = document.getElementById("signupLink");
 
-    // Toggle password visibility
-    if (togglePassword) {
-        togglePassword.addEventListener('click', () => {
-            const eyeOpen = togglePassword.querySelector('.eye-open');
-            const eyeClosed = togglePassword.querySelector('.eye-closed');
+  // Toggle password visibility
+  if (togglePassword) {
+    togglePassword.addEventListener("click", () => {
+      const eyeOpen = togglePassword.querySelector(".eye-open");
+      const eyeClosed = togglePassword.querySelector(".eye-closed");
 
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                eyeOpen.style.display = 'none';
-                eyeClosed.style.display = 'block';
-            } else {
-                passwordInput.type = 'password';
-                eyeOpen.style.display = 'block';
-                eyeClosed.style.display = 'none';
-            }
-        });
-    }
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        eyeOpen.style.display = "none";
+        eyeClosed.style.display = "block";
+      } else {
+        passwordInput.type = "password";
+        eyeOpen.style.display = "block";
+        eyeClosed.style.display = "none";
+      }
+    });
+  }
 
-    // Handle form submission
-    if (form) {
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
+  // Handle form submission
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
 
-            const email = document.getElementById('loginEmail').value;
-            const password = document.getElementById('loginPassword').value;
-            const loginBtn = document.getElementById('loginBtn');
-            const btnText = loginBtn.querySelector('.btn-text');
-            const btnLoader = loginBtn.querySelector('.btn-loader');
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+      const loginBtn = document.getElementById("loginBtn");
+      const btnText = loginBtn.querySelector(".btn-text");
+      const btnLoader = loginBtn.querySelector(".btn-loader");
 
-            // Show loading state
-            loginBtn.disabled = true;
-            btnText.style.display = 'none';
-            btnLoader.style.display = 'flex';
+      // Show loading state
+      loginBtn.disabled = true;
+      btnText.style.display = "none";
+      btnLoader.style.display = "flex";
 
-            try {
-                const { user, error } = await signIn(email, password);
+      try {
+        const { user, error } = await signIn(email, password);
 
-                if (error) {
-                    showLoginToast(getErrorMessage(error), 'error');
-                } else if (user) {
-                    showLoginToast('Login realizado com sucesso!', 'success');
-                    setTimeout(() => {
-                        window.location.href = '/';
-                    }, 1000);
-                }
-            } catch (err) {
-                showLoginToast('Erro ao fazer login. Tente novamente.', 'error');
-            } finally {
-                // Hide loading state
-                loginBtn.disabled = false;
-                btnText.style.display = 'block';
-                btnLoader.style.display = 'none';
-            }
-        });
-    }
+        if (error) {
+          showLoginToast(getErrorMessage(error), "error");
+        } else if (user) {
+          showLoginToast("Login realizado com sucesso!", "success");
+          setTimeout(() => {
+            window.location.href = "/";
+          }, 1000);
+        }
+      } catch (err) {
+        showLoginToast("Erro ao fazer login. Tente novamente.", "error");
+      } finally {
+        // Hide loading state
+        loginBtn.disabled = false;
+        btnText.style.display = "block";
+        btnLoader.style.display = "none";
+      }
+    });
+  }
 
-    // Handle forgot password
-    if (forgotPasswordLink) {
-        forgotPasswordLink.addEventListener('click', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value;
+  // Handle forgot password
+  if (forgotPasswordLink) {
+    forgotPasswordLink.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value;
 
-            if (!email) {
-                showLoginToast('Digite seu e-mail para recuperar a senha', 'warning');
-                document.getElementById('loginEmail').focus();
-                return;
-            }
+      if (!email) {
+        showLoginToast("Digite seu e-mail para recuperar a senha", "warning");
+        document.getElementById("loginEmail").focus();
+        return;
+      }
 
-            const { error } = await resetPassword(email);
+      const { error } = await resetPassword(email);
 
-            if (error) {
-                showLoginToast(getErrorMessage(error), 'error');
-            } else {
-                showLoginToast('E-mail de recuperação enviado!', 'success');
-            }
-        });
-    }
+      if (error) {
+        showLoginToast(getErrorMessage(error), "error");
+      } else {
+        showLoginToast("E-mail de recuperação enviado!", "success");
+      }
+    });
+  }
 
-    // Handle signup link
-    if (signupLink) {
-        signupLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            showLoginToast('Funcionalidade de cadastro em breve!', 'info');
-        });
-    }
+  // Handle signup link
+  if (signupLink) {
+    signupLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      showLoginToast("Funcionalidade de cadastro em breve!", "info");
+    });
+  }
 }
 
 /**
  * Show toast notification on login page
  */
-function showLoginToast(message, type = 'info') {
-    const toast = document.getElementById('loginToast');
-    if (!toast) return;
+function showLoginToast(message, type = "info") {
+  const toast = document.getElementById("loginToast");
+  if (!toast) return;
 
-    toast.textContent = message;
-    toast.className = `login-toast show ${type}`;
+  toast.textContent = message;
+  toast.className = `login-toast show ${type}`;
 
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 4000);
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 4000);
 }
 
 /**
  * Get user-friendly error message
  */
 function getErrorMessage(error) {
-    const messages = {
-        'Invalid login credentials': 'E-mail ou senha inválidos',
-        'Email not confirmed': 'E-mail não confirmado. Verifique sua caixa de entrada.',
-        'User not found': 'Usuário não encontrado',
-        'Invalid email': 'E-mail inválido',
-        'Signup requires a valid password': 'Senha inválida',
-        'Password should be at least 6 characters': 'A senha deve ter pelo menos 6 caracteres'
-    };
+  const messages = {
+    "Invalid login credentials": "E-mail ou senha inválidos",
+    "Email not confirmed":
+      "E-mail não confirmado. Verifique sua caixa de entrada.",
+    "User not found": "Usuário não encontrado",
+    "Invalid email": "E-mail inválido",
+    "Signup requires a valid password": "Senha inválida",
+    "Password should be at least 6 characters":
+      "A senha deve ter pelo menos 6 caracteres",
+  };
 
-    return messages[error.message] || error.message || 'Erro desconhecido';
+  return messages[error.message] || error.message || "Erro desconhecido";
 }
 
 export { getSupabase };

@@ -12,19 +12,19 @@
  * Uses native print dialog with custom print styles
  */
 export function exportToPDF(options = {}) {
-    const {
-        title = 'Academia Lendária - Relatório',
-        filename = 'relatorio',
-        orientation = 'landscape'
-    } = options;
+  const {
+    title = "Academia Lendária - Relatório",
+    filename = "relatorio",
+    orientation = "landscape",
+  } = options;
 
-    // Create print-specific styles
-    const printStyles = document.createElement('style');
-    printStyles.id = 'print-styles';
-    printStyles.innerHTML = `
+  // Create print-specific styles
+  const printStyles = document.createElement("style");
+  printStyles.id = "print-styles";
+  printStyles.innerHTML = `
         @media print {
             @page {
-                size: ${orientation === 'landscape' ? 'A4 landscape' : 'A4 portrait'};
+                size: ${orientation === "landscape" ? "A4 landscape" : "A4 portrait"};
                 margin: 15mm;
             }
 
@@ -122,42 +122,42 @@ export function exportToPDF(options = {}) {
         }
     `;
 
-    // Create print header
-    const printHeader = document.createElement('div');
-    printHeader.className = 'print-header';
-    printHeader.style.display = 'none';
-    printHeader.innerHTML = `
+  // Create print header
+  const printHeader = document.createElement("div");
+  printHeader.className = "print-header";
+  printHeader.style.display = "none";
+  printHeader.innerHTML = `
         <h1>${title}</h1>
-        <p class="print-date">Gerado em: ${new Date().toLocaleString('pt-BR')}</p>
+        <p class="print-date">Gerado em: ${new Date().toLocaleString("pt-BR")}</p>
     `;
 
-    // Create print footer
-    const printFooter = document.createElement('div');
-    printFooter.className = 'print-footer';
-    printFooter.style.display = 'none';
-    printFooter.innerHTML = `
+  // Create print footer
+  const printFooter = document.createElement("div");
+  printFooter.className = "print-footer";
+  printFooter.style.display = "none";
+  printFooter.innerHTML = `
         Academia Lendária - ${title} - Página <span class="pageNumber"></span>
     `;
 
-    // Add elements to document
-    document.head.appendChild(printStyles);
-    document.body.prepend(printHeader);
-    document.body.appendChild(printFooter);
+  // Add elements to document
+  document.head.appendChild(printStyles);
+  document.body.prepend(printHeader);
+  document.body.appendChild(printFooter);
 
-    // Set document title for PDF filename
-    const originalTitle = document.title;
-    document.title = filename;
+  // Set document title for PDF filename
+  const originalTitle = document.title;
+  document.title = filename;
 
-    // Print
-    window.print();
+  // Print
+  window.print();
 
-    // Cleanup after print
-    setTimeout(() => {
-        printStyles.remove();
-        printHeader.remove();
-        printFooter.remove();
-        document.title = originalTitle;
-    }, 1000);
+  // Cleanup after print
+  setTimeout(() => {
+    printStyles.remove();
+    printHeader.remove();
+    printFooter.remove();
+    document.title = originalTitle;
+  }, 1000);
 }
 
 // ====================================
@@ -170,86 +170,97 @@ export function exportToPDF(options = {}) {
  * @param {Object} options - Export options
  */
 export function exportToExcel(data, options = {}) {
-    const {
-        filename = 'dados',
-        columns = null, // If null, uses all keys from first object
-        headers = null, // Custom headers mapping
-        dateFormat = 'DD/MM/YYYY HH:mm'
-    } = options;
+  const {
+    filename = "dados",
+    columns = null, // If null, uses all keys from first object
+    headers = null, // Custom headers mapping
+    dateFormat = "DD/MM/YYYY HH:mm",
+  } = options;
 
-    if (!data || data.length === 0) {
-        console.warn('No data to export');
-        return;
+  if (!data || data.length === 0) {
+    console.warn("No data to export");
+    return;
+  }
+
+  // Determine columns
+  const cols = columns || Object.keys(data[0]);
+
+  // Create header row
+  const headerRow = cols.map((col) => {
+    if (headers && headers[col]) {
+      return headers[col];
     }
+    // Convert camelCase to Title Case
+    return col
+      .replace(/([A-Z])/g, " $1")
+      .replace(/^./, (str) => str.toUpperCase());
+  });
 
-    // Determine columns
-    const cols = columns || Object.keys(data[0]);
+  // Create data rows
+  const rows = data.map((item) => {
+    return cols.map((col) => {
+      let value = item[col];
 
-    // Create header row
-    const headerRow = cols.map(col => {
-        if (headers && headers[col]) {
-            return headers[col];
+      // Handle null/undefined
+      if (value === null || value === undefined) {
+        return "";
+      }
+
+      // Handle dates
+      if (value instanceof Date) {
+        return formatDate(value, dateFormat);
+      }
+
+      // Handle objects
+      if (typeof value === "object") {
+        return JSON.stringify(value);
+      }
+
+      // Handle strings with special characters
+      if (typeof value === "string") {
+        // Escape quotes
+        value = value.replace(/"/g, '""');
+        // Wrap in quotes if contains comma, newline, or quotes
+        if (
+          value.includes(",") ||
+          value.includes("\n") ||
+          value.includes('"')
+        ) {
+          value = `"${value}"`;
         }
-        // Convert camelCase to Title Case
-        return col.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+      }
+
+      return value;
     });
+  });
 
-    // Create data rows
-    const rows = data.map(item => {
-        return cols.map(col => {
-            let value = item[col];
+  // Combine header and data
+  const csvContent = [headerRow, ...rows]
+    .map((row) => row.join(","))
+    .join("\n");
 
-            // Handle null/undefined
-            if (value === null || value === undefined) {
-                return '';
-            }
+  // Add UTF-8 BOM for Excel compatibility
+  const BOM = "\uFEFF";
+  const blob = new Blob([BOM + csvContent], {
+    type: "text/csv;charset=utf-8;",
+  });
 
-            // Handle dates
-            if (value instanceof Date) {
-                return formatDate(value, dateFormat);
-            }
+  // Create download link
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(blob);
 
-            // Handle objects
-            if (typeof value === 'object') {
-                return JSON.stringify(value);
-            }
+  link.setAttribute("href", url);
+  link.setAttribute(
+    "download",
+    `${filename}_${formatDate(new Date(), "YYYY-MM-DD")}.csv`,
+  );
+  link.style.visibility = "hidden";
 
-            // Handle strings with special characters
-            if (typeof value === 'string') {
-                // Escape quotes
-                value = value.replace(/"/g, '""');
-                // Wrap in quotes if contains comma, newline, or quotes
-                if (value.includes(',') || value.includes('\n') || value.includes('"')) {
-                    value = `"${value}"`;
-                }
-            }
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 
-            return value;
-        });
-    });
-
-    // Combine header and data
-    const csvContent = [headerRow, ...rows]
-        .map(row => row.join(','))
-        .join('\n');
-
-    // Add UTF-8 BOM for Excel compatibility
-    const BOM = '\uFEFF';
-    const blob = new Blob([BOM + csvContent], { type: 'text/csv;charset=utf-8;' });
-
-    // Create download link
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-
-    link.setAttribute('href', url);
-    link.setAttribute('download', `${filename}_${formatDate(new Date(), 'YYYY-MM-DD')}.csv`);
-    link.style.visibility = 'hidden';
-
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    URL.revokeObjectURL(url);
+  URL.revokeObjectURL(url);
 }
 
 // ====================================
@@ -261,19 +272,19 @@ export function exportToExcel(data, options = {}) {
  * @param {any} data - Data to export
  * @param {string} filename - Filename without extension
  */
-export function exportToJSON(data, filename = 'dados') {
-    const jsonString = JSON.stringify(data, null, 2);
-    const blob = new Blob([jsonString], { type: 'application/json' });
+export function exportToJSON(data, filename = "dados") {
+  const jsonString = JSON.stringify(data, null, 2);
+  const blob = new Blob([jsonString], { type: "application/json" });
 
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `${filename}_${formatDate(new Date(), 'YYYY-MM-DD')}.json`;
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `${filename}_${formatDate(new Date(), "YYYY-MM-DD")}.json`;
 
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 
-    URL.revokeObjectURL(link.href);
+  URL.revokeObjectURL(link.href);
 }
 
 // ====================================
@@ -285,53 +296,54 @@ export function exportToJSON(data, filename = 'dados') {
  * @param {HTMLTableElement|string} table - Table element or selector
  * @param {string} filename - Filename without extension
  */
-export function exportTableToCSV(table, filename = 'tabela') {
-    const tableElement = typeof table === 'string'
-        ? document.querySelector(table)
-        : table;
+export function exportTableToCSV(table, filename = "tabela") {
+  const tableElement =
+    typeof table === "string" ? document.querySelector(table) : table;
 
-    if (!tableElement) {
-        console.warn('Table not found');
-        return;
-    }
+  if (!tableElement) {
+    console.warn("Table not found");
+    return;
+  }
 
-    const rows = [];
+  const rows = [];
 
-    // Get headers
-    const headerCells = tableElement.querySelectorAll('thead th');
-    const headers = Array.from(headerCells).map(th => {
-        let text = th.textContent.trim();
-        // Escape quotes
-        text = text.replace(/"/g, '""');
-        return `"${text}"`;
+  // Get headers
+  const headerCells = tableElement.querySelectorAll("thead th");
+  const headers = Array.from(headerCells).map((th) => {
+    let text = th.textContent.trim();
+    // Escape quotes
+    text = text.replace(/"/g, '""');
+    return `"${text}"`;
+  });
+  rows.push(headers.join(","));
+
+  // Get data rows
+  const dataRows = tableElement.querySelectorAll("tbody tr");
+  dataRows.forEach((row) => {
+    const cells = row.querySelectorAll("td");
+    const rowData = Array.from(cells).map((td) => {
+      let text = td.textContent.trim();
+      text = text.replace(/"/g, '""');
+      return `"${text}"`;
     });
-    rows.push(headers.join(','));
+    rows.push(rowData.join(","));
+  });
 
-    // Get data rows
-    const dataRows = tableElement.querySelectorAll('tbody tr');
-    dataRows.forEach(row => {
-        const cells = row.querySelectorAll('td');
-        const rowData = Array.from(cells).map(td => {
-            let text = td.textContent.trim();
-            text = text.replace(/"/g, '""');
-            return `"${text}"`;
-        });
-        rows.push(rowData.join(','));
-    });
+  const csvContent = rows.join("\n");
+  const BOM = "\uFEFF";
+  const blob = new Blob([BOM + csvContent], {
+    type: "text/csv;charset=utf-8;",
+  });
 
-    const csvContent = rows.join('\n');
-    const BOM = '\uFEFF';
-    const blob = new Blob([BOM + csvContent], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `${filename}_${formatDate(new Date(), "YYYY-MM-DD")}.csv`;
 
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `${filename}_${formatDate(new Date(), 'YYYY-MM-DD')}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    URL.revokeObjectURL(link.href);
+  URL.revokeObjectURL(link.href);
 }
 
 // ====================================
@@ -343,19 +355,19 @@ export function exportTableToCSV(table, filename = 'tabela') {
  * @param {Chart} chart - Chart.js instance
  * @param {string} filename - Filename without extension
  */
-export function exportChartToImage(chart, filename = 'grafico') {
-    if (!chart || !chart.canvas) {
-        console.warn('Invalid chart instance');
-        return;
-    }
+export function exportChartToImage(chart, filename = "grafico") {
+  if (!chart || !chart.canvas) {
+    console.warn("Invalid chart instance");
+    return;
+  }
 
-    const link = document.createElement('a');
-    link.href = chart.toBase64Image('image/png', 1);
-    link.download = `${filename}_${formatDate(new Date(), 'YYYY-MM-DD')}.png`;
+  const link = document.createElement("a");
+  link.href = chart.toBase64Image("image/png", 1);
+  link.download = `${filename}_${formatDate(new Date(), "YYYY-MM-DD")}.png`;
 
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 }
 
 // ====================================
@@ -367,23 +379,23 @@ export function exportChartToImage(chart, filename = 'grafico') {
  * @param {Date} date - Date object
  * @param {string} pattern - Format pattern (DD/MM/YYYY, etc.)
  */
-function formatDate(date, pattern = 'DD/MM/YYYY') {
-    const pad = (n) => String(n).padStart(2, '0');
+function formatDate(date, pattern = "DD/MM/YYYY") {
+  const pad = (n) => String(n).padStart(2, "0");
 
-    const day = pad(date.getDate());
-    const month = pad(date.getMonth() + 1);
-    const year = date.getFullYear();
-    const hours = pad(date.getHours());
-    const minutes = pad(date.getMinutes());
-    const seconds = pad(date.getSeconds());
+  const day = pad(date.getDate());
+  const month = pad(date.getMonth() + 1);
+  const year = date.getFullYear();
+  const hours = pad(date.getHours());
+  const minutes = pad(date.getMinutes());
+  const seconds = pad(date.getSeconds());
 
-    return pattern
-        .replace('DD', day)
-        .replace('MM', month)
-        .replace('YYYY', year)
-        .replace('HH', hours)
-        .replace('mm', minutes)
-        .replace('ss', seconds);
+  return pattern
+    .replace("DD", day)
+    .replace("MM", month)
+    .replace("YYYY", year)
+    .replace("HH", hours)
+    .replace("mm", minutes)
+    .replace("ss", seconds);
 }
 
 // ====================================
@@ -395,23 +407,23 @@ function formatDate(date, pattern = 'DD/MM/YYYY') {
  * @param {Array} students - Students data array
  */
 export function exportStudentsReport(students) {
-    const headers = {
-        nome: 'Nome do Aluno',
-        email: 'E-mail',
-        status: 'Status',
-        dia_onboarding: 'Dia do Onboarding',
-        modulo_atual: 'Módulo Atual',
-        proximo_follow_up: 'Próximo Follow-up',
-        data_inicio: 'Data de Início',
-        ultima_atividade: 'Última Atividade',
-        notas: 'Observações'
-    };
+  const headers = {
+    nome: "Nome do Aluno",
+    email: "E-mail",
+    status: "Status",
+    dia_onboarding: "Dia do Onboarding",
+    modulo_atual: "Módulo Atual",
+    proximo_follow_up: "Próximo Follow-up",
+    data_inicio: "Data de Início",
+    ultima_atividade: "Última Atividade",
+    notas: "Observações",
+  };
 
-    exportToExcel(students, {
-        filename: 'alunos_academia_lendaria',
-        headers,
-        columns: Object.keys(headers)
-    });
+  exportToExcel(students, {
+    filename: "alunos_academia_lendaria",
+    headers,
+    columns: Object.keys(headers),
+  });
 }
 
 /**
@@ -419,17 +431,17 @@ export function exportStudentsReport(students) {
  * @param {Array} weeklyData - Weekly performance data
  */
 export function exportWeeklyReport(weeklyData) {
-    const headers = {
-        semana: 'Semana',
-        novos_alunos: 'Novos Alunos',
-        concluidos: 'Concluídos',
-        taxa_engajamento: 'Taxa de Engajamento (%)',
-        alunos_risco: 'Alunos em Risco',
-        media_dias: 'Média de Dias no Onboarding'
-    };
+  const headers = {
+    semana: "Semana",
+    novos_alunos: "Novos Alunos",
+    concluidos: "Concluídos",
+    taxa_engajamento: "Taxa de Engajamento (%)",
+    alunos_risco: "Alunos em Risco",
+    media_dias: "Média de Dias no Onboarding",
+  };
 
-    exportToExcel(weeklyData, {
-        filename: 'relatorio_semanal',
-        headers
-    });
+  exportToExcel(weeklyData, {
+    filename: "relatorio_semanal",
+    headers,
+  });
 }
